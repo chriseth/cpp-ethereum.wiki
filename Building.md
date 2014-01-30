@@ -2,21 +2,21 @@ To build Ethereum (++), we'll assume you have Ubuntu Linux 13.04. Other version 
 
 First grab the easy dependencies:
 
-sudo apt-get install build-essential libgmp-dev libgmp3-dev libcrypto++-dev git cmake libboost-all-dev automake libtool libleveldb-dev yasm
+```
+sudo apt-get install build-essential libgmp-dev libgmp3-dev libcrypto++-dev \
+  git cmake libboost-all-dev automake libtool libleveldb-dev yasm
+```
 
 Then grab and build the latest cryptopp:
 
+```
 mkdir cryptopp562
-
 cd cryptopp562
-
 wget http://www.cryptopp.com/cryptopp562.zip
-
 unzip cryptopp562.zip
-
 make
-
 cd ..
+```
 
 Then grab and build the SECP256k1 crypto lib:
 
