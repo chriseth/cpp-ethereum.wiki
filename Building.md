@@ -20,27 +20,21 @@ cd ..
 
 Then grab and build the SECP256k1 crypto lib:
 
+```
 wget http://gavwood.com/secp256k1.tar.bz2
-
 tar xjf secp256k1.tar.bz2
-
 cd secp256k1
-
 ./configure && make
-
 cd ..
+```
 
 Then finally build the client:
 
+```
 git clone https://github.com/ethereum/cpp-ethereum
-
 mkdir cpp-ethereum-build
-
 cd cpp-ethereum-build
-
 cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release
-
 make
-
 cd ..
-
+```
