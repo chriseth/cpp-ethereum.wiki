@@ -1,4 +1,4 @@
-AlephZero is the C++/Qt proof-of-concept client.
+AlephZero is the C++/Qt proof-of-concept Ethereum graphical client.
 
 It can be used to connect the global Ethereum test network (by simply running it and clicking 'Connect', followed by 'OK'), but can also be used to connect to a local test network.
 
