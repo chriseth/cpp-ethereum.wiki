@@ -50,9 +50,10 @@ And then writing the file accordingly:
 ```
 cat > /home/ubuntu/serv.sh << EOF
 #!/bin/bash
+cd /home/ubuntu/cpp-ethereum-build/eth
 while [ 1 ]; do
-  ./cpp-ethereum-build/eth/eth -m peer -x 256 -l 30303 -m off -v 1 > /var/log/ethereum
-  mv /var/log/ethereum /var/log/ethereum-`date %F%T`
+  ./eth -m peer -x 256 -l 30303 -m off -v 1 > /home/ubuntu/eth.log
+  mv /home/ubuntu/eth.log /home/ubuntu/eth.log-`date +%F_%T`
 done
 EOF
 chmod +x /home/ubuntu/serv.sh
