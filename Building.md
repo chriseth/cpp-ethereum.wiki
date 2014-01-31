@@ -4,7 +4,7 @@ First grab the easy dependencies:
 
 ```
 sudo apt-get install build-essential libgmp-dev libgmp3-dev libcrypto++-dev \
-  git cmake libboost-all-dev automake libtool libleveldb-dev yasm unzip
+  git cmake libboost-all-dev automake libtool libleveldb-dev yasm unzip libupnp-dev
 ```
 
 Then grab and build the latest cryptopp:
