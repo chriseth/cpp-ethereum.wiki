@@ -1,6 +1,7 @@
 To build Ethereum (++), we'll assume you have Ubuntu Linux 13.04. Other version should work very similarly, but they're not yet tested. (Feel free to edit this with your experiences/tips/fixes.)
 
 Before you begin, update your repositories:
+
 ```
 sudo apt-get update && sudo apt-get upgrade
 ```
@@ -9,7 +10,7 @@ First grab the easy dependencies:
 
 ```
 sudo apt-get install build-essential libgmp-dev libgmp3-dev libcrypto++-dev \
-  git cmake libboost-all-dev automake libtool libleveldb-dev yasm unzip libupnp-dev
+  git cmake libboost-all-dev automake libtool libleveldb-dev yasm unzip libminiupnpc-dev
 ```
 
 Then grab and build the latest cryptopp:
@@ -33,7 +34,7 @@ cd secp256k1
 cd ..
 ```
 
-Then finally build the client:
+Then build the client:
 
 ```
 git clone https://github.com/ethereum/cpp-ethereum
@@ -44,22 +45,20 @@ make
 cd ..
 ```
 
-You might set up a server by editing `rc.local` and inserting:
+You might then [[Configure a Server]]. If you want to build the GUI client, AlephZero, you'll need to make sure you have Qt installed:
 
 ```
-/home/ubuntu/serv.sh &
+sudo apt-get install qtbase5-dev
 ```
 
-And then writing the file accordingly:
+And then just build:
 
 ```
-cat > /home/ubuntu/serv.sh << EOF
-#!/bin/bash
-cd /home/ubuntu/cpp-ethereum-build/eth
-while [ 1 ]; do
-  HOME=/home/ubuntu sudo -u ubuntu ./eth -m peer -x 256 -l 30303 -m off -v 1 > /home/ubuntu/eth.log
-  mv /home/ubuntu/eth.log /home/ubuntu/eth.log-\$(date +%F_%T)
-done
-EOF
-chmod +x /home/ubuntu/serv.sh
+cd cpp-ethereum-build
+mkdir alephzero
+cd alephzero
+qmake ../../cpp-ethereum/alephzero
+make
 ```
+
+Once done, you can run your experimental Ethereum client with `./alephzero`.
