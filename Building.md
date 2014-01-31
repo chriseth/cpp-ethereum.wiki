@@ -53,7 +53,7 @@ cat > /home/ubuntu/serv.sh << EOF
 cd /home/ubuntu/cpp-ethereum-build/eth
 while [ 1 ]; do
   ./eth -m peer -x 256 -l 30303 -m off -v 1 > /home/ubuntu/eth.log
-  mv /home/ubuntu/eth.log /home/ubuntu/eth.log-`date +%F_%T`
+  mv /home/ubuntu/eth.log /home/ubuntu/eth.log-\$(date +%F_%T)
 done
 EOF
 chmod +x /home/ubuntu/serv.sh
