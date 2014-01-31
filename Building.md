@@ -42,7 +42,7 @@ cd ..
 You might set up a server by editing `rc.local` and inserting:
 
 ```
-/home/ubuntu/serv.sh
+/home/ubuntu/serv.sh &
 ```
 
 And then writing the file accordingly:
