@@ -48,7 +48,7 @@ cd ..
 Or, if you're building from the released tarball:
 
 ```
-tar xzf cpp-ethereum-PoC-1.tar.gz
+tar xzf cpp-ethereum-poc-1.tar.gz
 mkdir cpp-ethereum-build
 cd cpp-ethereum-build
 cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release
