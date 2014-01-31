@@ -34,10 +34,21 @@ cd secp256k1
 cd ..
 ```
 
-Then build the client:
+Then build the client; for this you can either get the latest sources from the Git repo:
 
 ```
 git clone https://github.com/ethereum/cpp-ethereum
+mkdir cpp-ethereum-build
+cd cpp-ethereum-build
+cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release
+make
+cd ..
+```
+
+Or, if you're building from the released tarball:
+
+```
+tar xzf cpp-ethereum.tar.gz
 mkdir cpp-ethereum-build
 cd cpp-ethereum-build
 cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release
@@ -51,7 +62,7 @@ You might then [[Configure a Server]]. If you want to build the GUI client, Alep
 sudo apt-get install qtbase5-dev
 ```
 
-And then just build:
+And then just build it:
 
 ```
 cd cpp-ethereum-build
