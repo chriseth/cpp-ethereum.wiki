@@ -51,7 +51,7 @@ Or, if you're building from the released tarball:
 tar xzf cpp-ethereum-poc-1.tar.gz
 mkdir cpp-ethereum-build
 cd cpp-ethereum-build
-cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release
+cmake ../cpp-ethereum-poc-1 -DCMAKE_BUILD_TYPE=Release
 make
 cd ..
 ```
@@ -68,8 +68,11 @@ And then just build it:
 cd cpp-ethereum-build
 mkdir alephzero
 cd alephzero
-qmake ../../cpp-ethereum/alephzero
+qmake ../../cpp-ethereum-poc-1/alephzero
 make
 ```
+
+Note: if you're building from the GitHub repo, you'll want `cpp-ethereum` instead of `cpp-ethereum-poc-1`!
+
 
 Once done, you can run your experimental Ethereum client with `./alephzero`.
