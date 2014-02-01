@@ -1,4 +1,4 @@
-To build Ethereum (+++), we'll assume you have Ubuntu Linux 13.04. Other version should work very similarly, but they're not yet tested. (Feel free to edit this with your experiences/tips/fixes.)
+To build Ethereum (++), we'll assume you have Ubuntu Linux 13.04. Other version should work very similarly, but they're not yet tested. (Feel free to edit this with your experiences/tips/fixes.)
 
 Before you begin, update your repositories:
 
