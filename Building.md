@@ -59,7 +59,7 @@ cd ..
 You might then [[Configure a Server]]. If you want to build the GUI client, AlephZero, you'll need to make sure you have Qt installed:
 
 ```
-sudo apt-get install qtbase5-dev
+sudo apt-get install qtbase5-dev qt5-default
 ```
 
 And then just build it:
