@@ -13,6 +13,12 @@ sudo apt-get install build-essential libgmp-dev libgmp3-dev libcrypto++-dev \
   git cmake libboost-all-dev automake libtool libleveldb-dev yasm unzip libminiupnpc-dev
 ```
 
+Note: Per [this post](https://bitcointalk.org/index.php?topic=428589.1220) regarding a *make* failure looking for a Boost library, the following is a suggested fix:
+
+```
+sudo apt-get install libboost1.53-all-dev
+```
+
 Then grab and build the latest cryptopp:
 
 ```
