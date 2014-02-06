@@ -30,7 +30,7 @@ make
 cd ..
 ```
 
-Then grab and build the SECP256k1 crypto lib:
+Then grab and build the SECP256k1 crypto lib (NOTE: this is only necessary for the PoC-1 release):
 
 ```
 wget http://gavwood.com/secp256k1.tar.bz2
