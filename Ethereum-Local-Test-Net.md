@@ -9,11 +9,11 @@ cd /path/to/cpp-ethereum-build/eth
 
 This will create an Ethereum node with the database in the `/tmp` path and listening for connections on port 30300.
 
-Now we want to connect to that with the second machine (let's suppose it's at address 192.168.0.11). Run AlephZero:
+Now we want to connect to that with the second machine (let's suppose it's at address 192.168.0.11). Run AlethZero:
 
 ```
-cd /path/to/cpp-ethereum-build/alephzero
-./alephzero
+cd /path/to/cpp-ethereum-build/alethzero
+./alethzero
 ```
 
 And then click the 'Connect' button. In the ensuing window, you can type the address of your local node (which we're assuming is 192.168.0.10) rather than the global node. You'll also need to give it the port on which your local node is accepting connections (it's the default of 30300); so in this example, you would type in:
@@ -24,9 +24,9 @@ And then click the 'Connect' button. In the ensuing window, you can type the add
 
 And hit 'OK'.
 
-If all goes well, you should see a message indicting a new connection in the terminal on the original computer and a single entry in the first pane on your AlephZero client on the second computer. Click the 'Mine' button to begin mining and making some ether!
+If all goes well, you should see a message indicting a new connection in the terminal on the original computer and a single entry in the first pane on your AlethZero client on the second computer. Click the 'Mine' button to begin mining and making some ether!
 
-You can connect to the node with the original machine by running AlephZero in the same way on that machine. We can run two clients on it since we're making sure one of them has it's database in a separate place to the other (that was the point of having `-d /tmp`).
+You can connect to the node with the original machine by running AlethZero in the same way on that machine. We can run two clients on it since we're making sure one of them has it's database in a separate place to the other (that was the point of having `-d /tmp`).
 
 Once you have the node running and connected (the process is equivalent), you can begin mining.
 
