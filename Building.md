@@ -39,4 +39,4 @@ make
 
 You might then [[Configure a Server]].
 
-Once done, you can run your experimental Ethereum client with `./alephzero/alephzero`.
+Once done, you can run your experimental Ethereum client with `./alethzero/alethzero`.
