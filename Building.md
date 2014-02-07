@@ -1,0 +1,40 @@
+To build Ethereum (++), we'll assume you have Ubuntu Linux 13.04. Other version should work very similarly, but they're not yet tested. (Feel free to edit this with your experiences/tips/fixes.)
+
+Before you begin, update your repositories:
+
+```
+sudo apt-get update && sudo apt-get upgrade
+```
+
+First grab the easy dependencies:
+
+```
+sudo apt-get install build-essential libgmp-dev libgmp3-dev libcrypto++-dev \
+  git cmake libboost1.53-all-dev automake libtool libleveldb-dev yasm unzip libminiupnpc-dev \
+  qtbase5-dev qt5-default
+```
+
+Then grab and build the latest cryptopp:
+
+```
+mkdir cryptopp562
+cd cryptopp562
+wget http://www.cryptopp.com/cryptopp562.zip
+unzip cryptopp562.zip
+make
+cd ..
+```
+
+Then build the client;
+
+```
+git clone https://github.com/ethereum/cpp-ethereum
+mkdir cpp-ethereum-build
+cd cpp-ethereum-build
+cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release
+make
+```
+
+You might then [[Configure a Server]].
+
+Once done, you can run your experimental Ethereum client with `./alephzero/alephzero`.
