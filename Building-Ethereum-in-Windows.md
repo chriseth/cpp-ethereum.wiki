@@ -12,5 +12,6 @@ Create fresh ubuntu 14.04 (Trusty Tahr) VM:
 
 ```
 git clone git@github.com:/ethereum/cpp-ethereum
+cd cpp-ethereum
 ./winbuild
 ```
