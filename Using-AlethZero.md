@@ -9,7 +9,7 @@ AlethZero has seven panes;
 * **Transact** (Top left): For making transactions
 * **Owned Accounts** (Middle left): List of your Ethereum addresses
 * **Log** (Bottom): Displays details about the activity of your client
-* **Blocks & Transactions** (Middle): List of all the blocks on the network. If a block contains a transactions, this will be listed below the block-number
+* **Blocks & Transactions** (Middle): List of all the blocks on the network. If a block contains transactions, these will be listed below the block-number
 * **All Accounts** (Top right): List of all known accounts that contain 'ether' on the network
 * **Network** (Middle right): Shows a list of all the nodes you are connected to
 * **Pending** (Bottom right): All the transactions on the network that have not been included in a block
