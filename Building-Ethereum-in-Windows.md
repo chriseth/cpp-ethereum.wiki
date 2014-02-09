@@ -4,7 +4,7 @@
 # Building with MinGW
 
 
-# Cross-compiling from Ubuntu to Windows with MinGW
+# Cross-compiling with MinGW64
 
 Create fresh ubuntu 14.04 (Trusty Tahr) VM:
 
