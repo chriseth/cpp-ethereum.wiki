@@ -4,4 +4,9 @@ It currently exists as a preliminary whitepaper and set of standards found on th
 
 If you would like to know more about building Ethereum for your platform, please see the page on [[Build Instructions]] and the community edited page on [[Compatibility-Info-and-Build-Tips]] for other distributions and operating systems. If you have anything else to add (e.g. instructions for your favourite distribution), please add to the page and make it a useful resource!
 
-Once built, we have several pages on usage; either see [[Using-Ethereum-CLI-Client]], [[Using-AlethZero]] (the Ethereum graphical interface), how to [[Configure-a-Server]] or how to build an [[Ethereum-Local-Test-Net]].
+Once built, we have several pages on usage;
+
+* [[Using-Ethereum-CLI-Client]]
+* [[Using-AlethZero]] (the Ethereum graphical interface)
+* How to [[Configure-a-Server]] 
+* or How to build an [[Ethereum-Local-Test-Net]].
