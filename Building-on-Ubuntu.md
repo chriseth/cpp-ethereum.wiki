@@ -1,4 +1,4 @@
-This page assumes you want to build the bleeding-edge version of Ethereum. If you want to build a proof-of-concept release see [[Building Ubuntu (Proof of Concept)]].
+This page assumes you want to build the bleeding-edge version of Ethereum. If you want to build a proof-of-concept release see [[Building on Ubuntu (Proof of Concept)]].
 
 To build the very latest version of Ethereum (++), we'll assume you have Ubuntu Linux 13.10. Other version should work very similarly, but they're not yet tested. (Feel free to edit this with your experiences/tips/fixes.)
 
