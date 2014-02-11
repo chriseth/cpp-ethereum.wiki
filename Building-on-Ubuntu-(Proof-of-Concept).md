@@ -1,4 +1,4 @@
-This page assumes you want to build the PoC-1 release of Ethereum. If you want to build the bleeding edge codebase, see [[Building-Ubuntu]].
+This page assumes you want to build the PoC-1 release of Ethereum. If you want to build the bleeding edge codebase, see [[Building on Ubuntu]].
 
 To build Ethereum (++) Proof-of-Concept-1, we'll assume you have Ubuntu Linux 13.04. Other version should work very similarly, but they're not yet tested. (Feel free to edit this with your experiences/tips/fixes.)
 
