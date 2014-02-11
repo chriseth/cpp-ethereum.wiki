@@ -1,4 +1,4 @@
-Ethereum is the Decentralised Consensus-based Deterministic Transaction Resolution Platform.
+Ethereum is a Decentralised Consensus-based Deterministic Transaction Resolution Platform.
 
 It currently exists as a preliminary whitepaper and set of standards found on the [Ethereum Wiki](wiki.ethereum.org) and a number of proof-of-concept codebases, of which this is one.
 
