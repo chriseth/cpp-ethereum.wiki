@@ -12,10 +12,10 @@ brew install boost --c++11  # this takes awhile
 brew install qt5 cryptopp miniupnpc leveldb gmp
 
 ### Compiling
-`git clone https://github.com/ethereum/cpp-ethereum.git
-mkdir cpp-ethereum-build
-cd cpp-ethereum-build
-cmake ../cpp-ethereum
-make -j6`
+`git clone https://github.com/ethereum/cpp-ethereum.git`
+`mkdir cpp-ethereum-build`
+`cd cpp-ethereum-build`
+`cmake ../cpp-ethereum`
+`make -j6`
 
 The application binary will be in a directory called Debug.
