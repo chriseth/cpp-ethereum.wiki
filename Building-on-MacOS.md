@@ -1,6 +1,6 @@
 Although Mavericks is required for compiling the app, the app has been tested to run on 10.8 and 10.9. 
 
-TODO: Current repos has a linker issue for cli-based build.
+TODO: xcode-based build. proper linkage of cli tool.
 
 ### Prerequisites
 * Latest Xcode on Mavericks (tested on 5.0.2) 5A3005
@@ -17,5 +17,6 @@ TODO: Current repos has a linker issue for cli-based build.
     cd cpp-ethereum-build
     cmake ../cpp-ethereum
     make -j6
+    make install
 
-The application binary will be in a directory called Debug.
+This will also install the cli tool and libs into /usr/local.
