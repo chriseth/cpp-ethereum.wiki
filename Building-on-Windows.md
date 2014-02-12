@@ -1,7 +1,7 @@
-# Building with Microsoft Visual Studio
+# Microsoft Visual Studio
 
 
-# Building with MinGW
+# MinGW
 
 
 # Cross-compiling with MinGW64
