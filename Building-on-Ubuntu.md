@@ -37,6 +37,12 @@ cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release
 make
 ```
 
+If you're updating from a previous version and you find you get errors when running, delete your old block chain before restarting:
+
+```
+rm -rf ~/.ethereum
+```
+
 You might then [[Configure a Server]].
 
 Once done, you can run your experimental Ethereum client with `./alethzero/alethzero`.
