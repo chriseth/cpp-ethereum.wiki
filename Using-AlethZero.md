@@ -2,7 +2,7 @@ AlethZero is the C++/Qt proof-of-concept Ethereum graphical client.
 
 It can be used to connect the global Ethereum test network (by simply running it and clicking 'Connect', followed by 'OK'), but can also be used to connect to a local test network.
 
-![Based on commit 4fde0bd991](http://i.imgur.com/JMb0UaB.png)
+![Based on commit 4fde0bd991](http://i.imgur.com/1jho0wN.png)
 
 AlethZero has seven panes; 
 
