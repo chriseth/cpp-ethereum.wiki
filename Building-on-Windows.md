@@ -12,7 +12,7 @@ Create fresh ubuntu 14.04 (Trusty Tahr) VM:
 
 See [[http://ubuntu.com]] for more details on installing Ubuntu.
 
-Set up a crossbuild environment as described in [[Setting-up-prebuilt-crossbuild-environment]], or for full instructions on how to set up the environment from scratch, [[Setting-up-crossbuild-environment]].
+Set up a crossbuild environment as described in [[Setting-up-prebuilt-crossbuild-environment]], or for full instructions on how to set up the environment from scratch, [[Setting-up-crossbuild-environment-from-scratch]].
 
 ```
 Build cpp-ethereum:
