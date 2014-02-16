@@ -7,7 +7,7 @@
         libboost-all-dev automake libtool libleveldb-dev yasm unzip lzip libminiupnpc-dev \
         mingw-w64 gcc-mingw-w64 g++-mingw-w64 binutils-mingw-w64
 
-    For full Qt client:
+For full Qt client:
     $ sudo apt-get install qtbase5-dev qt5-default
 
 3) Build boost for windows
@@ -21,7 +21,7 @@
         --without-mpi --without-python -sNO_BZIP2=1 --layout=tagged install
     $ cd ..
 
-    (-Wno-unused-local-typedefs to suppress warnings)
+(-Wno-unused-local-typedefs to suppress warnings)
 
 4) Build zlib for windows (required by Qt5)
     $ wget http://zlib.net/zlib-1.2.8.tar.gz
@@ -36,7 +36,7 @@
     $ wget http://download.qt-project.org/official_releases/qt/5.2/5.2.1/single/qt-everywhere-opensource-src-5.2.1.tar.gz 
     $ tar xzvf qt-everywhere-opensource-src-5.2.1.tar.gz
 
-    Qt5.2.1 has some problems with preprocessor definitions when building with MinGW.
+Qt5.2.1 has some problems with preprocessor definitions when building with MinGW.
     $ sed -i -e 's/QT_NO_SESSIONMANAGER/__QT_NO_SESSIONMANAGER/g' \
         ~/qt-everywhere-opensource-src-5.2.1/qtbase/src/gui/kernel/qplatformsessionmanager.h \
         ~/qt-everywhere-opensource-src-5.2.1/qtbase/src/gui/kernel/qsessionmanager.h
@@ -55,10 +55,10 @@
     $ sudo make install
     $ cd ..
 
-    (-Wno-strict-overflow -Wno-strict-aliasing -Wno-unused-parameters to suppress warnings)
+(-Wno-strict-overflow -Wno-strict-aliasing -Wno-unused-parameters to suppress warnings)
 
-    Patch Qt5.2.1 to work with cmake for static build.
-    Windows uses library naming convention name.lib, MinGW uses libname.a. So we must replace the names:
+Patch Qt5.2.1 to work with cmake for static build.
+Windows uses library naming convention name.lib, MinGW uses libname.a. So we must replace the names:
     $ cd /usr/x86_64-w64-mingw32/lib/cmake
     $ sudo sed -i -e 's/\/\([^\.]*\)\.lib/\/lib\1\.a/g' $(find * -type f)
 
