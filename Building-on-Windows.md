@@ -1,10 +1,4 @@
-# Microsoft Visual Studio
-
-
-# MinGW
-
-
-# Cross-compiling with MinGW64
+### Cross-compiling with MinGW64
 
 Create fresh ubuntu 14.04 (Trusty Tahr) VM:
 
