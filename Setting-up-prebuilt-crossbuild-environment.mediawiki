@@ -13,9 +13,6 @@
     $ wget http://www.cryptopp.com/cryptopp562.zip
     $ unzip cryptopp562.zip
     $ make static
-    $ sudo mkdir /usr/include/cryptopp
-    $ sudo cp *.h /usr/include/cryptopp
-    $ sudo cp libcryptopp.a /usr/lib
     $ cd
 
 4) Install prebuilt windows dependencies
