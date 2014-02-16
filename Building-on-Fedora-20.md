@@ -7,7 +7,7 @@ yum install git automake autoconf libtool cmake gcc gcc-c++ xkeyboard-config \
             leveldb-devel boost-devel gmp-devel cryptopp-devel qt5-qtbase-devel miniupnpc-devel
 ```
 
-Then build the client;
+Then build the client:
 
 ```
 git clone https://github.com/ethereum/cpp-ethereum
