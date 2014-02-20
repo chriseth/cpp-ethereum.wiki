@@ -12,16 +12,16 @@ All instructions of the ES-1 spec, excepting the hash instructions are valid, th
 
 In addition, several control flow operations are provided:
 
-* (if PRED Y N) executes PRED, pops the stack and executes Y if the popped value is non-zero otherwise N.
-* (when PRED BODY) executes PRED, pops the stack and executes BODY if the popped value is non-zero.
-* (unless PRED BODY) executes PRED, pops the stack and executes Y if the popped value is zero.
-* (for PRED BODY) executes PRED, pops the stack and executes BODY if the popped value is non-zero before repeating all again indefinitely.
-* (seq A B ...) executes all following expressions in order.
+* `(if PRED Y N)` executes `PRED`, pops the stack and executes `Y` if the popped value is non-zero otherwise `N`.
+* `(when PRED BODY)` executes `PRED`, pops the stack and executes `BODY` if the popped value is non-zero.
+* `(unless PRED BODY)` executes `PRED`, pops the stack and executes `Y` if the popped value is zero.
+* `(for PRED BODY)` executes `PRED`, pops the stack and executes `BODY` if the popped value is non-zero before repeating all again indefinitely.
+* `(seq A B ...)` executes all following expressions in order.
 
 And two shorthand forms for storing and loading to the permanent store:
 
-* (INT), (STRING) treats the value as an address and fetches to the top of the stack the value from storage (i.e. executes a PUSH & SLOAD)
-* (INT, EXPR), (STRING, EXPR) treats the first value as an address as above and stores the EXPR in storage at that address.
+* `(INT)`, `(STRING)` treats the value as an address and fetches to the top of the stack the value from storage (i.e. executes a `PUSH` & `SLOAD`)
+* `(INT, EXPR)`, `(STRING, EXPR)` treats the first value as an address as above and stores the `EXPR` in storage at that address.
 
 It's inefficient, but you can generally use the last two as a sort of replacement for global variables. Set `i` to 0 with `("i" 0)` and read it back again with `("i")`.
 
