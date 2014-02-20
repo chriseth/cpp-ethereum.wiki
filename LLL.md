@@ -23,6 +23,8 @@ And two shorthand forms for storing and loading to the permanent store:
 * (INT), (STRING) treats the value as an address and fetches to the top of the stack the value from storage (i.e. executes a PUSH & SLOAD)
 * (INT, EXPR), (STRING, EXPR) treats the first value as an address as above and stores the EXPR in storage at that address.
 
+It's inefficient, but you can generally use the last two as a sort of replacement for global variables. Set `i` to 0 with `("i" 0)` and read it back again with `("i")`.
+
 You'll generally want to enclose your programs with `(seq ...)` so you can execute more than a single expression.
 
 ## Examples:
@@ -31,11 +33,11 @@ Simple cash splitter - removes 100 finney, then splits the rest amongst each of 
 ```
 (seq
   (unless (gt (txvalue) 100finney) (stop))
-  ("_value" (div (sub (txvalue) 100finney) (txdatan)))
-  ("_i" 0)
-  (for (lt ("_i") (txdatan))
-    (mktx (txdata ("_i")) ("value") 0)
-    ("_i" (add ("_i") 1))
+  ("value" (div (sub (txvalue) 100finney) (txdatan)))
+  ("i" 0)
+  (for (lt ("i") (txdatan))
+    (mktx (txdata ("i")) ("value") 0)
+    ("i" (add ("i") 1))
   )
 )
 ```
