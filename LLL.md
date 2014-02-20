@@ -25,7 +25,7 @@ And two shorthand forms for storing and loading to the permanent store:
 
 You'll generally want to enclose your programs with `(seq ...)` so you can execute more than a single expression.
 
-Examples:
+## Examples:
 
 Simple cash splitter - removes 100 finney, then splits the rest amongst each of the addresses given as data items.
 ```
