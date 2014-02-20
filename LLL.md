@@ -36,8 +36,10 @@ Simple cash splitter - removes 100 finney, then splits the rest amongst each of 
   ("value" (div (sub (txvalue) 100finney) (txdatan)))
   ("i" 0)
   (for (lt ("i") (txdatan))
-    (mktx (txdata ("i")) ("value") 0)
-    ("i" (add ("i") 1))
+    (seq
+      (mktx (txdata ("i")) ("value") 0)
+      ("i" (add ("i") 1))
+    )
   )
 )
 ```
