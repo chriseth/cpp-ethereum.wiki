@@ -14,7 +14,7 @@ In addition, several control flow operations are provided:
 
 * `(if PRED Y N)` executes `PRED`, pops the stack and executes `Y` if the popped value is non-zero otherwise `N`.
 * `(when PRED BODY)` executes `PRED`, pops the stack and executes `BODY` if the popped value is non-zero.
-* `(unless PRED BODY)` executes `PRED`, pops the stack and executes `Y` if the popped value is zero.
+* `(unless PRED BODY)` executes `PRED`, pops the stack and executes `BODY` if the popped value is zero.
 * `(for PRED BODY)` executes `PRED`, pops the stack and executes `BODY` if the popped value is non-zero before repeating all again indefinitely.
 * `(seq A B ...)` executes all following expressions in order.
 
