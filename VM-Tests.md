@@ -18,12 +18,12 @@
         }
       }
     },
-    "contract": {
+    "exec": [{
       "address": 1,
       "sender": 2,
       "value": 0,
       "data": []
-    },
+    }],
     post: {
       "2": {
         "balance": "1000000000000",
