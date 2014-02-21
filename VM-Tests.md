@@ -1,39 +1,44 @@
+Suicide:
 ```
 {
-  "suicide": {
-    "env": {
-      "previousHash": 1,
-      "previousNonce": 1,
-      "currentDifficulty": 1,
-      "currentTimestamp": 1,
-      "currentCoinbase": 1,
-      "feeMultiplier": 1
+    "env" : {
+        "previousHash" : "5e20a0453cecd065ea59c37ac63e079ee08998b6045136a8ce6635c7912ec0b6",
+        "previousNonce" : "5e20a0453cecd065ea59c37ac63e079ee08998b6045136a8ce6635c7912ec0b6",
+        "currentDifficulty" : "256",
+        "currentTimestamp" : 1,
+        "currentCoinbase" : "2adc25665018aa1fe0e6bc666dac8fc2697ff9ba",
+        "feeMultiplier" : 1
     },
-    "pre": {
-      "1": {
-        "balance": "1000000000000",
-        "nonce": 0,
-        "store": {
-          "0": [0x11, 0x3f]
+    "pre" : {
+        "0f572e5295c57f15886f9b263e2f6d2d6c7b5ec6" : {
+            "balance" : 1000000000000000000,
+            "nonce" : 0,
+            "store" : {
+                "0" : [
+                    17,
+                    63
+                ]
+            }
         }
-      }
     },
-    "exec": [{
-      "address": 1,
-      "sender": 2,
-      "value": 0,
-      "data": []
-    }],
-    post: {
-      "2": {
-        "balance": "1000000000000",
-        "nonce": 0,
-        "store": {
-          "0": [0x11, 0x3f]
+    "exec" : [
+        {
+            "address" : "0f572e5295c57f15886f9b263e2f6d2d6c7b5ec6",
+            "sender" : "cd1722f3947def4cf144679da39c4c32bdc35681",
+            "value" : 1000000000000000000,
+            "data" : [
+            ]
         }
-      }
+    ],
+    "post" : {
+        "cd1722f3947def4cf144679da39c4c32bdc35681" : {
+            "balance" : 1000000000000000010,
+            "nonce" : 0,
+            "store" : {
+            }
+        }
     },
-    "txs": []
-  }
+    "txs" : [
+    ]
 }
 ```
