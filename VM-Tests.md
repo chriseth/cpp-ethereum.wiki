@@ -3,7 +3,7 @@ Suicide:
 {
     "env" : {
         "previousHash" : "5e20a0453cecd065ea59c37ac63e079ee08998b6045136a8ce6635c7912ec0b6",
-        "previousNonce" : "5e20a0453cecd065ea59c37ac63e079ee08998b6045136a8ce6635c7912ec0b6",
+        "previousNonce" : "9c9c6567b5ec0c5f3f25df79be42707090f1e62e9db84cbb556ae2a2f6ccccae",
         "currentDifficulty" : "256",
         "currentTimestamp" : 1,
         "currentCoinbase" : "2adc25665018aa1fe0e6bc666dac8fc2697ff9ba",
