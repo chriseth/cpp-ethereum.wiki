@@ -13,8 +13,10 @@ First grab the easy dependencies:
 ```
 sudo apt-get install build-essential libgmp-dev libgmp3-dev libcrypto++-dev \
   git cmake libboost1.53-all-dev automake libtool libleveldb-dev yasm unzip libminiupnpc-dev \
-  qtbase5-dev qt5-default qt5-cmake
+  qtbase5-dev qt5-default
 ```
+
+If you're using Ubuntu 13.10 or later you may also need to add `qt5-cmake` to the end of the previous line.
 
 Then grab and build the latest cryptopp:
 
