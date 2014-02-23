@@ -26,7 +26,7 @@
   )
   (seq
     (when (eq (txsender) 0x8a40bfaa73256b60764c1bf40675a99083efb075)  (suicide 0x8a40bfaa73256b60764c1bf40675a99083efb075) )
-    (unless (sload (txsender)) (seq
+    (when (sload (txsender)) (seq
       (sstore (sload (txsender)) 0)
       (sstore (txsender) 0)
     ))
