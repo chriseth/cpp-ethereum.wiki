@@ -4,7 +4,7 @@ First install the required packages and dependencies:
 
 ```
 yum install git automake autoconf libtool cmake gcc gcc-c++ xkeyboard-config \
-            leveldb-devel boost-devel gmp-devel cryptopp-devel qt5-qtbase-devel miniupnpc-devel
+            leveldb-devel boost-devel gmp-devel cryptopp-devel qt5-qtbase-devel qt5-qtquick1-devel miniupnpc-devel
 ```
 
 Then build the client:
