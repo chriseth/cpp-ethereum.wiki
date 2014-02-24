@@ -22,20 +22,18 @@ $ cd ..
 ### Compiling with Visual Studio Express 2013
 
 Ensure you have installed:
-- [Visual Studio Express 2013](http://www.microsoft.com/en-gb/download/details.aspx?id=40787)
-- On PATH: [bash, git, git-svn, wget](http://cygwin.com/install.html), [7z](http://www.7-zip.org/download.html)
+- [Visual Studio Express 2013 *](http://www.microsoft.com/en-gb/download/details.aspx?id=40787)
+- [Git for Windows 1.9.0+ **](http://msysgit.github.io/)
+- [7z (added to PATH)](http://www.7-zip.org/download.html)
 
-Clone and checkout "develop" branch of cpp-ethererum into an empty folder:
-```
-$ git clone git@github.com:ethereum/cpp-ethereum.git
-$ cd cpp-ethereum
-$ git checkout -b develop origin/develop
-$ cd ..
-```
-Execute (or otherwise run the commands) in the bash script [boostrap.sh](https://github.com/ethereum/cpp-ethereum/blob/develop/windows/bootstrap.sh):
-```
-$ cpp-ethereum/windows/bootstrap.sh
-```
-This will take a long time, mostly fetching, unpacking and compiling boost. The script is just a list of commands, it's not smart enough to recover from errors so if something goes wrong you'll need to sort it out manually.
+* Visual Studio Professional 2013 should also work, but this has not been tested.
 
-Open and compile cpp-ethereum/windows/Ethereum.sln with Visual Studio 2013.
+** Git for Windows includes (among other things) git, sed, curl which are needed for the build-script, plus perl-5.8 which is needed to compile Qt. The [Qt build instructions](http://qt-project.org/wiki/Building_Qt_5_from_Git) state that ActivePerl, ActivePython and Ruby are all required, however I've not found that to be necessary.
+
+Execute the following commands within Git Bash to download and compile Ethereum and all it's dependencies to the current directory:
+```
+$ curl -O https://raw.github.com/ethereum/cpp-ethereum/develop/windows/bootstrap.sh
+$ ./bootstrap.sh
+```
+
+This will fetch about 300MB of sources and take up to about an hour to compile. It should then be possible to compile and debug by opening Ethereum.sln with Visual Studio 2013. Updating cpp-ethereum using Git should not require a recompile of Qt and Boost unless additional libraries are needed. Should this happen I'll update bootstrap.sh to incrementally compile the missing dependencies.
