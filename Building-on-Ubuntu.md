@@ -39,6 +39,14 @@ cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release
 make
 ```
 
+If you're not interested in the GUI parts of Ethereum, then you can compile a purely headless build with:
+
+```
+cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release -DHEADLESS=1
+```
+
+If you do a headless build, there's no need to install the Qt dependencies mentioned earlier.
+
 If you're updating from a previous version and you find you get errors when running, delete your old block chain before restarting:
 
 ```
