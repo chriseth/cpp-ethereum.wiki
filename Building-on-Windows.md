@@ -23,7 +23,8 @@ $ cd ..
 
 Ensure you have installed:
 - [Visual Studio Express 2013](http://www.microsoft.com/en-gb/download/details.aspx?id=40787). The Professional edition should also work, but this has not been tested.
-- [Git for Windows 1.9.0+](http://msysgit.github.io/). This includes (among other things) git, sed, curl which are needed for bootstrap.sh, plus perl-5.8 which is needed to compile Qt. The [Qt build instructions](http://qt-project.org/wiki/Building_Qt_5_from_Git) state that ActivePerl, ActivePython and Ruby are all required, however that appears to not be necessary.
+- [ActivePython](http://www.python.org/download/releases/). python must be available on the PATH.
+- [Git for Windows 1.9.0+](http://msysgit.github.io/). This includes (among other things) git, sed, curl which are needed for bootstrap.sh, plus perl-5.8 which is needed to compile Qt. The [Qt build instructions](http://qt-project.org/wiki/Building_Qt_5_from_Git) suggest that ActivePerl, ActivePython and Ruby are all required, however git perl and ActivePython appear to be sufficient.
 - [7-Zip](http://www.7-zip.org/download.html). 7z.exe must be available on the PATH.
 
 Execute the following commands within Git Bash to download and compile Ethereum and all it's dependencies to the current directory:
