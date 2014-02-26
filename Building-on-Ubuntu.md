@@ -16,8 +16,6 @@ sudo apt-get install build-essential libgmp-dev libgmp3-dev libcrypto++-dev \
   qtbase5-dev qt5-default
 ```
 
-If you're using Ubuntu 13.10 or later you may also need to add `qt5-cmake` to the end of the previous line.
-
 Then grab and build the latest cryptopp:
 
 ```
