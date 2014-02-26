@@ -9,12 +9,14 @@ TODO: xcode-based build. proper linkage of cli tool.
 
 ### Install dependencies (homebrew)
     brew install boost --c++11  # this takes awhile
-    brew install qt5 cryptopp miniupnpc leveldb gmp
+    brew install cmake qt5 cryptopp miniupnpc leveldb gmp
 
-### Compiling
+### Clone source repo and create build folder
     git clone https://github.com/ethereum/cpp-ethereum.git
-    mkdir cpp-ethereum-build
-    cd cpp-ethereum-build
+    mkdir -p build # create build folder ('build' ignored by git)
+
+### Compile 
+    cd build
     cmake ../cpp-ethereum
     make -j6
     make install
