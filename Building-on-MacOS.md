@@ -17,7 +17,7 @@ TODO: xcode-based build. proper linkage of cli tool.
 
 ### Compile 
     cd build
-    cmake ../cpp-ethereum
+    cmake ..
     make -j6
     make install
 
