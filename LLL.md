@@ -21,7 +21,7 @@ In addition, several control flow operations are provided:
 And two shorthand forms for storing and loading to the permanent store:
 
 * `(INT)`, `(STRING)` treats the value as an address and fetches to the top of the stack the value from storage (i.e. executes a `PUSH` & `SLOAD`)
-* `(INT, EXPR)`, `(STRING, EXPR)` treats the first value as an address as above and stores the `EXPR` in storage at that address.
+* `(INT EXPR)`, `(STRING EXPR)` treats the first value as an address as above and stores the `EXPR` in storage at that address.
 
 It's inefficient, but you can generally use the last two as a sort of replacement for global variables. Set `i` to 0 with `("i" 0)` and read it back again with `("i")`.
 
