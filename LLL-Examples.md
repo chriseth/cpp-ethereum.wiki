@@ -1,3 +1,34 @@
+### Bank
+
+A very simple bank. You can send ether in a transaction to load your account with funds along with 20 * basefee. Withdraw your ether by specifying a data argument with the amount to withdraw (and attach an extra 125 * basefee). Withdraw to a different account by specifying a second data argument with the account.
+
+```
+(seq
+  ;; Stop unless there is at least the fee and the sender has a valid account.
+  (unless (and (> (txsender) 0xff) (>= (txvalue) (* 20 (basefee)))) (stop))
+
+    ;; Check to see if there's at least one argument (i.e. is a withdrawal) and 
+    ;; if the appropriate fees have been paid for withdrawal.
+    (if (and (txdatan)
+          (>= (txvalue) (* 125 (basefee)))
+          (>= (sload (txsender)) (txdata 0)) )
+      ;; Withdrawal:
+      (seq
+        ;; Subtract the value from the balance of the account
+        (sstore (txsender) (- (sload (txsender)) (txdata 0)))
+        ;; Transfer the funds either to...
+        (if (= (txdatan) 1)
+          (mktx (txsender) (txdata 0) 0)  ; ...the sender...
+          (mktx (txdata 1) (txdata 0) 0)  ; ...or the supplied account.
+        )
+      )
+      ;; Deposit; just increase the account balance by that amount.
+      (sstore (txsender) (+ (sload (txsender)) (- (txvalue) (* 20 (basefee)))) )
+    )
+  )	
+)
+```
+
 ### Name Registrar
 A simple name registeration service. Names (represented as 32-byte values whose left-most bytes store an ASCII string) are stored in the address space of the contract leading to the (160-bit ethereum) address of the name's owner.
 The owner addresses are similarly stored in the contract's address space with a value leading back to the  name.
