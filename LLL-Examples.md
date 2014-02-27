@@ -60,17 +60,23 @@ The owner addresses are similarly stored in the contract's address space with a 
 ```
 
 ### Splitter
-Simple cash splitter - removes 100 * basefee, then splits the rest amongst each of the addresses given as data items.
+Simple cash splitter - removes 150 * baseFee for each item plus one, then splits the rest amongst each of the addresses given as data items.
 ```
 (seq
   ;; Stop if the transaction is worth less than the usage fee (150 * (txdatan + 1) * basefee).
   (unless (> (txvalue) (* 150 (basefee) (+ 1 (txdatan)))) (stop))
+
+  ;; Set 'value' as the value to be paid out to each address.
   ("value" (/ (- (txvalue) (* 150 (basefee) (+ 1 (txdatan)))) (txdatan)))
-  ("i" 0)
-  (for (< ("i") (txdatan))
+
+  ;; Cycle through each address with 'i' being the index.
+  ("i" 0)                    ; Initialise 'i'.
+  (for (< ("i") (txdatan))   ; Exit once 'i' hits the argument count.
     (seq
+      ;; Send to 'i'th argument (assuming it's an address).
       (mktx (txdata ("i")) ("value") 0)
-      ("i" (+ ("i") 1))
+
+      ("i" (+ ("i") 1))      ; Increment 'i'.
     )
   )
 )
