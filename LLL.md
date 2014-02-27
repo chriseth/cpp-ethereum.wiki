@@ -27,19 +27,4 @@ It's inefficient, but you can generally use the last two as a sort of replacemen
 
 You'll generally want to enclose your programs with `(seq ...)` so you can execute more than a single expression.
 
-## Examples:
-
-Simple cash splitter - removes 100 finney, then splits the rest amongst each of the addresses given as data items.
-```
-(seq
-  (unless (gt (txvalue) 100finney) (stop))
-  ("value" (div (sub (txvalue) 100finney) (txdatan)))
-  ("i" 0)
-  (for (lt ("i") (txdatan))
-    (seq
-      (mktx (txdata ("i")) ("value") 0)
-      ("i" (add ("i") 1))
-    )
-  )
-)
-```
+See [LLL Examples] for examples.
