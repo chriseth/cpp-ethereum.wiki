@@ -5,7 +5,7 @@ It is Lisp-like in syntax rather than anything deeper and is designed to make ea
 A contract written in LLL takes the form of a single expression. An expression may be one of:
 
 * A quoted string e.g. `"Hello world!"` or `"This is \"Great\""`. Such strings have maximum 32 characters are evaluate to the 32 byte value with the ASCII encoding of the string aligned to the left-side (i.e. in the high-order bytes should it be interpreted as a big endian integer).
-* An integer, optionally prefixed with 0x for hex base and suffixed with any of the standard Ethereum denominations. e.g. `69`, `0x42` or `3finney`.
+* An integer, optionally prefixed with `0x` for hex base and suffixed with any of the standard Ethereum denominations. e.g. `69`, `0x42` or `3finney`.
 * An executed expression which takes the form of a parenthesised list of expressions e.g. `(add 1 2)`, with the first expression of the list being the operation and the others being operands.
 
 All instructions of the EVM-code 1 spec, excepting the hash instructions are valid, though you generally shouldn't need to use the stack manipulation and jump operations. The operands should be given in order from top of the stack downwards.
