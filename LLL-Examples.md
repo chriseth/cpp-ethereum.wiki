@@ -1,3 +1,4 @@
+## Name Registrar
 A simple name registeration service. Names (represented as 32-byte values whose left-most bytes store an ASCII string) are stored in the address space of the contract leading to the (160-bit ethereum) address of the name's owner.
 The owner addresses are similarly stored in the contract's address space with a value leading back to the  name.
 
@@ -55,5 +56,21 @@ The owner addresses are similarly stored in the contract's address space with a 
   )
 )
 
+)
+```
+
+## Splitter
+Simple cash splitter - removes 100 finney, then splits the rest amongst each of the addresses given as data items.
+```
+(seq
+  (unless (gt (txvalue) 100finney) (stop))
+  ("value" (div (sub (txvalue) 100finney) (txdatan)))
+  ("i" 0)
+  (for (lt ("i") (txdatan))
+    (seq
+      (mktx (txdata ("i")) ("value") 0)
+      ("i" (add ("i") 1))
+    )
+  )
 )
 ```
