@@ -1,6 +1,6 @@
 LLL is the Ethereum PoC Low-level Lisp-like Language.
 
-It is Lisp-like in syntax rather than anything deeper and is designed to make easier the task of writing a program in ES-1. It is automatically compiled in Ethereum PoC series including PoC-3 upwards.
+It is Lisp-like in syntax rather than anything deeper and is designed to make easier the task of writing a program in EVM-code 1, aka ES-1. It is automatically compiled in Ethereum PoC series including PoC-3 upwards.
 
 A contract written in LLL takes the form of a single expression. An expression may be one of:
 
@@ -25,12 +25,10 @@ And two shorthand forms for storing and loading to the permanent store:
 
 It's inefficient, but you can generally use the last two as a sort of replacement for global variables. Set `i` to 0 with `("i" 0)` and read it back again with `("i")`.
 
-There's also `AND` and `OR` for building boolean conditions (they skip evaluation of later, unneeded arguments like in C) and may be used for any non-zero number of arguments.
-
-The multi-ary operators `+`, `-`, `*`, `/` and `%` may be used, along side the binary operators `<`, `<=`, `>`, `>=`, `=` and `!=` and the unary operator `!`.
-
-e.g. `(AND 0 (= (+ 2 2 4) 8))` would evaluate to (i.e. leave atop the stack) `0` without evaluating the equality.
+There's also `and` and `or` for building boolean conditions (they skip evaluation of later, unneeded arguments like in C) and may be used for any non-zero number of arguments. The multi-ary operators `+`, `-`, `*`, `/` and `%` may be used, along side the binary operators `<`, `<=`, `>`, `>=`, `=` and `!=` and the unary operator `!`. e.g. `(or 0 (= (+ 2 2 4) 8))` would evaluate to (i.e. leave atop the stack) `0` without evaluating the equality.
 
 You'll generally want to enclose your programs with `(seq ...)` so you can execute more than a single expression.
+
+Finally, any comments should begin with a `;`, after which all text will be ignored until the end of the line.
 
 See [LLL Examples](LLL Examples) for examples.
