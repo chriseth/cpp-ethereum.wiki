@@ -32,7 +32,7 @@ The owner addresses are similarly stored in the contract's address space with a 
         ;; Stop if the address is in program space or if it's already registered.
         (unless (and
           (> (txdata 1) 0xff)
-          (! (sload (txdata 0)))
+          (! (sload (txdata 1)))
         ) (stop))
 
         ;; Store the address at the name and the name at the address.
