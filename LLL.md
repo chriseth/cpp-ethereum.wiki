@@ -27,4 +27,4 @@ It's inefficient, but you can generally use the last two as a sort of replacemen
 
 You'll generally want to enclose your programs with `(seq ...)` so you can execute more than a single expression.
 
-See [LLL Examples] for examples.
+See [LLL Examples](LLL Examples) for examples.
