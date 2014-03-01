@@ -23,8 +23,8 @@ If you're updating from a previous version and you get errors when running, dele
 rm -rf ~/.ethereum
 ```
 
-On Fedora 20 the configuration file of alethzero (which rely on QT) is located in  `~/.config/ethereum/alethzero.conf`.
+On Fedora 20 the configuration file of alethzero and waleth (which rely on QT) is located in  `~/.config/ethereum/alethzero.conf` and `~/.config/ethereum/walleth.conf` respectively
 
 You might then [[Configure a Server]].
 
-Once done, you can run your experimental Ethereum client with `./alethzero/alethzero`.
+Once done, you can run your Ethereum client with `./alethzero/alethzero`.
