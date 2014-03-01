@@ -62,7 +62,7 @@ The first thing to do is to check whether it's purely a depositing transaction o
 (seq
   (unless (>= (txvalue) (* 20 (basefee))) (stop))
   (if (txdatan)
-    (
+    (seq
       ;; TODO: Withdraw
     )
     ;; Else... Deposit
@@ -71,11 +71,30 @@ The first thing to do is to check whether it's purely a depositing transaction o
 )
 ```
 
-You'll notice we added a few comments. Now we have to implement the withdraw portion. To conduct a withdrawal, two things need to happen: subtract the withdrawal amount from the account balance and make a transaction to bestow the funds back to the sender.
+You'll notice we added a few comments. There is also the `if` operation that evaluates the second operand if the first is non-zero otherwise the third. You might put an imaginary "else" between the second and third operands.
 
-The first is easy enough: `(sstore (txsender) (- (sload (txsender)) (txdata 0)))`. We use the `txdata` operator to get the first data item of the transaction and then just `sstore` and `sload` as for depositing.
+Now we have to implement the withdraw portion. To conduct a withdrawal, two things need to happen: subtract the withdrawal amount from the account balance and make a transaction to bestow the funds back to the sender.
+
+The first is easy enough: we use the `txdata` operator to get the first data item of the transaction (`(txdata 0)`) and then just `sstore`, `sload` and `txsender` as for depositing.
 
 The second is quite easy, too. We use the `mktx` operator to make a new transaction that delivers the required amount of ether (`(txdata 0)`; the first data item to the transaction) to the sender's account (`(txsender)`): `(mktx (txsender) (txdata 0) 0)`. The final `0` is the number of data items for the transaction; none.
+
+So we end up with:
+
+```
+(seq
+  (unless (>= (txvalue) (* 20 (basefee))) (stop))
+  (if (txdatan)
+    ;; At least one data item... Withdraw
+    (seq
+      (sstore (txsender) (- (sload (txsender)) (txdata 0)))
+      (mktx (txsender) (txdata 0) 0)
+    )
+    ;; Else... Deposit
+    (sstore (txsender) (+ (sload (txsender)) (- (txvalue) (* 20 (basefee))) ) )
+  )
+)
+```
 
 ### Checks and Balances
 
