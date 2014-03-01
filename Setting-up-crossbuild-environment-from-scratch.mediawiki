@@ -3,7 +3,7 @@
 
 2) Install packages
     $ sudo apt-get update && sudo apt-get upgrade
-    $ sudo apt-get install build-essential libgmp-dev libgmp3-dev git cmake \
+    $ sudo apt-get install build-essential libgmp-dev libgmp3-dev git cmake m4 \
         libboost-all-dev automake libtool libleveldb-dev yasm unzip lzip libminiupnpc-dev \
         mingw-w64 gcc-mingw-w64 g++-mingw-w64 binutils-mingw-w64
 
