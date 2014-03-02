@@ -162,5 +162,9 @@ For the first deposit, we'll deposit one ether (minus banking charges) with our 
 
 Let's check that it went through alright; find your contract address in the _All Contracts_ pane and this time select it to inspect its storage. In here you'll see a big dump of EVM code which corresponds to the program we just authored and then one additional entry; this should be your address and it should denote that some considerable sum (a hex number next to your address, denominated in wei, and so it'll be quite big) is deposited for you.
 
-Let's check that it goes up when we make a second deposit.
+Let's check that it goes up when we make a second deposit. We'll make the deposit by clicking _Send_ again and wait for the transaction to be mined onto the block chain (or ensure _Preview_ is depressed). Selecting the contract again from the _All Contracts_ pane to inspect it should show you a higher amount next to your address in its state than before. If it doesn't something has gone wrong with your contract and you should check its code.
+
+Finally, we'll make a withdrawal of fund back to our account. Let's assume we want to take one ether back. All we must do is send a transaction to the contract making sure to pay the charge of 135 times the _basefee_ (100 szabo), and specify the amount to withdraw as a single item in the _Data_. So change the _Amount_ so it reads "13500 szabo" and write "1ether" (note that there's no space between the "1" and the "ether" - that's important) and click _Send_. Once that transaction goes through on to the block chain (or if you have _Preview_ down, then immediately) then you should see your account go up by an ether. If you then check your account with the bank (looking at the contract's state in _All Contracts_, you'll see that the amount associated with your address is reduced to just shy of an ether's worth of wei.
+
+And so you've just learnt to write, create and interact with a contract in Ethereum PoC. While pointless, the code we've made can be used a base for all sorts of contracts - currencies, lending banks, interest-giving banks, even reputation systems. Your imagination is the limit.
 
