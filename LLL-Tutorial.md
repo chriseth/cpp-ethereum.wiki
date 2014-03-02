@@ -1,3 +1,5 @@
+(By Gav Wood, 2014)
+
 ### Writing a Contract in LLL
 
 We're going to use PoC-3 build of AlethZero to write a simple contract in LLL, the Low-level Lisp-like Language. We'll assume you have a decent supply of ether to pay for this contract to be created. If you don't have so much, then you should mine for a little while to build up your supply.
