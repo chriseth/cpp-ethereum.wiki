@@ -77,7 +77,7 @@ Now we have to implement the withdraw portion. To conduct a withdrawal, two thin
 
 The first is easy enough: we use the `txdata` operator to get the first data item of the transaction (`(txdata 0)`) and then just `sstore`, `sload` and `txsender` as for depositing.
 
-The second is quite easy, too. We use the `mktx` operator to make a new transaction that delivers the required amount of ether (`(txdata 0)`; the first data item to the transaction) to the sender's account (`(txsender)`): `(mktx (txsender) (txdata 0) 0)`. The final `0` is the number of data items for the transaction; none.
+The second is quite easy, too. We use the `mktx` operator to make a new transaction that delivers the required amount of ether (`(txdata 0)`; the first data item to the transaction) to the sender's account (`(txsender)`). The final `0` of the operation is the number of data items for the transaction; none.
 
 So we end up with:
 
@@ -98,10 +98,69 @@ So we end up with:
 
 ### Checks and Balances
 
+So this is a minimal working implementation, however there are several things missing. First and foremost is that the `mktx` operation we execute for withdrawal costs us 100 times the _basefee_, yes when a withdrawal takes place, they can pay only the minimal 20 times; we should really bump up our price accordingly. To do this, we'll add an additional condition for withdrawal - that you must pay at least 135 times the _basefee_ (using the boolean `and` operator). So `(if (txdatan) ...` becomes
 
+```
+(if (and (txdatan) (>= (txvalue) (* 135 (basefee))) )
+  ...
+```
 
-### Final Touches
+So not they must pay the extra amount for withdrawing funds, however, nothing (aside from the contract running out of funds) is stopping them from withdrawing more than they have. We'll make a third check that ensures they have at least the amount they with to withdraw in their account with us. We just use the `txdata` and `sload` operators to determine this, so our final condition for withdrawal becomes:
 
-The only issue is that we're also storing the program in the lower portion of the memory (approximately the first 256 entries) and we don't want to stomp on our program in the unlikely event of someone with an address evaluating to a number less than 256 depositing cash with us.
+```
+(if (and
+    (txdatan)
+    (>= (txvalue) (* 135 (basefee)))
+    (>= (sload (txsender)) (txdata 0))
+  )
+  ...
+```
+
+### Low Sender
+
+The final issue is that we're also storing the program in the lower portion of the memory (approximately the first 256 entries) and we don't want to stomp on our program in the unlikely event of someone with an address evaluating to a number less than 256 depositing cash with us.
 
 So there are two ways around this. This first is to issue a check and stop if anyone sends from such a problematic address. The second is to simply add a sufficient value onto each address to guarantee they're higher than the last point in memory that we'll use.
+
+We'll take the quickest way out and deny "low-addresses", by putting in an extra condition at the very start, so the first `unless` now becomes:
+
+```
+(unless (and (> (txsender) 0xff) (>= (txvalue) (* 20 (basefee)))) (stop))
+```
+
+Leaving us with the final contract of:
+
+```
+(seq
+  ;; Stop unless there is at least the fee and the sender has a valid account.
+  (unless (and (> (txsender) 0xff) (>= (txvalue) (* 20 (basefee)))) (stop))
+
+  ;; Check to see if there's at least one argument (i.e. is a withdrawal) and 
+  ;; if the appropriate fees have been paid for withdrawal.
+  (if (and (txdatan)
+        (>= (txvalue) (* 135 (basefee)))
+        (>= (sload (txsender)) (txdata 0)) )
+    ;; At least one data item... Withdraw
+    (seq
+      ;; Subtract the value from the balance of the account
+      (sstore (txsender) (- (txvalue) (* 135 (basefee)) ) )
+      (mktx (txsender) (txdata 0) 0)
+    )
+    ;; Else... Deposit
+    (sstore (txsender) (+ (sload (txsender)) (- (txvalue) (* 20 (basefee)))) )
+  )
+)
+```
+
+### Creating and Using
+
+Now, once this LLL code is in the Data of the transaction, it's time to actually create the contract on the block chain. To do this we simply "send" the transaction.
+
+You'll see your contract-creation transaction become pending (see the _Pending Transactions_ pane), and after a little time, assuming there are miners on the network, you'll see it become written into the block chain (see the _Block Chain_ pane). Once in the block chain, you can interact with it! We'll make two deposit transactions and a withdrawal. You'll need to know the account address of your new contract. You'll see in initially the pending and then the block chain pane an item corresponding to your transaction; it will have one of your addresses (see _Owned Addresses_ pane; and remember it for later) followed by a "+>", denoting a contract creation transaction and then the new contract's address. Once your contract has been created, look down the list in _All Contracts_ until you find that same address of your new contract and double-click the item, which copies the full address into the clipboard.
+
+For the first deposit, we'll deposit one ether (minus banking charges) with our newly created bank. Paste the freshly copied contract address into the _To_ box and make sure the _Amount_ reads "1 ether". Clear the _Data_ box as we're not making a withdrawal, then click _Send_ and wait for it to move onto the block chain from the _Pending Transactions_ (or just press the _Preview_ button on the toolbar if you can't wait).
+
+Let's check that it went through alright; find your contract address in the _All Contracts_ pane and this time select it to inspect its storage. In here you'll see a big dump of EVM code which corresponds to the program we just authored and then one additional entry; this should be your address and it should denote that some considerable sum (a hex number next to your address, denominated in wei, and so it'll be quite big) is deposited for you.
+
+Let's check that it goes up when we make a second deposit.
+
