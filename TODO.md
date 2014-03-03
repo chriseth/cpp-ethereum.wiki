@@ -1,34 +1,32 @@
-### UP FOR GRABS
+### For PoC-4:
 
-For PoC-4:
-
-GUI [GAV]
+* GUI [GAV]
 - Make address/block chain list model-based, JIT populated.
 - Make everything else model-based.
 - Qt/QML class.
 
-Core
+* Core
 - Signalling for changes to State. [ERIC]
 
-Thread-Safety [TIM]
+* Thread-Safety [TIM]
 - BlockChain
 - TransactionQueue
 - State
 
-Robustness
+* Robustness
 - Store version alongside BC DB. Kill old DBs when protocol different. Remove block chain on protocol change (i.e. store protocol with block chain). [GAV]
 
-Cleanups & caching
+* Cleanups & caching
 - All caches should flush unused data (I'm looking at you, BlockChain) to avoid memory overload. [GAV]
 
 
-Generally:
+### Soonish
 
-Crypto stuff:
+* Crypto stuff:
 - kFromMessage
 - Check all the tweak instructions.
 
-Network:
+* Network:
 - *** Exponential backoff on bad connection.
 - *** Handle exception when no network.
 - Better handling of bad blocks
@@ -43,15 +41,15 @@ Network:
   - Solid communications?
 - Strategy for peer suggestion?
 
-Cleanups & caching
+* Cleanups & caching
 - State DB should keep only last few N blocks worth of nodes (except for restore points - configurable, defaults to every 30000th block - all blocks that are restore points should be stored so their stateRoots are known good).
 
-General:
+* General:
 - Better logging.
   - Colours.
   - Move over to new system.
 
-Robustness
+* Robustness
 - Remove aborts
 - Recover from all exceptions.
   - Especially RLP & other I/O.
@@ -59,42 +57,12 @@ Robustness
 - Better handling of corrupt blocks.
   - Kill DB & restart.
 
-GUI:
+* GUI:
 - Turn on/off debug channels.
 
+### Later
 
-### Marko
-
-Ubuntu builds
-- Raring (branch, local, x64 only :-( )
-- Quantal (branch) (Launchpad)
-- Saucy (master) (Launchpad)
-
-### Alex
-
-Mac build.
-Mac build instructions.
-
-### Eric
-
-Windows XC build.
-Windows XC build instructions.
-
-### Tim/Harv
-
-Windows MSVC build.
-Windows MSVC build instructions.
-
-LATER:
-
-Trie on DB.
+* Trie on DB.
 - Move the restore point stuff into block restore points
   - i.e. keep all nodes from last 127 blocks with counter, at 128, kill but keep every (60*24*7)th or so i.e. one per week as a restore point.
   - maybe allow this to be configured.
-
-
-### TIM
-
-Stateful Miner class.
-
-Better Mod-Exp.
