@@ -1,19 +1,19 @@
 ### For PoC-4:
 
-* GUI [GAV]
+GUI [GAV]
 - Make address/block chain list model-based, JIT populated.
 - Make everything else model-based.
 - Qt/QML class.
 
-* Core
+Core
 - Signalling for changes to State. [ERIC]
 
-* Thread-Safety [TIM]
+Thread-Safety [TIM]
 - BlockChain
 - TransactionQueue
 - State
 
-* Robustness
+Robustness
 - Store version alongside BC DB. Kill old DBs when protocol different. Remove block chain on protocol change (i.e. store protocol with block chain). [GAV]
 
 * Cleanups & caching
