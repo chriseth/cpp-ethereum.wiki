@@ -39,10 +39,10 @@ cd ..
 Then build the client;
 
 ```
-tar xzf cpp-ethereum-poc-X.tar.gz
+tar xjf cpp-ethereum-X.tar.bz2
 mkdir cpp-ethereum-build
 cd cpp-ethereum-build
-cmake ../cpp-ethereum-poc-X -DCMAKE_BUILD_TYPE=Release
+cmake ../cpp-ethereum-X -DCMAKE_BUILD_TYPE=Release
 make
 cd ..
 ```
