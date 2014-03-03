@@ -13,9 +13,6 @@ Thread-Safety [TIM]
 - TransactionQueue
 - State
 
-Robustness
-- Store version alongside BC DB. Kill old DBs when protocol different. Remove block chain on protocol change (i.e. store protocol with block chain). [GAV]
-
 Cleanups & caching
 - All caches should flush unused data (I'm looking at you, BlockChain) to avoid memory overload. [GAV]
 
