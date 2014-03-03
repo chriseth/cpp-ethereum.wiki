@@ -37,7 +37,11 @@ The owner addresses are similarly stored in the contract's address space with a 
 (seq
 
 ;; Stop if the value is less than 150 * basefee.
-(unless (> (txvalue) (* 150 (basefee))) (stop))
+(unless (and
+    (> (txvalue) (* 150 (basefee)))
+    (> (txsender) 0xff)
+  ) (stop)
+)
 
 ;; If there's at least one argument
 (if (txdatan)
