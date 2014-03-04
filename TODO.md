@@ -16,6 +16,8 @@ Thread-Safety [TIM]
 Cleanups & caching
 - All caches should flush unused data (I'm looking at you, BlockChain) to avoid memory overload. [GAV]
 
+Network:
+- "Error sending: Broken pipe" should only display once before killing session.
 
 ### Soonish
 
