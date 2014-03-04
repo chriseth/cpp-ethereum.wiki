@@ -107,7 +107,7 @@ So this is a minimal working implementation, however there are several things mi
   ...
 ```
 
-So not they must pay the extra amount for withdrawing funds, however, nothing (aside from the contract running out of funds) is stopping them from withdrawing more than they have. We'll make a third check that ensures they have at least the amount they with to withdraw in their account with us. We just use the `txdata` and `sload` operators to determine this, so our final condition for withdrawal becomes:
+So now they must pay the extra amount for withdrawing funds, however, nothing (aside from the contract running out of funds) is stopping them from withdrawing more than they have. We'll make a third check that ensures they have at least the amount they wish to withdraw in their account with us. We just use the `txdata` and `sload` operators to determine this, so our final condition for withdrawal becomes:
 
 ```
 (if (and
@@ -145,7 +145,7 @@ Leaving us with the final contract of:
     ;; At least one data item... Withdraw
     (seq
       ;; Subtract the value from the balance of the account
-      (sstore (txsender) (- (txvalue) (* 135 (basefee)) ) )
+      (sstore (txsender) (- (sload (txsender)) (txdata 0)))
       (mktx (txsender) (txdata 0) 0)
     )
     ;; Else... Deposit
