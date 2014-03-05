@@ -5,9 +5,8 @@ To build the very latest version of Ethereum (++), we'll assume you have Ubuntu 
 Before you begin, update your repositories:
 
 For 12.04 LTS (precise) qt5 and boost 1.53:
-
 ```
-sudo apt-add-repository ppa:ubuntu-sdk-team/ppa && sudo apt-add-repository ppa:apokluda/boost1.53 && sudo apt-get update
+sudo apt-add-repository ppa:ubuntu-sdk-team/ppa && sudo apt-add-repository ppa:apokluda/boost1.53
 ```
 
 ```
