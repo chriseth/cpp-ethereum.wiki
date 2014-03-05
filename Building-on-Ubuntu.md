@@ -8,6 +8,7 @@ For 12.04 LTS (precise) qt5 and boost 1.53:
 ```
 sudo apt-add-repository ppa:ubuntu-sdk-team/ppa && sudo apt-add-repository ppa:apokluda/boost1.53
 ```
+Also see http://www.swiftsoftwaregroup.com/upgrade-gcc-4-7-ubuntu-12-04/ for GCC 4.7, which may be required.
 
 ```
 sudo apt-get update && sudo apt-get upgrade
