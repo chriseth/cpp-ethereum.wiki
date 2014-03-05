@@ -7,8 +7,8 @@ For 12.04 LTS (precise), we need some backports. *** Also see http://www.swiftso
 sudo apt-add-repository ppa:ubuntu-sdk-team/ppa && sudo apt-add-repository ppa:apokluda/boost1.53
 sudo apt-get install libsnappy-dev 
 wget http://launchpadlibrarian.net/148520969/libleveldb-dev_1.13.0-1_amd64.deb && wget http://launchpadlibrarian.net/148520968/libleveldb1_1.13.0-1_amd64.deb && sudo dpkg -i libleveldb*1.13.0-1*deb
+#NOTE THIS IS UNRESOLVED - 12.04 build is still failing *** working on it - NOTE#
 ```
-
 
 Before you begin, update your repositories:
 ```
