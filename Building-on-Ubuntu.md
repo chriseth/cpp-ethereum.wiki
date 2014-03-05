@@ -2,12 +2,9 @@ This page assumes you want to build the bleeding-edge version of Ethereum. If yo
 
 To build the very latest version of Ethereum (++), we'll assume you have Ubuntu Linux 13.10. Other versions should work very similarly, but they're not yet tested. (Feel free to edit this with your experiences/tips/fixes.)
 
-For 12.04 LTS (precise) qt5 and boost 1.53, we need some backports:
+For 12.04 LTS (precise) qt5 and boost 1.53, we need some backports. Also see http://www.swiftsoftwaregroup.com/upgrade-gcc-4-7-ubuntu-12-04/ for GCC 4.7, which is required.
 ```
 sudo apt-add-repository ppa:ubuntu-sdk-team/ppa && sudo apt-add-repository ppa:apokluda/boost1.53
-```
-Also see http://www.swiftsoftwaregroup.com/upgrade-gcc-4-7-ubuntu-12-04/ for GCC 4.7, which is required.
-```
 sudo apt-get install libsnappy-dev 
 wget http://launchpadlibrarian.net/148520969/libleveldb-dev_1.13.0-1_amd64.deb && wget http://launchpadlibrarian.net/148520968/libleveldb1_1.13.0-1_amd64.deb && sudo dpkg -i libleveldb*1.13.0-1*deb
 ```
