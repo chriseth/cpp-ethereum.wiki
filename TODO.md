@@ -1,5 +1,7 @@
 ### For PoC-4:
 
+BUG: Block chain doesn't always download fully.
+
 GUI [GAV]
 - Make address/block chain list model-based, JIT populated.
 - Make everything else model-based.
