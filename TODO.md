@@ -28,6 +28,8 @@ Crypto stuff:
 Network:
 - *** Exponential backoff on bad connection.
 - *** Handle exception when no network.
+- *** Only download blocks from one peer at once.
+  - Parallelise block download.
 - Better handling of bad blocks
   - Track which peers passed which blocks and punish them.
   - Don't pass on block until they're known good.
