@@ -25,7 +25,7 @@ And two shorthand forms for storing and loading to the permanent store:
 
 It's inefficient, but you can generally use the last two as a sort of replacement for global variables. Set `i` to 0 with `("i" 0)` and read it back again with `("i")`.
 
-There's also `and` and `or` for building boolean conditions (they skip evaluation of later, unneeded arguments like in C) and may be used for any non-zero number of arguments. The multi-ary operators `+`, `-`, `*`, `/` and `%` may be used, along side the binary operators `<`, `<=`, `>`, `>=`, `=` and `!=` and the unary operator `!`. e.g. `(or 0 (= (+ 2 2 4) 8))` would evaluate to (i.e. leave atop the stack) `0` without evaluating the equality.
+There's also `and` and `or` for building boolean conditions (they skip evaluation of later, unneeded arguments like in C) and may be used for any non-zero number of arguments. The multi-ary operators `+`, `-`, `*`, `/` and `%` may be used, along side the binary operators `<`, `<=`, `>`, `>=`, `=` and `!=` and the unary operator `!`. e.g. `(and 0 (= (+ 2 2 4) 8))` would evaluate to (i.e. leave atop the stack) `0` without evaluating the equality.
 
 You'll generally want to enclose your programs with `(seq ...)` so you can execute more than a single expression.
 
