@@ -20,6 +20,7 @@ Cleanups & caching
 
 Network:
 - "Error sending: Broken pipe" should only display once before killing session.
+- Genesis block to encode network/PoC version.
 
 ### Soonish
 
