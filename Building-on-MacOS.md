@@ -1,5 +1,20 @@
 Although Mavericks is required for compiling the app, the app has been tested to run on 10.8 and 10.9. 
 
+## Install with Homebrew
+
+Homebrew Tap for Ethereum https://github.com/caktux/homebrew-ethereum
+
+```
+brew tap caktux/ethereum
+brew install ethereum
+brew link ethereum --overwrite
+brew linkapps
+```
+
+Then `open /Applications/AlethZero.app` or run `eth` (with `-i` for interactive mode)
+
+More on options and patches: https://github.com/caktux/homebrew-ethereum
+
 TODO: xcode-based build. proper linkage of cli tool.
 
 ### Prerequisites
