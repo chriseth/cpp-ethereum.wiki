@@ -122,8 +122,6 @@ So now they must pay the extra amount for withdrawing funds, however, nothing (a
 
 The final issue is that we're also storing the program in the lower portion of the memory (approximately the first 256 entries) and we don't want to stomp on our program in the unlikely event of someone with an address evaluating to a number less than 256 depositing cash with us.
 
-So there are two ways around this. This first is to issue a check and stop if anyone sends from such a problematic address. The second is to simply add a sufficient value onto each address to guarantee they're higher than the last point in memory that we'll use.
-
 We'll take the quickest way out and deny "low-addresses", by putting in an extra condition at the very start, so the first `unless` now becomes:
 
 ```
