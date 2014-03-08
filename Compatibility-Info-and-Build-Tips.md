@@ -6,6 +6,26 @@ Please use this page to specify any hints on the compatibility of the Ethereum s
 
 Works with build instructions as per the Wiki
 
+## Debian
+### Wheezy
+Works similar to Ubuntu, but needs newer versions of libboost and libminiupnpc. The following creates a headless build:
+* Install the following packages:
+```
+sudo apt-get install build-essential libgmp-dev libgmp3-dev libcrypto++-dev \
+  git cmake  automake libtool libleveldb-dev yasm unzip
+```
+Create a directory for the libraries which will be built, as you probably don't want them as system libraries. This will be used as a prefix for the builds. Add `<prefix>/lib` and `<prefix>/usr/lib` to your LD_LIBRARY_PATH. Add `<prefix>/include` and `<prefix>/usr/include` to your C_INCLUDE_PATH and CPLUS_INCLUDE_PATH.
+
+Download miniupnpc-1.6.20120502.tar.gz from http://miniupnp.tuxfamily.org/ , unpack and build it. Install it with `PREFIX=<prefix> make install`
+
+Download boost_1_55_tar.bz2 from boost.org. Build according to the instructions and install with `b2 install --prefix=<prefix>`
+
+Build cryptopp562 and SECP256k1 according to the Ubuntu-instructions.
+
+Pull the ethereum source from git and edit the file cpp-ethereum/CMakeLists.txt. Add your prefix-dir at a location of your choice `LINK_DIRECTORIES(<prefix>/lib)`
+
+The rest works like on Ubuntu. Don't forget to add `-DHEADLESS=1` to the cmake-call! 
+
 ## Other Distributions
 
 The current ethereum client depends on an older version of libminiupnpc. The client has been successfully tested with libminiupnpc 1.6.2 which is the version Ubuntu currently uses.
