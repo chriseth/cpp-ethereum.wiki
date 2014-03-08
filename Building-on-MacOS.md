@@ -15,6 +15,7 @@ Then `open /Applications/AlethZero.app` or run `eth` (with `-i` for interactive 
 
 More on options and patches: https://github.com/caktux/homebrew-ethereum
 
+## Manual Build
 TODO: xcode-based build. proper linkage of cli tool.
 
 ### Prerequisites
