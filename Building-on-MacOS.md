@@ -7,7 +7,6 @@ Homebrew Tap for Ethereum https://github.com/caktux/homebrew-ethereum
 ```
 brew tap caktux/ethereum
 brew install ethereum
-brew link ethereum --overwrite
 brew linkapps
 ```
 
