@@ -38,6 +38,12 @@ cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release
 make
 ```
 
+If you're building with Linux you will need to specify the CMAKE_THREAD_LIBS_INIT (there's a "pull request":https://github.com/ethereum/cpp-ethereum/pull/113 for this in develop branch)
+
+```
+cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release -DHEADLESS=1 -DCMAKE_THREAD_LIBS_INIT=pthread
+```
+
 If you're not interested in the GUI parts of Ethereum, then you can compile a purely headless build with:
 
 ```
