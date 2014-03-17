@@ -35,4 +35,4 @@ $ curl -O https://raw.github.com/ethereum/cpp-ethereum/develop/windows/bootstrap
 $ ./bootstrap.sh
 ```
 
-This will fetch about 300MB of sources and take up to about an hour to compile. It should then be possible to compile and debug by opening Ethereum.sln with Visual Studio 2013. Executing bootstrap.sh again should only be necessary if in future Ethereum requires additional libaries that weren't compiled in the previous run.
+This will fetch about 300MB of sources and take up to about an hour to compile (be aware that it may take much longer depending on your system). It should then be possible to compile and debug by opening Ethereum.sln with Visual Studio 2013. Executing bootstrap.sh again should only be necessary if in future Ethereum requires additional libaries that weren't compiled in the previous run.
