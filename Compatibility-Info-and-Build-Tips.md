@@ -6,6 +6,14 @@ Please use this page to specify any hints on the compatibility of the Ethereum s
 
 Works with build instructions as per the Wiki
 
+####Linking against the correct version of Cryptopp
+
+If during the build process you get `undefined reference to vtable for CryptoPP::SHA3` linking errors, you may be linking against the wrong version of the Cryptopp library. Please check that your cpp-ethereum, cpp-ethereum-build and cryptopp562 are all in the same directory, then remove the system version of librypto++-dev
+
+`apt-get remove libcrypto++-dev`
+
+Check the output of this command: you may need to remove some directories omitted by `apt-get remove` manually. Recompile, and hopefully now the build will link against the correct version of Cryptopp. More info can be found  [here](https://github.com/ethereum/cpp-ethereum/issues/46#issuecomment-37817319)
+
 ## Debian
 ### Wheezy
 Works similar to Ubuntu, but needs newer versions of libboost and libminiupnpc. The following creates a headless build:
