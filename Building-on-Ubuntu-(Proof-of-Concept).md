@@ -37,12 +37,13 @@ cd ..
 ```
 
 Then build the client;
+**update with the correct version number**
 
 ```
-tar xjf cpp-ethereum-**<version>**.tar.bz2
+tar xjf cpp-ethereum-<version>.tar.bz2
 mkdir cpp-ethereum-build
 cd cpp-ethereum-build
-cmake ../cpp-ethereum-**<version>** -DCMAKE_BUILD_TYPE=Release
+cmake ../cpp-ethereum-<version> -DCMAKE_BUILD_TYPE=Release
 make
 cd ..
 ```
@@ -56,12 +57,13 @@ sudo apt-get install qtbase5-dev qt5-default
 ```
 
 And then just build it:
+**update with the correct version number**
 
 ```
 cd cpp-ethereum-build
 mkdir alephzero
 cd alephzero
-qmake ../../cpp-ethereum-poc-**<version>**/alephzero
+qmake ../../cpp-ethereum-poc-<version>/alephzero
 make
 ```
 
