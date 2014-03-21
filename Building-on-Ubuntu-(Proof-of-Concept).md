@@ -39,10 +39,10 @@ cd ..
 Then build the client;
 
 ```
-tar xjf cpp-ethereum-X.tar.bz2
+tar xjf cpp-ethereum-**<version>**.tar.bz2
 mkdir cpp-ethereum-build
 cd cpp-ethereum-build
-cmake ../cpp-ethereum-X -DCMAKE_BUILD_TYPE=Release
+cmake ../cpp-ethereum-**<version>** -DCMAKE_BUILD_TYPE=Release
 make
 cd ..
 ```
@@ -61,7 +61,7 @@ And then just build it:
 cd cpp-ethereum-build
 mkdir alephzero
 cd alephzero
-qmake ../../cpp-ethereum-poc-X/alephzero
+qmake ../../cpp-ethereum-poc-**<version>**/alephzero
 make
 ```
 
