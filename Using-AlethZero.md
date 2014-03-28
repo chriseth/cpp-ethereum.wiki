@@ -14,7 +14,7 @@ AlethZero has seven panes;
 * **Network** (Middle right): Shows a list of all the nodes you are connected to
 * **Pending** (Bottom right): All the transactions on the network that have not been included in a block
 
-The statusbar at the bottom of AlethZero shows your total account balance, number of peers and some information about the block chain size and difficulty
+The statusbar at the bottom of AlethZero shows your total account balance, number of peers and some information about the block chain size and difficulty. You can also watch video instructions ([YouTube: Joel's First Time Using the Ethereum AlethZero Client]((https://www.youtube.com/watch?v=vXGH6q43i_k))) for version v3.11
 
 Interaction with AlethZero happens on the toolbar along the top; the 'Connect' button is used to begin the network subsystem and start listening for connections. To make your first connection into the network, enter the details of the peer you wish to connect to, or, if you want to connect to the global test network, leave it as it is and click 'OK'.
 
