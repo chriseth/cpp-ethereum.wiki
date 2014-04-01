@@ -1,6 +1,6 @@
 ### Bank
 
-A very simple bank. You can send ether in a transaction to load your account with funds along with 20 gas. Withdraw your ether by specifying a data argument with the amount to withdraw (and attach an extra 125 gas). Withdraw to a different account by specifying a second data argument with the account.
+A very simple bank. You can send ether in a transaction to load your account with funds. Withdraw your ether by specifying a 32-byte data argument of the amount to withdraw. Withdraw to a different account by specifying a second data argument with the account.
 
 ```
     (if (>= (sload (caller)) (calldataload 0))
@@ -24,19 +24,19 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
 ```
 (seq
   ;; Set @0 to the number of receivers.
-  (mstore 0 (/ calldatasize 20))
+  (mstore 0 (/ (calldatasize) 20))
 
-  ;; Set @1 as the value to be paid out to each address.
-  (mstore 1 (/ (- (callvalue) (mload 0))))
+  ;; Set @32 as the value to be paid out to each address.
+  (mstore 32 (/ (callvalue) (mload 0)))
 
-  ;; Cycle through each address with @2 being the index.
-  (mstore 2 0)                    ; Initialise @2.
-  (for (< (mload 2) (mload 0))   ; Exit once @2 hits the argument count.
+  ;; Cycle through each address with @64 being the index.
+  (mstore 64 0)                    ; Initialise @64.
+  (for (< (mload 64) (mload 0))   ; Exit once @64 hits the argument count.
     (seq
       ;; Send to 'i'th argument (assuming it's an address).
-      (call (calldata (* (mload 2) 20)) (mload 1) 0 0 0 0 0)
+      (call (calldataload (* (mload 64) 20)) (mload 32) 0 0 0 0 0)
 
-      (mstore 2 (+ (mload 2) 1))      ; Increment @2.
+      (mstore 64 (+ (mload 64) 1))      ; Increment @64.
     )
   )
 )
