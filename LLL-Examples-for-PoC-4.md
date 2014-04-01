@@ -15,7 +15,7 @@ A very simple bank. You can send ether in a transaction to load your account wit
         )
       )
       ;; Deposit; just increase the account balance by that amount.
-      (sstore (txsender) (+ (sload (txsender)) (txvalue)))
+      (sstore (caller) (+ (sload (caller)) (callvalue)))
     )
 ```
 
