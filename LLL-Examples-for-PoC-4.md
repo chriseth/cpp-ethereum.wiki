@@ -48,6 +48,10 @@ The owner addresses are similarly stored in the contract's address space with a 
     ))
   )
 )
+(seq
+  (sstore (address) "NameReg")
+  (sstore "NameReg" (address))
+)
 ```
 
 ### Splitter
