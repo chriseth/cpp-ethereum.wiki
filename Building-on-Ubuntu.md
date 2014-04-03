@@ -31,13 +31,11 @@ sudo apt-get install qtbase5-dev qt5-default qtdeclarative5-dev # for GUI. No ne
 
 ### Precise 12.04
 
-#NOTE THIS IS UNRESOLVED - build is still failing *** working on it - NOTE#
-
+**incomplete**
 For this release we need some backports. 
-*** Also see http://www.swiftsoftwaregroup.com/upgrade-gcc-4-7-ubuntu-12-04/ for GCC 4.7, which is required.
+see http://www.swiftsoftwaregroup.com/upgrade-gcc-4-7-ubuntu-12-04/ for GCC 4.7, which is required.
 ```
 sudo apt-add-repository ppa:ubuntu-sdk-team/ppa && sudo apt-add-repository ppa:apokluda/boost1.53
-sudo apt-get install libsnappy-dev 
 wget http://launchpadlibrarian.net/148520969/libleveldb-dev_1.13.0-1_amd64.deb && wget http://launchpadlibrarian.net/148520968/libleveldb1_1.13.0-1_amd64.deb && sudo dpkg -i libleveldb*1.13.0-1*deb
 ```
 
@@ -70,7 +68,7 @@ sudo make install
 If you're not interested in the GUI parts of Ethereum, then you can compile the command line interface (CLI) client with a purely headless build:
 
 ```
-cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release -DHEADLESS=1
+cmake .. -DCMAKE_BUILD_TYPE=Release -DHEADLESS=1
 ```
 
 If you do a headless build, there's no need to install the Qt dependencies mentioned earlier.
