@@ -28,10 +28,10 @@ If the client does any mining, any proceeds will be placed in the account identi
 Creating this instance initialises the databases (if they don't already exist), but does little else. We're not on the network yet! To connect to the network, we use `startNetwork()`:
 
 ```
-client.startNetwork(30303, "54.72.31.55", 30303, eth::NodeMode::Full, 5, "", true);
+client.startNetwork(30303, "54.72.31.55", 30303);
 ```
 
-This call puts us on the Ethereum peer network. We have to specify the port on which we want to listen (the first `30303`), the initial peer to which we want to connect (`"54.72.31.55"`, the PoC-4 testnet nexus, but any other peer will do if you know their address), the port to connect on (the second `30303`). We also specify a bunch of parameters about how our peer behaves, in this case we want a full peer, maintaining  ideally 5 connections and we don't know its public IP but we'll use UPnP to determine that and set up any port forwarding (`true`, this will make this call block for a second or two).
+This call puts us on the Ethereum peer network. We have to specify the port on which we want to listen (the first `30303`), the initial peer to which we want to connect (`"54.72.31.55"`, the PoC-4 testnet nexus, but any other peer will do if you know their address), the port to connect on (the second `30303`). There are  also bunch of parameters about how our peer behaves which we leave at the defaults; in this case we want a full peer, maintaining ideally 5 connections and we don't know its public IP but we'll use UPnP to determine that and set up any port forwarding (this will make this call block for a second or two).
 
 Once made, a second thread will service the network; you need to do nothing.
 
@@ -40,7 +40,7 @@ Once made, a second thread will service the network; you need to do nothing.
 So to query state of the network we use the `State` class. It's quite complex, but for just querying information, the usage is pretty straightforward. Suppose we want to check our balance (of the account we created earlier, stored in `me`):
 
 ```
-u256 myBalance = client.state().balance(me);
+eth::u256 myBalance = client.state().balance(me.address());
 if (myBalance > 0)
 {}   // Got Ether! :-)
 else
@@ -52,7 +52,7 @@ In this case we just use the `State::balance()` method and get the state from th
 Suppose we have a contract address (`myContract`, let's say) and we wish to query what is stored at address index `3`:
 
 ```
-Address myContract;
+eth::Address myContract;
 // ...
 eth::u256 at3 = client.state().contractStorage(myContract, 3);
 ```
@@ -133,7 +133,7 @@ client.transact(me.secret(), 0, donations);
 This will run the same code as before, but this time, the caller is the same as the original creator and so it would suicide, depositing the entire balance (which is apparently just Alice's measly 100 Finney). And so, all other things being equal, we should be able to assert that we have 100 Finney more than we had earlier (stored in `myBalance`):
 
 ```
-assert (client.state().balance(me) == myBalance + 100 * finney);
+std::assert (client.state().balance(me) == myBalance + 100 * eth::finney);
 ```
 
 And that's it. Any questions?
