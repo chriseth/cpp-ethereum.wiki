@@ -21,7 +21,9 @@ eth::KeyPair me = eth::KeyPair::create();
 eth::Client client("My App", me.address(), "./MyApp");
 ```
 
-This creates a client `client` whose network ID is "My App" and which stores the various disk-backed databases in the directory "./MyApp" (relative to the working directory of the application). If the client does any mining, any proceeds will be placed in the account identified by our newly created keypair `me`. Using this code, it'd change each time you run the application. Hardly ideal. You'd want to generate it once and use that one generated address throughout.
+This creates a client `client` whose network ID is "My App" and which stores the various disk-backed databases in the directory "./MyApp" (relative to the working directory of the application). You'll probably want to use a more permanently known path than the current directory; `eth::getDataDir()` might help you there.
+
+If the client does any mining, any proceeds will be placed in the account identified by our newly created keypair `me`. Using this code, it'd change each time you run the application. Hardly ideal. You'd want to generate it once and use that one generated address throughout.
 
 Creating this instance initialises the databases (if they don't already exist), but does little else. We're not on the network yet! To connect to the network, we use `startNetwork()`:
 
