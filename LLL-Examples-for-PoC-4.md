@@ -40,7 +40,7 @@ The owner addresses are similarly stored in the contract's address space with a 
   ;; No arguments - either deregister or suicide (if it's from owner's address).
   (seq
     ;; Suicide if it's from owner's address.
-    (when (= (caller) 0x8a40bfaa73256b60764c1bf40675a99083efb075)  (suicide 0x8a40bfaa73256b60764c1bf40675a99083efb075) )
+    (when (= (caller) (0x69))  (suicide (caller)) )
 
     ;; Otherwise, just deregister any name sender has, if they are registered.
     (when (sload (caller)) (seq
@@ -53,6 +53,7 @@ The owner addresses are similarly stored in the contract's address space with a 
 (seq
   (sstore (address) "NameReg")
   (sstore "NameReg" (address))
+  (0x69 (caller))
 )
 ```
 
@@ -77,4 +78,19 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
     )
   )
 )
+```
+
+### Key-value publisher
+
+```
+(when (= (caller) (0x69))
+    (for (< (mload 0) (calldatasize)) (seq
+      (sstore
+        (calldataload (mload 0))
+        (calldataload (+ (mload 0) 32))
+      )
+      (mstore 0 (+ (mload 0) 64))
+    ))
+)
+(0x69 (caller))
 ```
