@@ -27,13 +27,14 @@ The owner addresses are similarly stored in the contract's address space with a 
 ;; If there's at least one argument
 (if (calldatasize)
   (seq
-
     ;; Stop if the first arg (name) has already been registered.
     (when (sload (calldataload 0)) (stop))
 
     ;; Store sender at name, and name at sender.
+    (when (sload (caller)) (sstore (sload (caller)) 0))
     (sstore (calldataload 0) (caller))
     (sstore (caller) (calldataload 0))
+    (stop)
   )
 
   ;; No arguments - either deregister or suicide (if it's from owner's address).
@@ -46,6 +47,7 @@ The owner addresses are similarly stored in the contract's address space with a 
       (sstore (sload (caller)) 0)
       (sstore (caller) 0)
     ))
+    (stop)
   )
 )
 (seq
