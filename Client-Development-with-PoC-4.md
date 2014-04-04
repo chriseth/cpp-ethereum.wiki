@@ -4,7 +4,11 @@ This document serves as a quick guide to doing client development on the Ethereu
 
 To utilise the Ethereum network for your application you must create a new Ethereum client. Though a non-trivial undertaking, it is fairly streamlined. As of PoC-4 there is no "node server", JSON-RPC interface or other such multiplexing mechanism.
 
-The Ethereum library, libethereum, gives you all the APIs you need to develop a new Ethereum client, however for ease of development, a single class is provided in order to streamline your path to a useful client, called, surprisingly enough, `Client`. Find the header at libethereum/Client.h.
+To use any of this, you're going to need a development build of cpp-ethereum (see github.com/ethereum/cpp-ethereum and it's wiki for how to do that). Once built, you'll end up with libethereum and a bunch of clients. You'll be using libethereum. 
+
+The Ethereum library, libethereum, gives you all the APIs you need to develop a new Ethereum client, however for ease of development, a single class is provided in order to streamline your path to a useful client, called, surprisingly enough, `Client`.
+
+Find the header at libethereum/Client.h. You'll need to link your code to libethereum.a (or .so, .dylib, .lib, .dll depending on your platform and build settings).
 
 ### Client class overview
 
