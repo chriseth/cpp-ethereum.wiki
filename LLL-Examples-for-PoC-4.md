@@ -66,11 +66,10 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
   [pay] (/ (callvalue) @count)
 
   ;; Cycle through each address
-  (for (< @i @count) {
+  (for () (< @i @count) [i](+ @i 1)
     ;; Send to 'i'th argument (assuming it's an address).
     (call (calldataload (* @i 20)) @pay 0 0 0 0 0)
-    [i](+ @i 1)
-  })
+  )
 }
 ```
 
@@ -79,10 +78,9 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
 ```
 [[69]] (caller))
 (when (= (caller) @@69)
-  (for (< @0 (calldatasize)) {
-    [[ (calldataload @0) ]] (calldataload (+ @0 32))
-    [0](+ @0 64)
-  })
+  (for () (< @i (calldatasize)) [0](+ @i 64)
+    [[ (calldataload @i) ]] (calldataload (+ @i 32))
+  )
 )
 ```
 
