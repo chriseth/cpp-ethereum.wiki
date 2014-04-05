@@ -30,10 +30,9 @@ There's also short form for accessing memory:
 Any otherwise undefined text strings are assumed to be variable definitions, thus a for loop to count between 0 to 9 looks something like:
 
 ```
-(for (< @i 10) {
+(for [i]:0 (< @i 10) [i](+ @i 1) 
   ;; do something
-  [i](+ @i 1)
-})
+)
 ```
 
 There's also `and` and `or` for building boolean conditions (they skip evaluation of later, unneeded arguments like in C) and may be used for any non-zero number of arguments. The multi-ary operators `+`, `-`, `*`, `/` and `%` may be used, along side the binary operators `<`, `<=`, `>`, `>=`, `=` and `!=` and the unary operator `!`. e.g. `(and 0 (= (+ 2 2 4) 8))` would evaluate to (i.e. leave atop the stack) `0` without evaluating the equality.
