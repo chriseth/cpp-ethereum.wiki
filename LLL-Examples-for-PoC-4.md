@@ -103,7 +103,7 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
   (call 0x929b11b8eeea00966e873a241d4b67f7540d1f38 0 0 0 7 0 0)
 }
 {
-  (when (!= (calldatasize) 64) (stop))
+  (when (!= (calldatasize) 64) (stop))      ; stop if there's not enough data passed.
   [fromBal] @@(caller)
   [toBal]: @@(calldataload 0)
   [value]: (calldataload 32)
