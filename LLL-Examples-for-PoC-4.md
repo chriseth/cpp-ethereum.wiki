@@ -1,4 +1,4 @@
-### Key-value publisher
+### Key-Value Publisher
 
 ```
 [[69]] (caller))
