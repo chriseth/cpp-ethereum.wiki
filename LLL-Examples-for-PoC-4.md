@@ -3,20 +3,20 @@
 A very simple bank. You can send ether in a transaction to load your account with funds. Withdraw your ether by specifying a 32-byte data argument of the amount to withdraw. Withdraw to a different account by specifying a second data argument with the account.
 
 ```
-    (if (>= (sload (caller)) (calldataload 0))
-      ;; Withdrawal:
-      (seq
-        ;; Subtract the value from the balance of the account
-        (sstore (caller) (- (sload (caller)) (calldataload 0)))
-        ;; Transfer the funds either to...
-        (if (<= (calldatasize) 32)
-          (call (caller) (calldataload 0) 0 0 0 0 0)  ; ...the sender...
-          (call (calldataload 32) (calldataload 0) 0 0 0 0 0)  ; ...or the supplied account.
-        )
-      )
-      ;; Deposit; just increase the account balance by that amount.
-      (sstore (caller) (+ (sload (caller)) (callvalue)))
+(if (>= (sload (caller)) (calldataload 0))
+  ;; Withdrawal:
+  (seq
+    ;; Subtract the value from the balance of the account
+    (sstore (caller) (- (sload (caller)) (calldataload 0)))
+    ;; Transfer the funds either to...
+    (if (<= (calldatasize) 32)
+      (call (caller) (calldataload 0) 0 0 0 0 0)  ; ...the sender...
+      (call (calldataload 32) (calldataload 0) 0 0 0 0 0)  ; ...or the supplied account.
     )
+  )
+  ;; Deposit; just increase the account balance by that amount.
+  (sstore (caller) (+ (sload (caller)) (callvalue)))
+)
 ```
 
 ### Name Registrar
@@ -24,6 +24,12 @@ A simple name registeration service. Names (represented as 32-byte values whose 
 The owner addresses are similarly stored in the contract's address space with a value leading back to the  name.
 
 ```
+;; Initialiser...
+(seq
+  (sstore (address) "NameReg")
+  (sstore "NameReg" (address))
+  (0x69 (caller))
+)
 ;; If there's at least one argument
 (if (calldatasize)
   (seq
@@ -49,11 +55,6 @@ The owner addresses are similarly stored in the contract's address space with a 
     ))
     (stop)
   )
-)
-(seq
-  (sstore (address) "NameReg")
-  (sstore "NameReg" (address))
-  (0x69 (caller))
 )
 ```
 
@@ -83,14 +84,29 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
 ### Key-value publisher
 
 ```
-(when (= (caller) (0x69))
-    (for (< (mload 0) (calldatasize)) (seq
-      (sstore
-        (calldataload (mload 0))
-        (calldataload (+ (mload 0) 32))
-      )
-      (mstore 0 (+ (mload 0) 64))
-    ))
+[[69]] (caller))
+(when (= (caller) @@69)
+  (for (< @0 (calldatasize)) (seq
+    [[ (calldataload @0) ]] (calldataload (+ @0 32))
+    [0](+ @0 64)
+  ))
 )
-(0x69 (caller))
+```
+
+### Currency
+
+```
+(seq
+  [[ (caller) ]]: 0x1000000000000000000000000
+  [0] "GavCoin"
+  (call 0x2d0aceee7e5ab874e22ccf8d1a649f59106d74e8 0 0 0 7 0 0)
+)
+(seq
+  [fromBal] @@(caller)
+  [toBal]: @@(calldataload 0)
+  [value]: (calldataload 32)
+  (when (< @fromBal @value) (stop))
+  [[ (caller) ]]: (- @fromBal @value)
+  [[ (calldataload 0) ]]: (+ @toBal @value)
+)
 ```
