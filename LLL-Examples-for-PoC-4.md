@@ -1,21 +1,11 @@
-### Bank
-
-A very simple bank. You can send ether in a transaction to load your account with funds. Withdraw your ether by specifying a 32-byte data argument of the amount to withdraw. Withdraw to a different account by specifying a second data argument with the account.
+### Key-value publisher
 
 ```
-(if (>= @@(caller) (calldataload 0))
-  ;; Withdrawal:
-  {
-    ;; Subtract the value from the balance of the account
-    [[ (caller) ]] (- @@(caller) (calldataload 0))
-    ;; Transfer the funds either to...
-    (if (<= (calldatasize) 32)
-      (call (caller) (calldataload 0) 0 0 0 0 0)  ; ...the sender...
-      (call (calldataload 32) (calldataload 0) 0 0 0 0 0)  ; ...or the supplied account.
-    )
-  }
-  ;; Deposit; just increase the account balance by that amount.
-  [[(caller)]] (+ @@(caller) (callvalue))
+[[69]] (caller))
+(when (= (caller) @@69)
+  (for () (< @i (calldatasize)) [0](+ @i 64)
+    [[ (calldataload @i) ]] (calldataload (+ @i 32))
+  )
 )
 ```
 
@@ -58,9 +48,38 @@ The owner addresses are similarly stored in the contract's address space with a 
 )
 ```
 
+### Bank
+
+A very simple bank. You can send ether in a transaction to load your account with funds. Withdraw your ether by specifying a 32-byte data argument of the amount to withdraw. Withdraw to a different account by specifying a second data argument with the account.
+
+```
+{
+  [0] "Bank"
+  (call 0x929b11b8eeea00966e873a241d4b67f7540d1f38 0 0 0 4 0 0)
+}
+(if (>= @@(caller) (calldataload 0))
+  ;; Withdrawal:
+  {
+    ;; Subtract the value from the balance of the account
+    [[ (caller) ]] (- @@(caller) (calldataload 0))
+    ;; Transfer the funds either to...
+    (if (<= (calldatasize) 32)
+      (call (caller) (calldataload 0) 0 0 0 0 0)  ; ...the sender...
+      (call (calldataload 32) (calldataload 0) 0 0 0 0 0)  ; ...or the supplied account.
+    )
+  }
+  ;; Deposit; just increase the account balance by that amount.
+  [[(caller)]] (+ @@(caller) (callvalue))
+)
+```
+
 ### Splitter
 Simple cash splitter; splits the value sent amongst each of the addresses given as data items.
 ```
+{
+  [0] "Splitter"
+  (call 0x929b11b8eeea00966e873a241d4b67f7540d1f38 0 0 0 8 0 0)
+}
 {
   [count] (/ (calldatasize) 20)
   [pay] (/ (callvalue) @count)
@@ -73,24 +92,13 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
 }
 ```
 
-### Key-value publisher
-
-```
-[[69]] (caller))
-(when (= (caller) @@69)
-  (for () (< @i (calldatasize)) [0](+ @i 64)
-    [[ (calldataload @i) ]] (calldataload (+ @i 32))
-  )
-)
-```
-
 ### Currency
 
 ```
 {
   [[ (caller) ]]: 0x1000000000000000000000000
   [0] "GavCoin"
-  (call 0x2d0aceee7e5ab874e22ccf8d1a649f59106d74e8 0 0 0 7 0 0)
+  (call 0x929b11b8eeea00966e873a241d4b67f7540d1f38 0 0 0 7 0 0)
 }
 {
   [fromBal] @@(caller)
