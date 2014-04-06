@@ -92,13 +92,13 @@ Finally, let's assume I want to make a new contract. I want it to be a simple ca
 Firstly, let's figure out what the contract's code would be. We'll write it in LLL, since a compiler for this is included in libethereum. For the contract's initialisation, it should remember who its creator is (since we'll be returning the cash to them later) and store it away (let's say at position 69):
 
 ```
-(69 (caller))
+[[69]] (caller)
 ```
 
 For the body, it should check to see if the transaction is coming from the creator; if so, it should terminate and return the cash to them:
 
 ```
-(when (= (caller) (69)) (suicide (caller)))
+(when (= (caller) @@69) (suicide (caller)))
 ```
 
 Not too difficult either.
@@ -106,8 +106,8 @@ Not too difficult either.
 So now we need the two byte arrays that correspond to these. We compile them with the `eth::compileLisp()` function, found in the header Instruction.h:
 
 ```
-eth::bytes initCode = eth::compileLisp("(69 (caller))");
-eth::bytes bodyCode = eth::compileLisp("(when (= (caller) (69)) (suicide (caller)))");
+eth::bytes initCode = eth::compileLisp("[[69]] (caller)");
+eth::bytes bodyCode = eth::compileLisp("(when (= (caller) @@69) (suicide (caller)))");
 ```
 
 We then create the contract using this data. We won't endow it with any Ether:
