@@ -48,9 +48,7 @@ mkdir cryptopp562
 cd cryptopp562
 wget http://www.cryptopp.com/cryptopp562.zip
 unzip cryptopp562.zip
-CXX="g++ -fPIC"
-make dynamic
-sudo make install
+make
 cd ..
 ```
 
@@ -62,7 +60,6 @@ mkdir cpp-ethereum/build
 cd cpp-ethereum/build
 cmake .. -DCMAKE_BUILD_TYPE=Release
 make
-sudo make install
 ```
 
 If you're not interested in the GUI parts of Ethereum, then you can compile the command line interface (CLI) client with a purely headless build:
