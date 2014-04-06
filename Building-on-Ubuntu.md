@@ -58,8 +58,8 @@ cd ..
 
 ```
 git clone https://github.com/ethereum/cpp-ethereum
-mkdir cpp-ethereum-build
-cd cpp-ethereum-build
+mkdir cpp-ethereum/build
+cd cpp-ethereum/build
 cmake .. -DCMAKE_BUILD_TYPE=Release
 make
 sudo make install
