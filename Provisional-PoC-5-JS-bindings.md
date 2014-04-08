@@ -22,6 +22,7 @@ There are four such objects; here they are:
 * `create(_sec, _xEndowment, _bBody, _bInit, _xGas, _xGasPrice)` Creates a new contract-creation transaction, given parameters `_sec`, the special secret-key object for the sender; `_xEndowment`, the special 256-bit number equal to the contract's endowment; `_bBody`, the special byte-array object containing EVM-bytecode for the body of the contract; `_bInit`, the special byte-array object EVM-bytecode for the initialisation of the contract; `_xGas`, the special 256-bit number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and `_xGasPrice`, the special 256-bit number equal to the price of gas for this transaction.
   Returns the special address object representing the new contract's account.
 * `create(_sec, _xValue, _aDest, _bData, _xGas, _xGasPrice)` Creates a new message-call transaction, given parameters `_sec`, the special secret-key object for the sender; `_xValue`, the special 256-bit number equal to the value transfered for the transaction; `_aDest`, the special address object representing the destination address of the message; `_bData`, the special byte-array object containing the associated data of the message; `_xGas`, the special 256-bit number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and `_xGasPrice`, the special 256-bit number equal to the price of gas for this transaction.
+* `changed.connect(_fn)`: Registers _fn as a callback for whenever the state changes, and also on the initial load. 
 
 ### u256
 
@@ -53,4 +54,19 @@ There are four such objects; here they are:
 
 * `concat(_b1, _b2)` Returns a special byte-array object equal to the concatenation of the two byte-array objects `_b1` and `_b2`.
 
-For an example
+## Example
+
+A simple HTML snippet that will display the user's primary account balance of Ether:
+```
+<div>You have <span id="ether">?</span>.</div>
+<script>
+eth.changed.connect(function() {
+    document.getElementById("ether").innerText = u256.ethOf(eth.balanceAt(key.address(eth.key())))
+});
+</script>
+```
+
+To test it, just put `<html><body>` before it and `</body></html>` after, then save the file. Load it in AlethZero PoC-5 and point the URL to file:///WHEREEVER_YOU_SAVED_IT
+
+Job done. Now go create.
+
