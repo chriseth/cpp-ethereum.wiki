@@ -19,9 +19,21 @@ There are four such objects; here they are:
 * `key()` Returns the special key-pair object corresponding to the prefered account owned by the client.
 * `keys()` Returns a list of the special key-pair objects corresponding to all accounts owned by the client.
 * `peerCount()` Returns the number of peers current connected to the client.
-* `create(_sec, _xEndowment, _bBody, _bInit, _xGas, _xGasPrice)` Creates a new contract-creation transaction, given parameters `_sec`, the special secret-key object for the sender; `_xEndowment`, the special 256-bit number equal to the contract's endowment; `_bBody`, the special byte-array object containing EVM-bytecode for the body of the contract; `_bInit`, the special byte-array object EVM-bytecode for the initialisation of the contract; `_xGas`, the special 256-bit number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and `_xGasPrice`, the special 256-bit number equal to the price of gas for this transaction.
+* `create(_sec, _xEndowment, _bBody, _bInit, _xGas, _xGasPrice)` Creates a new contract-creation transaction, given parameters:
+  * `_sec`, the special secret-key object for the sender;
+  * `_xEndowment`, the special 256-bit number equal to the contract's endowment;
+  * `_bBody`, the special byte-array object containing EVM-bytecode for the body of the contract;
+  * `_bInit`, the special byte-array object EVM-bytecode for the initialisation of the contract;
+  * `_xGas`, the special 256-bit number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and
+  * `_xGasPrice`, the special 256-bit number equal to the price of gas for this transaction.
   Returns the special address object representing the new contract's account.
-* `create(_sec, _xValue, _aDest, _bData, _xGas, _xGasPrice)` Creates a new message-call transaction, given parameters `_sec`, the special secret-key object for the sender; `_xValue`, the special 256-bit number equal to the value transfered for the transaction; `_aDest`, the special address object representing the destination address of the message; `_bData`, the special byte-array object containing the associated data of the message; `_xGas`, the special 256-bit number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and `_xGasPrice`, the special 256-bit number equal to the price of gas for this transaction.
+* `create(_sec, _xValue, _aDest, _bData, _xGas, _xGasPrice)` Creates a new message-call transaction, given parameters:
+  * `_sec`, the special secret-key object for the sender;
+  * `_xValue`, the special 256-bit number equal to the value transfered for the transaction;
+  * `_aDest`, the special address object representing the destination address of the message;
+  * `_bData`, the special byte-array object containing the associated data of the message;
+  * `_xGas`, the special 256-bit number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and
+  * `_xGasPrice`, the special 256-bit number equal to the price of gas for this transaction.
 * `changed.connect(_fn)`: Registers _fn as a callback for whenever the state changes, and also on the initial load. 
 
 ### u256
