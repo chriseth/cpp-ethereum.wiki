@@ -27,7 +27,7 @@ There are four such objects; here they are:
   * `_xGas`, the special 256-bit number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and
   * `_xGasPrice`, the special 256-bit number equal to the price of gas for this transaction.
   Returns the special address object representing the new contract's account.
-* `create(_sec, _xValue, _aDest, _bData, _xGas, _xGasPrice)` Creates a new message-call transaction, given parameters:
+* `transact(_sec, _xValue, _aDest, _bData, _xGas, _xGasPrice)` Creates a new message-call transaction, given parameters:
   * `_sec`, the special secret-key object for the sender;
   * `_xValue`, the special 256-bit number equal to the value transfered for the transaction;
   * `_aDest`, the special address object representing the destination address of the message;
