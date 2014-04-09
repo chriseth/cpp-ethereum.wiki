@@ -15,7 +15,7 @@ In addition, several control flow operations are provided:
 * `(if PRED Y N)` executes `PRED`, pops the stack and executes `Y` if the popped value is non-zero otherwise `N`.
 * `(when PRED BODY)` executes `PRED`, pops the stack and executes `BODY` if the popped value is non-zero.
 * `(unless PRED BODY)` executes `PRED`, pops the stack and executes `BODY` if the popped value is zero.
-* `(for INIT PRED BODY POST)` executes `INIT` once, then executes `PRED`, pops the stack and executes `BODY` if the popped value is non-zero before executing `POST` and going back to `PRED`.
+* `(for INIT PRED POST BODY)` executes `INIT` once, then executes `PRED`, pops the stack and executes `BODY` if the popped value is non-zero before executing `POST` and going back to `PRED` to repeat.
 * `(seq EXPR1 EXPR2 ...)` executes all following expressions in order.
 
 There's a short form for `(seq EXPR1 EXPR2 ...)`: `{ EXPR1 EXPR2 ... }`.
