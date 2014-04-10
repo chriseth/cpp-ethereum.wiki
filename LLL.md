@@ -1,3 +1,5 @@
+See [LLL PoC 4] for the latest version of LLL.
+
 LLL is the Ethereum PoC Low-level Lisp-like Language.
 
 It is Lisp-like in syntax rather than anything deeper and is designed to make easier the task of writing a program in EVM-code 1, aka ES-1. It is automatically compiled in Ethereum PoC series including PoC-3 upwards.
