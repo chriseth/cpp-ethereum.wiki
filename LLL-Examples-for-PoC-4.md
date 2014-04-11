@@ -3,7 +3,7 @@
 ```
 [[69]] (caller)
 (when (= (caller) @@69)
-  (for () (< @i (calldatasize)) [i](+ @i 64)
+  (for () (< @i (calldatasize)) [i](* @i 64)
     [[ (calldataload @i) ]] (calldataload (+ @i 32))
   )
 )
