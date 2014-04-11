@@ -43,4 +43,4 @@ You'll generally want to enclose your programs with `{ ... }` so you can execute
 
 Finally, any comments should begin with a `;`, after which all text will be ignored until the end of the line.
 
-See [LLL Examples for PoC 4](LLL Examples) for examples.
+See [[LLL Examples for PoC 4]](LLL Examples) for examples.
