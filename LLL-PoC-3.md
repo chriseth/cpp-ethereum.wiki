@@ -1,4 +1,4 @@
-See [[LLL PoC 4]] for the latest version of LLL.
+See [[LLL PoC 4]] or [[LLL PoC 5]] for the latest version of LLL.
 
 LLL is the Ethereum PoC Low-level Lisp-like Language.
 
