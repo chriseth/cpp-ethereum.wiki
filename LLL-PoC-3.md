@@ -33,4 +33,4 @@ You'll generally want to enclose your programs with `(seq ...)` so you can execu
 
 Finally, any comments should begin with a `;`, after which all text will be ignored until the end of the line.
 
-See [LLL Examples](LLL Examples) for examples and the [LLL Tuturial](LLL Tutorial) for a tutorial.
+See [LLL Examples](LLL Examples) for examples and the [[LLL Tutorial for PoC 3]] for a tutorial.
