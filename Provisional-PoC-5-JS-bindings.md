@@ -50,6 +50,7 @@ There are four such objects; here they are:
 * `stringOf(_x)` Returns a string that dumbly renders the Ether balance given by the special 256-bit number `_x`.
 * `bytesOf(_x)` Returns the 32-bytes (as a special byte-array object) that form the Big Endian representation of the special 256-bit number `_x`.
 * `fromAddress(_a)` Returns the special 256-bit number equal to the special address object `_a` when interpreted as a Big Endian number.
+* `isNull(_x)` Returns a boolean which is true if the 256_bit number _x is zero.
 
 ### key
 
