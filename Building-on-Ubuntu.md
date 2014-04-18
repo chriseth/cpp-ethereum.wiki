@@ -15,8 +15,7 @@ Install the package dependencies. This is slighlty different for Ubuntu versions
 
 ```
 sudo apt-get install build-essential g++-4.8 automake libtool unzip git cmake # for build
-sudo apt-get install libncurses5-dev libgmp-dev libgmp3-dev libboost-all-dev
- libleveldb-dev yasm libminiupnpc-dev # for ethereum
+sudo apt-get install libncurses5-dev libgmp-dev libgmp3-dev libboost-all-dev libleveldb-dev yasm libminiupnpc-dev # for ethereum
 sudo apt-get install qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev # for GUI. Not needed for headless build
 ```
 
