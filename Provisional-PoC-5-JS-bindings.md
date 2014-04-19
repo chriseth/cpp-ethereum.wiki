@@ -68,6 +68,7 @@ There are four such objects; here they are:
 * `concat(_b1, _b2)` Returns a special byte-array object equal to the concatenation of the two byte-array objects `_b1` and `_b2`.
 * `toString(_b)` Returns a string constructed from the byte-array `_b`
 * `fromString(_s,_n)` Returns a byte-array equivalent of string `_s` which is `_n` bytes long 
+* `u256of(_b)` Returns the u256 number equivalent of the byte-array `_b`
 
 ## Example
 
