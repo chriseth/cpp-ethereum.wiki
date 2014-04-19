@@ -21,7 +21,7 @@ sudo apt-get install qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-de
 
 ### Wheezy 13.04 and Saucy 13.10
 #### Install QT 5.2
-
+QT is for the GUI. It's not needed for the headless build.
 ```
 wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-1.5.0-2-online.run
 chmod +x qt-opensource-linux-x64-1.5.0-2-online.run
