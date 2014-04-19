@@ -1,4 +1,4 @@
-To make your ÐApp work with on Ethereum, you'll need to know about the Ethereum Javascipt bindings, or, if you like, magic Javascript objects. These are pretty horrible for PoC-5, rest assured, they'll become nicer as time goes on. In the meantime, bear with us.
+To make your ÐApp work with on Ethereum, you'll need to know about the Ethereum Javascript bindings, or, if you like, magic Javascript objects. These are pretty horrible for PoC-5, rest assured, they'll become nicer as time goes on. In the meantime, bear with us.
 
 There are four such objects; here they are:
 
