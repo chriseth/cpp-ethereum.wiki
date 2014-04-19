@@ -81,7 +81,7 @@ eth.changed.connect(function() {
 </script>
 ```
 
-To test it, just put `<html><body>` before it and `</body></html>` after, then save the file. Load it in AlethZero PoC-5 and point the URL to file:///WHEREEVER_YOU_SAVED_IT
+To test it, just put `<html><body>` before it and `</body></html>` after, then save the file. Load it in AlethZero PoC-5 and point the URL to file:///WHEREVER_YOU_SAVED_IT
 
 Job done. Now go create.
 
