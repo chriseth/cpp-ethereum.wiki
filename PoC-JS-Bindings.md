@@ -49,7 +49,7 @@ There are four such objects; here they are:
 **Events**
 
 * `watch(_a, _fn)`: Registers _fn as a callback for whenever anything about the given address's state changes, and also on the initial load. 
-* `watch(_a, _x, _fn)`: Registers _fn as a callback for whenever the given storage location of the given address changes, and also on the initial load.
+* `watchStorage(_a, _x, _fn)`: Registers _fn as a callback for whenever the given storage location of the given address changes, and also on the initial load.
 * `newBlock(_fn)`: Registers _fn as a callback for whenever the state changes, and also on the initial load.
 
 ### u256
