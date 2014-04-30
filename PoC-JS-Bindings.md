@@ -9,7 +9,7 @@ There are four such objects; here they are:
 
 ### eth
 
-**Properties**: For each such item, there is also an asynchronous method, taking a parameter of the callback function, itself taking a single parameter of the property's return value.
+**Properties**: For each such item, there is also an asynchronous method, taking a parameter of the callback function, itself taking a single parameter of the property's return value and of the same name but prefixed with get and recapitalised, e.g. getCoinbase(_fn).
 
 * `coinbase` Returns the coinbase address of the client.
 * `isListening` Returns true if and only if the client is actively listening for network connections.
@@ -19,7 +19,7 @@ There are four such objects; here they are:
 * `keys` Returns a list of the special key-pair objects corresponding to all accounts owned by the client.
 * `peerCount` Returns the number of peers currently connected to the client.
 
-**Synchronous Getters**: For each such item, there is also an asynchronous method, taking an additional parameter of the callback function, itself taking a single parameter of the synchronous method's return value.
+**Synchronous Getters**: For each such item, there is also an asynchronous method, taking an additional parameter of the callback function, itself taking a single parameter of the synchronous method's return value and of the same name but prefixed with get and recapitalised, e.g. getBalanceAt(_a, _fn).
 
 * `balanceAt(_a)` Returns the balance of the account of address given by the special address object `_a`.
 * `storageAt(_a, _x)` Returns the value in storage at position given by the special 256-bit number `_x` of the account of address given by the special address object `_a`.
