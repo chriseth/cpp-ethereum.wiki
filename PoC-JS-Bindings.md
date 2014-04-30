@@ -28,11 +28,10 @@ There are four such objects; here they are:
 
 **Transactions**
 
-* `create(_sec, _xEndowment, _bBody, _bInit, _xGas, _xGasPrice, _fn)` Creates a new contract-creation transaction, given parameters:
+* `create(_sec, _xEndowment, _bCode, _xGas, _xGasPrice, _fn)` Creates a new contract-creation transaction, given parameters:
   * `_sec`, the special secret-key object for the sender;
   * `_xEndowment`, the special 256-bit number equal to the contract's endowment;
-  * `_bBody`, the special byte-array object containing EVM-bytecode for the body of the contract;
-  * `_bInit`, the special byte-array object EVM-bytecode for the initialisation of the contract;
+  * `_bCode`, the special byte-array object EVM-bytecode for the initialisation of the contract;
   * `_xGas`, the special 256-bit number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and
   * `_xGasPrice`, the special 256-bit number equal to the price of gas for this transaction.
   Returns the special address object representing the new contract's account.
@@ -49,7 +48,7 @@ There are four such objects; here they are:
 **Events**
 
 * `watch(_a, _fn)`: Registers _fn as a callback for whenever anything about the given address's state changes, and also on the initial load. 
-* `watchStorage(_a, _x, _fn)`: Registers _fn as a callback for whenever the given storage location of the given address changes, and also on the initial load.
+* `watch(_a, _x, _fn)`: Registers _fn as a callback for whenever the given storage location of the given address changes, and also on the initial load.
 * `newBlock(_fn)`: Registers _fn as a callback for whenever the state changes, and also on the initial load.
 
 ### u256
