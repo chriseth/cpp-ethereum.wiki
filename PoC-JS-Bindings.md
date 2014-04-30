@@ -9,7 +9,7 @@ There are four such objects; here they are:
 
 ### Parameters
 
-Parameters are, in general, strings which are interpreted according to the required type. When converting between integers and hashes/byte-arrays, it is interpreted as a big-endian as is standard for Ethereum. The following string forms are allowed; they are all interpreted in the same way:
+Parameters are, in general, strings which are interpreted according to the required type. When converting between integers and hashes/byte-arrays, it is interpreted as a big-endian as is standard for Ethereum. The following forms are allowed; they are all interpreted in the same way:
 
 * `"0xFFFFFF"`
 * `"16777215"`
