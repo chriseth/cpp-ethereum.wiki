@@ -7,6 +7,18 @@ There are four such objects; here they are:
 * `key` manages operations on keys and, in particular, addresses.
 * `bytes` lets you concatenate two bunches of bytes. Used for composing the data for a transaction.
 
+### Parameters
+
+Parameters are, in general, strings which are interpreted according to the required type. When converting between integers and hashes/byte-arrays, it is interpreted as a big-endian as is standard for Ethereum. The following string forms are allowed; they are all interpreted in the same way:
+
+* `"0xFFFFFF"`
+* `"16777215"`
+* `16777215`
+
+In each case, they are interpreted as the number 16777215. Such values may explicitly be converted to a byte-array with the String method `pad`, taking the integer length in bytes of the resultant array. The data will have a sufficient number of zeroes appended to the right side (or bytes removed) in order that the final byte array is of the given length.
+
+Such byte-arrays may be concatenated with the `+` operator as is normal for strings.
+
 ### eth
 
 **Properties**: For each such item, there is also an asynchronous method, taking a parameter of the callback function, itself taking a single parameter of the property's return value and of the same name but prefixed with get and recapitalised, e.g. getCoinbase(_fn).
