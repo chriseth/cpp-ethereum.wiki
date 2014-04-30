@@ -1,23 +1,26 @@
 To make your ÐApp work with on Ethereum, you'll need to know about the Ethereum Javascript bindings, or, if you like, magic Javascript objects. These are pretty simple for PoC-5, rest assured, they'll become nicer as time goes on. In the meantime, bear with us.
 
-There are four such objects; here they are:
-
-* `eth` does most of the magic.
-* `u256` manages operations on 256-bit integers, used for holding amounts of ETH and looking into account storage.
-* `key` manages operations on keys and, in particular, addresses.
-* `bytes` lets you concatenate two bunches of bytes. Used for composing the data for a transaction.
+There is currently only one such object; the `eth` object.
 
 ### Parameters
 
 Parameters are, in general, strings which are interpreted according to the required type. When converting between integers and hashes/byte-arrays, it is interpreted as a big-endian as is standard for Ethereum. The following forms are allowed; they are all interpreted in the same way:
 
-* `"0xFFFFFF"`
-* `"16777215"`
-* `16777215`
+* `"ABC"`
+* `"0x414243"`
+* `"4276803"`
 
-In each case, they are interpreted as the number 16777215. Such values may explicitly be converted to a byte-array with the String method `pad`, taking the integer length in bytes of the resultant array. The data will have a sufficient number of zeroes appended to the right side (or bytes removed) in order that the final byte array is of the given length.
+In each case, they are interpreted as the number 4276803. Such values may explicitly be converted to a byte-array with the String methods `pad` or `bin`, taking the integer length in bytes of the resultant array. The data will have a sufficient number of zeroes appended to the right side (or bytes removed) in order that the final byte array is of the given length.
 
 Such byte-arrays may be concatenated with the `+` operator as is normal for strings.
+
+Strings also have a number of additional methods to help with conversion and alignment when switching between addresses, 256-bit integers and free-form byte-arrays for transaction data:
+
+* `bin()`: Converts the string to binary format.
+* `pad(a, b)`: Converts the string to binary format (ready for data parameters) and pads with zeroes on the left size until it is of width `a`. Then pads with zeroes on the right side until it has grown to size `b`.
+* `pad(l)`: Converts the string to binary format (ready for data parameters) and pads with zeroes until it is of width `l`. Will pad to the left if the original string is numeric, or to the right if binary.
+* `unbin()`: Converts the string from binary format to hex format.
+* `unpad()`: Converts the string from binary format to hex format, first removing any zeroes from the right side.
 
 ### eth
 
@@ -62,42 +65,6 @@ Such byte-arrays may be concatenated with the `+` operator as is normal for stri
 * `watch(_a, _fn)`: Registers _fn as a callback for whenever anything about the given address's state changes, and also on the initial load. 
 * `watch(_a, _x, _fn)`: Registers _fn as a callback for whenever the given storage location of the given address changes, and also on the initial load.
 * `newBlock(_fn)`: Registers _fn as a callback for whenever the state changes, and also on the initial load.
-
-### u256
-
-* `add(_x1, _x2)` Returns the sum of `_x1` and `_x2`, all special 256-bit numbers.
-* `sub(_x1, _x2)` Returns the subtraction of `_x2` from `_x1`, all special 256-bit numbers.
-* `mul(_x1, _x2)` Returns the product of `_x1` and `_x2`, all special 256-bit numbers.
-* `div(_x1, _x2)` Returns the quotient of `_x1` and `_x2`, all special 256-bit numbers.
-* `value(_n)` Returns a special 256-bit number of value equal to `_n`, a normal number.
-* `ether(_n)` Returns a special 256-bit number that has the value of `_n`, a normal number times Ether (10^18).
-* `toValue(_x)` Returns a normal number, equal to the number of Ether of `_x`, a special 256-bit number.
-* `toEther(_x)` Returns a normal number, equal to the number of Ether of `_x`, a special 256-bit number.
-* `ethOf(_x)` Returns a string that nicely renders the Ether balance given by the special 256-bit number `_x`.
-* `stringOf(_x)` Returns a string that dumbly renders the Ether balance given by the special 256-bit number `_x`.
-* `bytesOf(_x)` Returns the 32-bytes (as a special byte-array object) that form the Big Endian representation of the special 256-bit number `_x`.
-* `fromHex(_s)` Returns the the special 256-bit number equal to the number contained in the normal string `_s` when interpreted with a big-endian hexadecimal representation.
-* `fromAddress(_a)` Returns the special 256-bit number equal to the special address object `_a` when interpreted as a Big Endian number.
-* `toAddress(_x)` Returns an address corresponding to the u256 number `_x`
-* `isNull(_x)` Returns a boolean which is true if the 256_bit number `_x` is zero.
-
-### key
-
-* `create()` Returns a special key-pair object, whose value is a new randomly created secret-key and the corresponding address.
-* `secret(_pair)` Returns a special secret-key object, equal to the secret-key component of the special key-pair object `_pair`.
-* `address(_pair)` Returns a special address object, equal to the address component of the special key-pair object `_pair`.
-* `keypair(_sec)` Returns a special key-pair object, whose secret-key component is equal to the special secret-key object `_sec`. The address component is derived accordingly.
-* `isNull(_a)` Returns false if the special address object, `_a` is empty and true otherwise.
-* `addressOf(_s)` Returns the special address object given by the normal string `_s`, which is assumed to contain a 40-character hexadecimal address.
-* `stringOf(_a)` Returns the normal string that is equal to the 40-byte hexadecimal representation of the special address object `_a`.
-* `toAbridged(_a)` Returns the normal string that is equal to a shortened form of the 40-byte hexadecimal representation of the special address object `_a`.
-
-### bytes
-
-* `concat(_b1, _b2)` Returns a special byte-array object equal to the concatenation of the two byte-array objects `_b1` and `_b2`.
-* `toString(_b)` Returns a string constructed from the byte-array `_b`
-* `fromString(_s,_n)` Returns a byte-array equivalent of string `_s` which is `_n` bytes long 
-* `u256of(_b)` Returns the u256 number equivalent of the byte-array `_b`
 
 ## Example
 
