@@ -33,28 +33,28 @@ Such byte-arrays may be concatenated with the `+` operator as is normal for stri
 
 **Synchronous Getters**: For each such item, there is also an asynchronous method, taking an additional parameter of the callback function, itself taking a single parameter of the synchronous method's return value and of the same name but prefixed with get and recapitalised, e.g. getBalanceAt(_a, _fn).
 
-* `balanceAt(_a)` Returns the balance of the account of address given by the special address object `_a`.
-* `storageAt(_a, _x)` Returns the value in storage at position given by the special 256-bit number `_x` of the account of address given by the special address object `_a`.
-* `txCountAt(_a)` Returns the number of transactions send from the account of address given by the special address object `_a`.
-* `isContractAt(_a)` Returns true if the account of address given by the special address object `_a` is a contract-account.
+* `balanceAt(_a)` Returns the balance of the account of address given by the address `_a`.
+* `storageAt(_a, _x)` Returns the value in storage at position given by the number `_x` of the account of address given by the address `_a`.
+* `txCountAt(_a)` Returns the number of transactions send from the account of address given by `_a`.
+* `isContractAt(_a)` Returns true if the account of address given by `_a` is a contract-account.
 
 **Transactions**
 
 * `create(_sec, _xEndowment, _bCode, _xGas, _xGasPrice, _fn)` Creates a new contract-creation transaction, given parameters:
-  * `_sec`, the special secret-key object for the sender;
-  * `_xEndowment`, the special 256-bit number equal to the contract's endowment;
-  * `_bCode`, the special byte-array object EVM-bytecode for the initialisation of the contract;
-  * `_xGas`, the special 256-bit number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and
-  * `_xGasPrice`, the special 256-bit number equal to the price of gas for this transaction.
+  * `_sec`, the secret-key for the sender;
+  * `_xEndowment`, the number equal to the contract's endowment;
+  * `_bCode`, the byte-array EVM-bytecode for the initialisation of the contract;
+  * `_xGas`, the number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and
+  * `_xGasPrice`, the number equal to the price of gas for this transaction.
   Returns the special address object representing the new contract's account.
   * `_fn`, the callback function, called on completion of the transaction.
 * `transact(_sec, _xValue, _aDest, _bData, _xGas, _xGasPrice, _fn)` Creates a new message-call transaction, given parameters:
-  * `_sec`, the special secret-key object for the sender;
-  * `_xValue`, the special 256-bit number equal to the value transfered for the transaction;
-  * `_aDest`, the special address object representing the destination address of the message;
-  * `_bData`, the special byte-array object containing the associated data of the message;
-  * `_xGas`, the special 256-bit number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and
-  * `_xGasPrice`, the special 256-bit number equal to the price of gas for this transaction.
+  * `_sec`, the secret-key for the sender;
+  * `_xValue`, the value transferred for the transaction (in Wei);
+  * `_aDest`, the address representing the destination address of the message;
+  * `_bData`, the byte array containing the associated data of the message;
+  * `_xGas`, the amount of gas to purchase for the transaction (unused gas is refunded); and
+  * `_xGasPrice`, the price of gas for this transaction.
   * `_fn`, the callback function, called on completion of the transaction.
 
 **Events**
