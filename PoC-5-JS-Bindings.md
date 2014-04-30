@@ -10,15 +10,15 @@ Parameters are, in general, strings which are interpreted according to the requi
 * `"0x414243"`
 * `"4276803"`
 
-In each case, they are interpreted as the number 4276803. Such values may explicitly be converted to a byte-array with the String methods `pad` or `bin`, taking the integer length in bytes of the resultant array. The data will have a sufficient number of zeroes appended to the right side (or bytes removed) in order that the final byte array is of the given length.
+In each case, they are interpreted as the number 4276803. The first two values may be alternated between with `bin()` and `unbin()`.
 
 Such byte-arrays may be concatenated with the `+` operator as is normal for strings.
 
 Strings also have a number of additional methods to help with conversion and alignment when switching between addresses, 256-bit integers and free-form byte-arrays for transaction data:
 
 * `bin()`: Converts the string to binary format.
-* `pad(a, b)`: Converts the string to binary format (ready for data parameters) and pads with zeroes on the left size until it is of width `a`. Then pads with zeroes on the right side until it has grown to size `b`.
-* `pad(l)`: Converts the string to binary format (ready for data parameters) and pads with zeroes until it is of width `l`. Will pad to the left if the original string is numeric, or to the right if binary.
+* `pad(a, b)`: Converts the string to binary format (ready for data parameters) and pads with zeroes on the left size until it is of width `a`. Then pads with zeroes on the right side until it has grown to size `b`. If `b` is less that the width of the string, it is resized accordingly.
+* `pad(l)`: Converts the string to binary format (ready for data parameters) and pads with zeroes until it is of width `l`. Will pad to the left if the original string is numeric, or to the right if binary. If `l` is less that the width of the string, it is resized accordingly.
 * `unbin()`: Converts the string from binary format to hex format.
 * `unpad()`: Converts the string from binary format to hex format, first removing any zeroes from the right side.
 
