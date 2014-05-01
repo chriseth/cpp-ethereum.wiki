@@ -66,6 +66,10 @@ Strings also have a number of additional methods to help with conversion and ali
 * `watch(_a, _x, _fn)`: Registers _fn as a callback for whenever the given storage location of the given address changes, and also on the initial load.
 * `newBlock(_fn)`: Registers _fn as a callback for whenever the state changes, and also on the initial load.
 
+**Misc**
+
+* `secretToAddress(_a)`: Determines the address from the secret key `_a`.
+
 ## Example
 
 A simple HTML snippet that will display the user's primary account balance of Ether:
