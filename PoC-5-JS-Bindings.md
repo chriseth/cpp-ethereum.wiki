@@ -73,7 +73,7 @@ Strings also have a number of additional methods to help with conversion and ali
 ## Example
 
 A simple HTML snippet that will display the user's primary account balance of Ether:
-```
+```html
 <div>You have <span id="ether">?</span>.</div>
 <script>
 eth.changed.connect(function() {
