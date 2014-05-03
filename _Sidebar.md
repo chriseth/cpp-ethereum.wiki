@@ -1,5 +1,4 @@
 ### Building
-* [[Build Instructions]]
 * [[Building on Linux]]
 * [[Building on MacOS]]
 * [[Building on Windows]]
