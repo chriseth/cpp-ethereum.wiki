@@ -23,10 +23,10 @@
 * [[LLL Examples for PoC 4]]
 * [[Client Development with PoC 4 & 5]]
 
-## Authoring on PoC-3
+### Authoring on PoC-3
 * [[LLL PoC 3]]
 * [[LLL Tutorial  PoC 3]]
 * [[LLL Examples for PoC 3]]
 
-## Misc
+### Misc
 * [[TODO]]
