@@ -61,9 +61,24 @@ cd ..
 
 ## Building the client
 
+First grab/unpack the sources. If you want to build the latest version, clone the repository:
+
 ```
 git clone https://github.com/ethereum/cpp-ethereum
-mkdir cpp-ethereum/build
+cd cpp-ethereum
+git checkout develop
+```
+
+If you have a prepackaged source distribution from code.ethereum.org, then simply unpack:
+
+```
+tar xjf cpp-ethereum-<version>.tar.bz2
+cd cpp-ethereum-<version>
+```
+
+Create and configure the build environment and the build:
+```
+mkdir build
 cd cpp-ethereum/build
 cmake .. -DCMAKE_BUILD_TYPE=Release
 make
