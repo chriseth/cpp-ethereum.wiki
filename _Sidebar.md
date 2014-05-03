@@ -23,7 +23,7 @@
 
 ### Authoring on PoC-3
 * [[LLL PoC 3]]
-* [[LLL Tutorial  PoC 3]]
+* [[LLL Tutorial PoC 3]]
 * [[LLL Examples for PoC 3]]
 
 ### Misc
