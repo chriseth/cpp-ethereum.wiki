@@ -26,6 +26,7 @@ sudo apt-get install qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-de
 sudo apt-get install build-essential g++-4.8 automake libtool unzip git cmake # for build
 sudo apt-get install libncurses5-dev libgmp-dev libgmp3-dev libboost1.53-all-dev libleveldb-dev yasm libminiupnpc-dev # for ethereum
 sudo apt-get install qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev qtlocation5-dev qtsensors5-dev # for GUI. Not needed for headless build
+sudo apt-get install libcurl4-openssl-dev # for json-rpc serving client
 ```
 #### Web Install QT 5.2
 QT is for the GUI. It's not needed for the headless build.
