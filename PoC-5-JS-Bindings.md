@@ -21,6 +21,7 @@ Strings also have a number of additional methods to help with conversion and ali
 * `pad(l)`: Converts the string to binary format (ready for data parameters) and pads with zeroes until it is of width `l`. Will pad to the left if the original string is numeric, or to the right if binary. If `l` is less than the width of the string, it is resized accordingly.
 * `unbin()`: Converts the string from binary format to hex format.
 * `unpad()`: Converts the string from binary format to hex format, first removing any zeroes from the right side.
+* `dec()`: Converts the string to decimal format.
 
 ### eth
 
