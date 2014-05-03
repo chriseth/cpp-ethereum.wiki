@@ -18,7 +18,7 @@ Strings also have a number of additional methods to help with conversion and ali
 
 * `bin()`: Converts the string to binary format.
 * `pad(a, b)`: Converts the string to binary format (ready for data parameters) and pads with zeroes on the left size until it is of width `a`. Then pads with zeroes on the right side until it has grown to size `b`. If `b` is less that the width of the string, it is resized accordingly.
-* `pad(l)`: Converts the string to binary format (ready for data parameters) and pads with zeroes until it is of width `l`. Will pad to the left if the original string is numeric, or to the right if binary. If `l` is less that the width of the string, it is resized accordingly.
+* `pad(l)`: Converts the string to binary format (ready for data parameters) and pads with zeroes until it is of width `l`. Will pad to the left if the original string is numeric, or to the right if binary. If `l` is less than the width of the string, it is resized accordingly.
 * `unbin()`: Converts the string from binary format to hex format.
 * `unpad()`: Converts the string from binary format to hex format, first removing any zeroes from the right side.
 
