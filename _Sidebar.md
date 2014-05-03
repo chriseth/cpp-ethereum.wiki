@@ -13,7 +13,6 @@
 
 ### Authoring on PoC-5
 * [[LLL PoC 5]]
-* [[LLL Tutorial  PoC 5]]
 * [[LLL Examples for PoC 5]]
 * [[PoC 5 JS Bindings]]
 * [[Client Development with PoC 4 & 5]]
