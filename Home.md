@@ -10,5 +10,6 @@ Once built, we have several pages on usage;
 * [[Using-AlethZero]] (the Ethereum graphical interface)
 * [[LLL PoC 4]] (a description of the Low-level Lisp-like Language for authoring scripts in PoC-4).
 * [[LLL PoC 5]] (a description of the Low-level Lisp-like Language for authoring scripts in PoC-5).
+* [[PoC 5 JS Bindings]] (a description of the JavaScript bindings in PoC-5).
 * How to [[Configure-a-Server]] 
 * or How to build an [[Ethereum-Local-Test-Net]].
