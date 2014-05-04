@@ -1,5 +1,3 @@
-This page assumes you want to build the bleeding-edge version of Ethereum. If you want to build the latest proof-of-concept release see [[Building on Ubuntu (Proof of Concept)]].
-
 Below are the build instructions for the latest versions of Ubuntu. Older versions or Ubuntu-based distributions like [linux Mint](http://www.linuxmint.com/) should work very similarly, but they may need updated buildtools. Feel free to edit this page with your experiences, fixes and/or tips.
 
 ##Dependencies from repositories
