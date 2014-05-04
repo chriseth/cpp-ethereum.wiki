@@ -93,7 +93,7 @@ If you do a headless build, there's no need to install the Qt dependencies menti
 
 ## Start 
 
-Command line interface client (see [[Using-Ethereum-CLI-Client]]):
+Command line interface client (see [[Using Ethereum CLI Client]]):
 
 ```
 eth
