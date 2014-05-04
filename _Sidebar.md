@@ -8,7 +8,7 @@
 * [[Using AlethZero]]
 * [[Using Ethereum CLI Client]]
 * [[Configure a Server]]
-* [[Ethereum Local Test Net]]
+* [[Local Test Net]]
 
 ### Authoring on PoC-5
 * [[LLL PoC 5]]
