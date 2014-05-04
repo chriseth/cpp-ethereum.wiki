@@ -1,4 +1,4 @@
-Below are the build instructions for the latest versions of Ubuntu. Older versions or Ubuntu-based distributions like [linux Mint](http://www.linuxmint.com/) should work very similarly, but they may need updated buildtools. Feel free to edit this page with your experiences, fixes and/or tips.
+Below are the build instructions for the latest versions of Ubuntu. Older versions or Ubuntu-based distributions like [Linux Mint](http://www.linuxmint.com/) should work very similarly, but they may need updated buildtools. Feel free to edit this page with your experiences, fixes and/or tips.
 
 ##Dependencies from repositories
 
