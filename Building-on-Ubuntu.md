@@ -101,7 +101,7 @@ eth
 
 Once done, you might then [[Configure a Server]] and start a [[Local Test Net]].
 
-start AlethZero to run the experimental Ethereum GUI client (also see [[Using AlethZero]]).
+Start AlethZero to run the experimental Ethereum GUI client (also see [[Using AlethZero]]).
 
 ```
 alethzero
