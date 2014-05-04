@@ -9,4 +9,4 @@ Once built, we have several pages on usage;
 * [[Using Ethereum CLI Client]]
 * [[Using AlethZero]] (the Ethereum graphical interface)
 * How to [[Configure a Server]] 
-* How to build an [[Ethereum Local Test Net]].
+* How to build an [[Local Test Net]].
