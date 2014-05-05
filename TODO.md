@@ -1,22 +1,28 @@
-### For PoC-4:
+### Very soon
+- Paranoid testing of state (playback from clean) prior to mining.
+- Decent debug out for State object & trie.
+- Debug out for mining (pre, after each tx, after-rewards).
+- State diff viewer.
+- Full VM unit tests.
+- Full state unit tests.
 
-BUG: Block chain doesn't always download fully.
+### Soon
 
-GUI [GAV]
+GUI
 - Make address/block chain list model-based, JIT populated.
 - Make everything else model-based.
 - Qt/QML class.
 
 Core
-- Signalling for changes to State. [ERIC]
+- Signalling for changes to State.
 
-Thread-Safety [TIM]
+Thread-Safety
 - BlockChain
 - TransactionQueue
 - State
 
 Cleanups & caching
-- All caches should flush unused data (I'm looking at you, BlockChain) to avoid memory overload. [GAV]
+- All caches should flush unused data (I'm looking at you, BlockChain) to avoid memory overload. 
 
 Network:
 - "Error sending: Broken pipe" should only display once before killing session.
