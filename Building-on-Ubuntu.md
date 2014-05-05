@@ -58,6 +58,17 @@ make
 cd ..
 ```
 
+## JSONRPC build from source
+
+To enable the remote-JavaScript API functionality, you must have the JSON-RPC library installed:
+```
+git clone git://github.com/cinemast/libjson-rpc-cpp.git
+cd libjson-rpc-cpp/build
+cmake .. && make
+sudo make install
+sudo ldconfig   
+```
+
 ## Building the client
 
 First grab/unpack the sources. If you want to build the latest version, clone the repository:
