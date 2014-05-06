@@ -10,6 +10,8 @@ A contract written in LLL takes the form of a single expression. An expression m
 
 All instructions of the EVM-code 1 spec are valid, though you generally shouldn't need to use the stack manipulation and jump operations. The operands should be given in order from top of the stack downwards.
 
+Any comments should begin with a `;`, after which all text will be ignored until the end of the line.
+
 In addition, several control flow operations are provided:
 
 * `(if PRED Y N)` executes `PRED`, pops the stack and executes `Y` if the popped value is non-zero otherwise `N`.
@@ -18,7 +20,7 @@ In addition, several control flow operations are provided:
 * `(for INIT PRED POST BODY)` executes `INIT` once, then executes `PRED`, pops the stack and executes `BODY` if the popped value is non-zero before executing `POST` and going back to `PRED` to repeat.
 * `(seq EXPR1 EXPR2 ...)` executes all following expressions in order.
 
-There's a short form for `(seq EXPR1 EXPR2 ...)`: `{ EXPR1 EXPR2 ... }`.
+There's a short form for `(seq EXPR1 EXPR2 ...)`: `{ EXPR1 EXPR2 ... }`. You'll generally want to enclose your programs with `{ ... }` so you can execute more than a single expression.
 
 There's also short form for accessing memory:
 
@@ -74,9 +76,5 @@ Contract creation code will typically look something like:
   } 0))
 }
 ```
-
-You'll generally want to enclose your programs with `{ ... }` so you can execute more than a single expression.
-
-Finally, any comments should begin with a `;`, after which all text will be ignored until the end of the line.
 
 See [[LLL Examples for PoC 5]] for examples.
