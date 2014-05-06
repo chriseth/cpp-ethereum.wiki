@@ -52,6 +52,13 @@ The multi-ary operators `+`, `-`, `*`, `/` and `%` may be used, along side the b
 
 e.g. `(&& 0 (= (+ 2 2 4) 8))` would evaluate to (i.e. leave atop the stack) `0` without evaluating the equality.
 
+For handling cases where code needs to be compiled and passed around, there is the LLL operation:
+
+* `(LLL EXPR POS MAXSIZE)`
+* `(LLL EXPR POS)`
+
+This places the EVM-code as compiled from `EXPR` into memory at position `POS` if and only if said EVM-code is at most `MAXSIZE` bytes, or if `MAXSIZE` is not provided. It evaluates to the number of bytes of memory written, i.e. either 0 or the number of bytes of EVM-code; if provided, this is always at most MAXSIZE.
+
 You'll generally want to enclose your programs with `{ ... }` so you can execute more than a single expression.
 
 Finally, any comments should begin with a `;`, after which all text will be ignored until the end of the line.
