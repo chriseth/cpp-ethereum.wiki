@@ -1,6 +1,5 @@
 ### Very soon
 - Paranoid testing of state (playback from clean) prior to mining.
-- Decent debug out for State object & trie.
 - Debug out for mining (pre, after each tx, after-rewards).
 - State diff viewer.
 - Full VM unit tests.
