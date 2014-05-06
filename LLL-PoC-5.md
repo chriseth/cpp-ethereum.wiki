@@ -57,7 +57,7 @@ For handling cases where code needs to be compiled and passed around, there is t
 * `(lll EXPR POS MAXSIZE)`
 * `(lll EXPR POS)`
 
-This places the EVM-code as compiled from `EXPR` into memory at position `POS` if and only if said EVM-code is at most `MAXSIZE` bytes, or if `MAXSIZE` is not provided. It evaluates to the number of bytes of memory written, i.e. either 0 or the number of bytes of EVM-code; if provided, this is always at most MAXSIZE.
+This places the EVM-code as compiled from `EXPR` into memory at position `POS` if and only if said EVM-code is at most `MAXSIZE` bytes, or if `MAXSIZE` is not provided. It evaluates to the number of bytes of memory written, i.e. either 0 or the number of bytes of EVM-code; if provided, this is always at most `MAXSIZE`.
 
 Contract creation code will typically look something like:
 ```
