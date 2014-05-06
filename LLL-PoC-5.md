@@ -24,10 +24,10 @@ There's a short form for `(seq EXPR1 EXPR2 ...)`: `{ EXPR1 EXPR2 ... }`. You'll 
 
 There's also short form for accessing memory:
 
-* `@ EXPR` expands to `(mload EXPR)`.
-* `[ EXPR1 ] EXPR2` expands to `(mstore EXPR1 EXPR2)`.
-* `@@ EXPR` expands to `(sload EXPR)`.
-* `[[ EXPR1 ]] EXPR2` expands to `(sstore EXPR1 EXPR2)`.
+* `@ EXPR` expands to `(mload EXPR)`, used for dereferencing a location in memory. The C-language equivalent would be `*EXPR`.
+* `[ EXPR1 ] EXPR2` expands to `(mstore EXPR1 EXPR2)`, used for placing a value into a location of memory. The C-language equivalent would be `*EXPR1 = EXPR2`.
+* `@@ EXPR` expands to `(sload EXPR)`, used for dereferencing a location in storage.
+* `[[ EXPR1 ]] EXPR2` expands to `(sstore EXPR1 EXPR2)`, used for placing a value into a location of storage.
 
 Any otherwise undefined text strings are assumed to be variable definitions, thus a for loop to count between 0 to 9 looks something like:
 
