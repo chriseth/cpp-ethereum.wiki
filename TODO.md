@@ -4,7 +4,6 @@
 - State diff viewer.
 - Full VM unit tests.
 - Full state unit tests.
-- LLL should have a (LLLCOPY EXPR pos maxsize) = size
 
 ### Soon
 
