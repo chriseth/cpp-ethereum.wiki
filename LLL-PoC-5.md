@@ -54,10 +54,26 @@ e.g. `(&& 0 (= (+ 2 2 4) 8))` would evaluate to (i.e. leave atop the stack) `0` 
 
 For handling cases where code needs to be compiled and passed around, there is the LLL operation:
 
-* `(LLL EXPR POS MAXSIZE)`
-* `(LLL EXPR POS)`
+* `(lll EXPR POS MAXSIZE)`
+* `(lll EXPR POS)`
 
 This places the EVM-code as compiled from `EXPR` into memory at position `POS` if and only if said EVM-code is at most `MAXSIZE` bytes, or if `MAXSIZE` is not provided. It evaluates to the number of bytes of memory written, i.e. either 0 or the number of bytes of EVM-code; if provided, this is always at most MAXSIZE.
+
+Contract creation code will typically look something like:
+```
+{
+  ;; Initialisation code goes here
+  ;; This just records who the original creator is
+  [[0]] (caller)
+
+  ;; Return the contract code
+  (return 0 (lll {
+    ;; Contract code goes here
+    ;; This just suicides if called by the original creator
+    (when (= (caller) @@0) (suicide (caller)))
+  } 0))
+}
+```
 
 You'll generally want to enclose your programs with `{ ... }` so you can execute more than a single expression.
 
