@@ -1,12 +1,16 @@
 ### Key-Value Publisher
 
 ```
-[[69]] (caller)
-(when (= (caller) @@69)
-  (for () (< @i (calldatasize)) [i](+ @i 64)
-    [[ (calldataload @i) ]] (calldataload (+ @i 32))
-  )
-)
+{
+  [[69]] (caller)
+  (return 0 (lll
+    (when (= (caller) @@69)
+      (for () (< @i (calldatasize)) [i](+ @i 64)
+        [[ (calldataload @i) ]] (calldataload (+ @i 32))
+      )
+    )
+  0))
+}
 ```
 
 ### Name Registrar
@@ -19,33 +23,36 @@ The owner addresses are similarly stored in the contract's address space with a 
   [[(address)]] "NameReg"
   [["NameReg"]] (address)
   [[69]] (caller)
+
+  (return 0 (lll
+    ;; If there's at least one argument
+    (if (calldatasize)
+      {
+        ;; Stop if the first arg (name) has already been registered.
+        (when @@(calldataload 0) (stop))
+
+        ;; Store sender at name, and name at sender.
+        (when @@(caller) [[@@(caller)]] 0)
+        [[(calldataload 0)]] (caller)
+        [[(caller)]] (calldataload 0)
+        (stop)
+      }
+
+      ;; No arguments - either deregister or suicide (if it's from owner's address).
+      {
+        ;; Suicide if it's from owner's address.
+        (when (= (caller) @@69) (suicide (caller)))
+
+        ;; Otherwise, just deregister any name sender has, if they are registered.
+        (when @@(caller) {
+          [[@@(caller)]] 0
+          [[(caller)]] 0
+        })
+        (stop)
+      }
+    )
+  0))
 }
-;; If there's at least one argument
-(if (calldatasize)
-  {
-    ;; Stop if the first arg (name) has already been registered.
-    (when @@(calldataload 0) (stop))
-
-    ;; Store sender at name, and name at sender.
-    (when @@(caller) [[@@(caller)]] 0)
-    [[(calldataload 0)]] (caller)
-    [[(caller)]] (calldataload 0)
-    (stop)
-  }
-
-  ;; No arguments - either deregister or suicide (if it's from owner's address).
-  {
-    ;; Suicide if it's from owner's address.
-    (when (= (caller) @@69) (suicide (caller)))
-
-    ;; Otherwise, just deregister any name sender has, if they are registered.
-    (when @@(caller) {
-      [[@@(caller)]] 0
-      [[(caller)]] 0
-    })
-    (stop)
-  }
-)
 ```
 
 ### Bank
@@ -56,21 +63,24 @@ A very simple bank. You can send ether in a transaction to load your account wit
 {
   [0] "Bank"
   (call 0x929b11b8eeea00966e873a241d4b67f7540d1f38 0 0 0 4 0 0)
-}
-(if (>= @@(caller) (calldataload 0))
-  ;; Withdrawal:
-  {
-    ;; Subtract the value from the balance of the account
-    [[ (caller) ]] (- @@(caller) (calldataload 0))
-    ;; Transfer the funds either to...
-    (if (<= (calldatasize) 32)
-      (call (caller) (calldataload 0) 0 0 0 0 0)  ; ...the sender...
-      (call (calldataload 32) (calldataload 0) 0 0 0 0 0)  ; ...or the supplied account.
+
+  (return 0 (lll {
+    (if (>= @@(caller) (calldataload 0))
+      ;; Withdrawal:
+      {
+        ;; Subtract the value from the balance of the account
+        [[ (caller) ]] (- @@(caller) (calldataload 0))
+        ;; Transfer the funds either to...
+        (if (<= (calldatasize) 32)
+          (call (caller) (calldataload 0) 0 0 0 0 0)  ; ...the sender...
+          (call (calldataload 32) (calldataload 0) 0 0 0 0 0)  ; ...or the supplied account.
+        )
+      }
+      ;; Deposit; just increase the account balance by that amount.
+      [[(caller)]] (+ @@(caller) (callvalue))
     )
-  }
-  ;; Deposit; just increase the account balance by that amount.
-  [[(caller)]] (+ @@(caller) (callvalue))
-)
+  } 0))
+}
 ```
 
 ### Splitter
@@ -79,16 +89,17 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
 {
   [0] "Splitter"
   (call 0x929b11b8eeea00966e873a241d4b67f7540d1f38 0 0 0 8 0 0)
-}
-{
-  [count] (/ (calldatasize) 32)
-  [pay] (/ (callvalue) @count)
 
-  ;; Cycle through each address
-  (for () (< @i @count) [i](+ @i 1)
-    ;; Send to 'i'th argument (assuming it's an address).
-    (call (calldataload (* @i 32)) @pay 0 0 0 0 0)
-  )
+  (return 0 (lll {
+    [count] (/ (calldatasize) 32)
+    [pay] (/ (callvalue) @count)
+
+    ;; Cycle through each address
+    (for () (< @i @count) [i](+ @i 1)
+      ;; Send to 'i'th argument (assuming it's an address).
+      (call (calldataload (* @i 32)) @pay 0 0 0 0 0)
+    )
+  } 0))
 }
 ```
 
@@ -101,14 +112,15 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
   ;; Register with the NameReg contract.
   [0] "GavCoin"
   (call 0x929b11b8eeea00966e873a241d4b67f7540d1f38 0 0 0 7 0 0)
-}
-{
-  (when (!= (calldatasize) 64) (stop))      ; stop if there's not enough data passed.
-  [fromBal] @@(caller)
-  [toBal]: @@(calldataload 0)
-  [value]: (calldataload 32)
-  (when (< @fromBal @value) (stop))         ; stop if there's not enough for the transfer.
-  [[ (caller) ]]: (- @fromBal @value)       ; subtract amount from caller's account.
-  [[ (calldataload 0) ]]: (+ @toBal @value) ; add amount on to recipient's account.
+
+  (return 0 (lll {
+    (when (!= (calldatasize) 64) (stop))      ; stop if there's not enough data passed.
+    [fromBal] @@(caller)
+    [toBal]: @@(calldataload 0)
+    [value]: (calldataload 32)
+    (when (< @fromBal @value) (stop))         ; stop if there's not enough for the transfer.
+    [[ (caller) ]]: (- @fromBal @value)       ; subtract amount from caller's account.
+    [[ (calldataload 0) ]]: (+ @toBal @value) ; add amount on to recipient's account.
+  } 0))
 }
 ```
