@@ -1,5 +1,6 @@
 ### Very soon
-- Debug out for mining (pre, after each tx, after-rewards).
+- Debug out in mining/paranoia/import/playback (state roots pre, post-txs, post-rewards).
+- Block GUI info (state root after each tx, after-rewards).
 - Full VM unit tests.
 - Full state unit tests.
 
