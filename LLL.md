@@ -1,5 +1,4 @@
-
-###LLL este limbajul Ethereum PoC de nivel scazut asemanator cu limbajul Lisp. 
+###LLL este limbajul Ethereum PoC  asemanator cu limbajul Lisp. 
 
 Este asemanator cu Lisp mai degraba in sintaxa decat in privinte ce tin de substraturi si este creat pentru a face mai usoara scrierea unui program in cod EVM 1, aka ES-1. Este compilat automat in seriile PoC ale Ethereum, incluzand partea superioara PoC-3. 
 Un contract scris in LLL ia forma unei singure expresii. O expresie poate fi una din:
