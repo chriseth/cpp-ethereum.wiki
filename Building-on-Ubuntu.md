@@ -28,7 +28,7 @@ sudo apt-get install libcurl4-openssl-dev # for json-rpc serving client
 ```
 #### Web Install QT 5.2
 QT is for the GUI. It's not needed for the headless build. 
-You can download it from their (website)[http://qt-project.org/downloads] instead of using wget. And follow along from chmod +x. If the version listed here is outdated the url may be empty.
+You can download it from their [website](http://qt-project.org/downloads) instead of using wget. And follow along from chmod +x. If the version listed here is outdated the url may be empty.
 ```
 wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-1.6.0-online.run
 chmod +x qt-opensource-linux-x64-1.6.0-online.run
