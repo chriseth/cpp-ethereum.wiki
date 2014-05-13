@@ -10,3 +10,5 @@ Once built, we have several pages on usage;
 * [[Using AlethZero]] (the Ethereum graphical interface)
 * How to [[Configure a Server]] 
 * How to build an [[Local Test Net]].
+
+If you're looking to get to know the code base, you might find the [[Overview]] and [[TODO]] helpful.
