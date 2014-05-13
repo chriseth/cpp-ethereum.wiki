@@ -4,6 +4,10 @@
 * [[Building on Windows]]
 * [[Compatibility Info and Build Tips]]
 
+### Codebase
+* [[Overview]]
+* [[TODO]]
+
 ### Usage
 * [[Using AlethZero]]
 * [[Using Ethereum CLI Client]]
@@ -25,6 +29,3 @@
 * [[LLL PoC 3]]
 * [[LLL Tutorial PoC 3]]
 * [[LLL Examples for PoC 3]]
-
-### Misc
-* [[TODO]]
