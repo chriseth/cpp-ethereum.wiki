@@ -1,8 +1,12 @@
 ### Very soon
-- Debug out in mining/paranoia/import/playback (state roots pre, post-txs, post-rewards).
-- Block GUI info (state root after each tx, after-rewards).
-- Full VM unit tests.
+
+- Check VM unit tests are good.
+- VM unit tests should include calls.
 - Full state unit tests.
+
+### Fairly soon
+
+- LLL rewrite rules.
 
 ### Soon
 
