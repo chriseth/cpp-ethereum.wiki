@@ -58,6 +58,13 @@ unzip cryptopp562.zip
 make
 cd ..
 ```
+Note: If this doesn't build the .so file, you could try and get cryptopp from here:
+https://github.com/mmoss/cryptopp
+and build it with:
+
+```
+scons --shared --prefix=/usr
+```
 
 ## JSONRPC build from source
 
