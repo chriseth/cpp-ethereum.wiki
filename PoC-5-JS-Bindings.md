@@ -50,8 +50,7 @@ Strings also have a number of additional methods to help with conversion and ali
   * `_bCode`, the byte-array EVM-bytecode for the initialisation of the contract;
   * `_xGas`, the number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and
   * `_xGasPrice`, the number equal to the price of gas for this transaction.
-  Returns the special address object representing the new contract's account.
-  * `_fn`, the callback function, called on completion of the transaction.
+  * `_fn`, the callback function, called on completion of the transaction with a single argument; the address of the new account.
 * `transact(_sec, _xValue, _aDest, _bData, _xGas, _xGasPrice, _fn)` Creates a new message-call transaction, given parameters:
   * `_sec`, the secret-key for the sender;
   * `_xValue`, the value transferred for the transaction (in Wei);
@@ -70,6 +69,7 @@ Strings also have a number of additional methods to help with conversion and ali
 **Misc**
 
 * `secretToAddress(_a)`: Determines the address from the secret key `_a`.
+* `lll(_s)`: Compiles the LLL source code `_s` and returns the binary output.
 
 ## Example
 
