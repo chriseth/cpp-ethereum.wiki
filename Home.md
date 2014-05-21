@@ -1,6 +1,6 @@
 Ethereum is a Decentralised Consensus-based Deterministic Transaction Resolution Platform.
 
-In addition to the original whitepaper, it currently exists as a [http://gavwood.com/Paper.pdf](formal specification) and a number of proof-of-concept codebases, of which this is one.
+In addition to the original whitepaper, it currently exists as a [[http://gavwood.com/Paper.pdf]](formal specification) and a number of proof-of-concept codebases, of which this is one.
 
 If you like the idea of developing on Ethereum, the best development platform currently is Ubuntu 14.04 with the QtCreator IDE. If you would like to know more about building Ethereum for your platform you'll want to inspect:
 
