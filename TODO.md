@@ -3,6 +3,7 @@
 - Check VM unit tests are good.
 - VM unit tests should include calls.
 - Full state unit tests.
+- Tests for trie ref counting.
 
 ### Fairly soon
 
