@@ -33,7 +33,7 @@ Ensure 7z.exe, perl.exe, python.exe and ruby.exe have been added to the PATH.
 
 Execute the following commands within a Git Bash shell to download and compile Ethereum and all it's dependencies to the current directory:
 ```
-$ curl -O https://raw.github.com/ethereum/cpp-ethereum/develop/windows/bootstrap.sh
+$ curl -o bootstrap.sh -L https://raw.github.com/ethereum/cpp-ethereum/develop/windows/bootstrap.sh
 $ ./bootstrap.sh
 ```
 
