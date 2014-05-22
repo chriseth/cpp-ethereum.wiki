@@ -6,7 +6,9 @@
 
 ### Fairly soon
 
+- New LLL compiler/parser.
 - LLL rewrite rules.
+- Sort out paranoia.
 
 ### Soon
 
