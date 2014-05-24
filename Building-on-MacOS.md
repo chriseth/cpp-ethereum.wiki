@@ -37,10 +37,10 @@ More on options and patches: https://github.com/caktux/homebrew-ethereum
 
 This will also install the cli tool and libs into /usr/local.
 
-###XCode Instructions
+### XCode Instructions
 From the project root:
-mkdir build_xc
-cd build_xc
-cmake -G Xcode ..
+`mkdir build_xc`
+`cd build_xc`
+`cmake -G Xcode ..`
 
 This will generate an xcode project file along with some configs for you: ethereum.xcodeproj . Open this file in XCode and you should be able to build the project
