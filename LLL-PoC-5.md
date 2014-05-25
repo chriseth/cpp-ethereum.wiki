@@ -2,6 +2,8 @@ LLL is the Ethereum PoC Low-level Lisp-like Language.
 
 It is Lisp-like in syntax rather than anything deeper and is designed to make easier the task of writing a program in EVM-code 1, aka ES-1. It is automatically compiled in Ethereum PoC series including PoC-3 upwards.
 
+### Basic Syntax
+
 A contract written in LLL takes the form of a single expression. An expression may be one of:
 
 * A quoted string e.g. `"Hello world!"` or `"This is \"Great\""`. Such strings have maximum 32 characters and evaluate to the 32 byte value with the ASCII encoding of the string aligned to the left-side (i.e. in the high-order bytes should it be interpreted as a big endian integer).
@@ -11,6 +13,8 @@ A contract written in LLL takes the form of a single expression. An expression m
 All instructions of the EVM-code 1 spec are valid, though you generally shouldn't need to use the stack manipulation and jump operations. The operands should be given in order from top of the stack downwards.
 
 Any comments should begin with a `;`, after which all text will be ignored until the end of the line.
+
+### Control Flow
 
 In addition, several control flow operations are provided:
 
@@ -22,7 +26,9 @@ In addition, several control flow operations are provided:
 
 There's a short form for `(seq EXPR1 EXPR2 ...)`: `{ EXPR1 EXPR2 ... }`. You'll generally want to enclose your programs with `{ ... }` so you can execute more than a single expression.
 
-There's also short form for accessing memory:
+### Memory & Storage Access
+
+There's a short form for accessing memory:
 
 * `@ EXPR` expands to `(mload EXPR)`, used for dereferencing a location in memory. The C-language equivalent would be `*EXPR`.
 * `[ EXPR1 ] EXPR2` expands to `(mstore EXPR1 EXPR2)`, used for placing a value into a location of memory. The C-language equivalent would be `*EXPR1 = EXPR2`.
@@ -36,6 +42,8 @@ Any otherwise undefined text strings are assumed to be variable definitions, thu
   ;; do something
 )
 ```
+
+### Arithmetic & Logical Operators
 
 A number of operators are also valid. These include the bitwise operators:
 
@@ -54,7 +62,14 @@ The multi-ary operators `+`, `-`, `*`, `/` and `%` may be used, along side the b
 
 e.g. `(&& 0 (= (+ 2 2 4) 8))` would evaluate to (i.e. leave atop the stack) `0` without evaluating the equality.
 
-For handling cases where code needs to be compiled and passed around, there is the LLL operation:
+### Literals & Code
+
+When literals must be included that can be placed into memory, there is the `lit` operation:
+
+* `(lit POS STRING)` Places the string `STRING` in memory at `POS` and evaluates to its length.
+* `(lit POS INT1 INT2 ...)` Places each of the integers INT1, INT2 &c. in to memory beginning at POS and each 32-bytes apart. Evaluates to total memory used.
+
+For handling cases where code needs to be compiled and passed around, there is the `lll` operation:
 
 * `(lll EXPR POS MAXSIZE)`
 * `(lll EXPR POS)`
@@ -77,6 +92,8 @@ Contract creation code will typically look something like:
 }
 ```
 
+### Macro Expansion
+
 Macros are supported with the `def` operation. This works for a single non-parameterised expression as well as one with parameters.
 
 * `(def NAME EXPR)` From this point onwards in the code, any uses of NAME as an expression will instead result in the code EXPR.
@@ -94,6 +111,8 @@ The behaviour is similar to `#define` in C, for example:
 
 Results in the program stopping.
 
+
+### Including Inline Assembler
 
 
 See [[LLL Examples for PoC 5]] for examples.
