@@ -5,12 +5,6 @@
 - Full state unit tests.
 - Tests for trie ref counting.
 
-### Fairly soon
-
-- New LLL compiler/parser.
-- LLL rewrite rules.
-- Sort out paranoia.
-
 ### Soon
 
 GUI
