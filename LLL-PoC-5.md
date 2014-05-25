@@ -128,7 +128,7 @@ For example:
 (asm 69 42 ADD)
 ```
 
-Evaluates into the value 111. Note any assembler fragment that results fewer than zero items being deposited or greater than 1 will almost certainly not interoperate with the rest of the language and thus cause compile errors.
+Evaluates into the value 111. Note any assembler fragment that results in fewer than zero items being deposited on the stack or greater than 1 will almost certainly not interoperate with the rest of the language and thus cause compile errors. Here be (even more than usual) dragons.
 
 ### Examples
 
