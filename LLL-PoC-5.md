@@ -111,8 +111,24 @@ The behaviour is similar to `#define` in C, for example:
 
 Results in the program stopping.
 
-
 ### Including Inline Assembler
 
+Low-level assembler may be included in line with one caveat; it must have transparent stack usage. This basically means that `JUMP` or `JUMPI` are best avoided; if used then ignoring their jump effects (and thus assuming the jump doesn't happen and the PC just gets incremented) must have a valid final result in terms of items deposited on the stack.
+
+Usage is:
+
+* `(asm ATOM1 ATOM2 ...)`
+
+Where the `ATOM`s may be either valid, non-`PUSH` VM instructions (see the formal definition of the machine in the Yellow Paper) or literals (in which case they will result in an appropriate `PUSH` instruction).
+
+For example:
+
+```
+(asm 69 42 ADD)
+```
+
+Evaluates into the value 111. Note any assembler fragment that results fewer than zero items being deposited or greater than 1 will almost certainly not interoperate with the rest of the language and thus cause compile errors.
+
+### Examples
 
 See [[LLL Examples for PoC 5]] for examples.
