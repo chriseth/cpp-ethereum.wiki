@@ -68,6 +68,7 @@ When literals must be included that can be placed into memory, there is the `lit
 
 * `(lit POS STRING)` Places the string `STRING` in memory at `POS` and evaluates to its length.
 * `(lit POS INT1 INT2 ...)` Places each of the integers INT1, INT2 &c. in to memory beginning at POS and each 32-bytes apart. Evaluates to total memory used.
+* `(lit POS BIGINT)` Places `BIGINT` into memory at POS and evaluates to the number of bytes it takes. Unlike for the previous case, `BIGINT` may be arbitrarily large, and thus if specified as hex, can facilitate storing arbitrary binary data.
 
 For handling cases where code needs to be compiled and passed around, there is the `lll` operation:
 
