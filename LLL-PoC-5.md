@@ -107,13 +107,17 @@ The behaviour is similar to `#define` in C, for example:
 
 ```
 {
-(def sixtynine 69)
-(def sqr (z) (* z z))
+(def 'sixtynine 69)
+(def 'sqr (z) (* z z))
 (when (> (sqr sixtynine) sixtynine) (stop))
 }
 ```
 
-Results in the program stopping.
+This results in the program stopping.
+
+Unlike in C, macros here are scoped; environmental definitions at the time of the macro's definition are recorded alongside the macro. When a definition must be resolved, definitions made within the present macro are treated preferentially, then arguments to the macro, then definitions & arguments made in the scope of which the macro was called (treated in the same order), then finally definitions & arguments stemming from the scope in which the macro was created (again, treated in the same order).
+
+This can be used to great effect for implementing counters and some functional-programming-esque idioms.
 
 ### Including Inline Assembler
 
