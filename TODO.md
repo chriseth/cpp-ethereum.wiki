@@ -5,7 +5,7 @@
 - Full state unit tests.
 - Tests for trie ref counting.
 
-###
+### Fairly soon
 
 - Include files in LLL.
 - Compiler & code-gen library for LLL.
