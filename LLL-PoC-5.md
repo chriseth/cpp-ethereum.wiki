@@ -77,4 +77,23 @@ Contract creation code will typically look something like:
 }
 ```
 
+Macros are supported with the `def` operation. This works for a single non-parameterised expression as well as one with parameters.
+
+* `(def NAME EXPR)` From this point onwards in the code, any uses of NAME as an expression will instead result in the code EXPR.
+* `(def NAME (ARG1, ARG2, ...) EXPR)` Similar to the above, but EXPR here may involve the symbols `ARG1`, `ARG2`, &c. which will each be substituted at the time of macro expansion.
+
+The behaviour is similar to `#define` in C, for example:
+
+```
+{
+(def sixtynine 69)
+(def sqr (z) (* z z))
+(when (> (sqr sixtynine) sixtynine) (stop))
+}
+```
+
+Results in the program stopping.
+
+
+
 See [[LLL Examples for PoC 5]] for examples.
