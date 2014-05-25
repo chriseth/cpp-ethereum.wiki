@@ -6,7 +6,8 @@ It is Lisp-like in syntax rather than anything deeper and is designed to make ea
 
 A contract written in LLL takes the form of a single expression. An expression may be one of:
 
-* A quoted string e.g. `"Hello world!"` or `"This is \"Great\""`. Such strings have maximum 32 characters and evaluate to the 32 byte value with the ASCII encoding of the string aligned to the left-side (i.e. in the high-order bytes should it be interpreted as a big endian integer).
+* A quoted string e.g. `"Hello world!"`. Such strings have maximum 32 characters and evaluate to the 32 byte value with the ASCII encoding of the string aligned to the left-side (i.e. in the high-order bytes should it be interpreted as a big endian integer).
+* A space-less single-starting quote string e.g. `'HelloWorld!`. Again such strings have a maximum character limit &c. as above.
 * An integer, optionally prefixed with `0x` for hex base and suffixed with any of the standard Ethereum denominations. e.g. `69`, `0x42` or `3finney`.
 * An executed expression which takes the form of a parenthesised list of expressions e.g. `(add 1 2)`, with the first expression of the list being the operation and the others being operands.
 
@@ -97,8 +98,8 @@ Contract creation code will typically look something like:
 
 Macros are supported with the `def` operation. This works for a single non-parameterised expression as well as one with parameters.
 
-* `(def NAME EXPR)` From this point onwards in the code, any uses of NAME as an expression will instead result in the code EXPR.
-* `(def NAME (ARG1, ARG2, ...) EXPR)` Similar to the above, but EXPR here may involve the symbols `ARG1`, `ARG2`, &c. which will each be substituted at the time of macro expansion.
+* `(def NAME EXPR)` From this point onwards in the code, any uses of the unquoted `NAME` as an expression will instead result in the code `EXPR`. `NAME` will typically be a quoted string, but if it is a symbol it must resolve through previous definitions into a string.
+* `(def NAME (ARG1, ARG2, ...) EXPR)` Similar to the above, but `EXPR` here may involve the symbols `ARG1`, `ARG2`, &c. which will each be substituted at the time of macro expansion.
 
 The behaviour is similar to `#define` in C, for example:
 
