@@ -36,6 +36,8 @@ There's a short form for accessing memory:
 * `@@ EXPR` expands to `(sload EXPR)`, used for dereferencing a location in storage.
 * `[[ EXPR1 ]] EXPR2` expands to `(sstore EXPR1 EXPR2)`, used for placing a value into a location of storage.
 
+In the cases of both `[...]` and `[[...]]`, the last closing square-bracket may optionally have a colon inserted for readability.
+
 Any otherwise undefined text strings are assumed to be variable definitions, thus a for loop to count between 0 to 9 looks something like:
 
 ```
