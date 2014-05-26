@@ -62,7 +62,7 @@ A very simple bank. You can send ether in a transaction to load your account wit
 ```
 {
   [0] "Bank"
-  (call (- gas 100) 0x2d0aceee7e5ab874e22ccf8d1a649f59106d74e8 0 0 4 0 0)
+  (call (- (gas) 100) 0x2d0aceee7e5ab874e22ccf8d1a649f59106d74e8 0 0 4 0 0)
 
   (return 0 (lll {
     (if (>= @@(caller) (calldataload 0))
@@ -97,7 +97,7 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
     ;; Cycle through each address
     (for {} (< @i @count) [i](+ @i 1)
       ;; Send to 'i'th argument (assuming it's an address).
-      (call (- (GAS) 100) (calldataload (* @i 32)) @pay 0 0 0 0)
+      (call (- (gas) 100) (calldataload (* @i 32)) @pay 0 0 0 0)
     )
   } 0))
 }
