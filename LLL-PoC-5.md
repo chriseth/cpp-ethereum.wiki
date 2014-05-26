@@ -19,11 +19,12 @@ Any comments should begin with a `;`, after which all text will be ignored until
 
 In addition, several control flow operations are provided:
 
-* `(if PRED Y N)` executes `PRED`, pops the stack and executes `Y` if the popped value is non-zero otherwise `N`.
-* `(when PRED BODY)` executes `PRED`, pops the stack and executes `BODY` if the popped value is non-zero.
-* `(unless PRED BODY)` executes `PRED`, pops the stack and executes `BODY` if the popped value is zero.
-* `(for INIT PRED POST BODY)` executes `INIT` once, then executes `PRED`, pops the stack and executes `BODY` if the popped value is non-zero before executing `POST` and going back to `PRED` to repeat.
-* `(seq EXPR1 EXPR2 ...)` executes all following expressions in order.
+* `(if PRED Y N)` equivalent to the evaluation of `Y` if `PRED` evaluates to a non-zero value and otherwise to the evaluation of `N`.
+* `(when PRED BODY)` evaluates `BODY` (ignoring any result) if and only if `PRED` evaluates to a non-zero value.
+* `(unless PRED BODY)` evaluates `BODY` (ignoring any result) if and only if `PRED` evaluates to zero.
+* `(for INIT PRED POST BODY)` evaluates `INIT` once (ignoring any result), then evaluates `BODY` and `POST` (discarding the result of both) as long as `PRED` is true.
+* `(seq EXPR1 EXPR2 ...)` evaluates all following expressions in order. Evaluates to the result of the final expression given.
+* `(raw EXPR1 EXPR2 ...)` evaluates all following expressions in order. Evaluates to the result of the first non-void expression (i.e. the first expression that leaves anything atop the stack), or void if there is none. This can be used with `POP` in order to customise exactly which expression's result you wish to have the block evaluate to.
 
 There's a short form for `(seq EXPR1 EXPR2 ...)`: `{ EXPR1 EXPR2 ... }`. You'll generally want to enclose your programs with `{ ... }` so you can execute more than a single expression.
 
