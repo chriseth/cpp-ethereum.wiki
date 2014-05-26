@@ -62,7 +62,7 @@ A very simple bank. You can send ether in a transaction to load your account wit
 ```
 {
   [0] "Bank"
-  (call (- gas 21) 0x2d0aceee7e5ab874e22ccf8d1a649f59106d74e8 0 0 4 0 0)
+  (call (- gas 100) 0x2d0aceee7e5ab874e22ccf8d1a649f59106d74e8 0 0 4 0 0)
 
   (return 0 (lll {
     (if (>= @@(caller) (calldataload 0))
@@ -88,7 +88,7 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
 ```
 {
   [0] "Splitter"
-  (call (- gas 21) 0x2d0aceee7e5ab874e22ccf8d1a649f59106d74e8 0 0 8 0 0)
+  (call (- gas 100) 0x2d0aceee7e5ab874e22ccf8d1a649f59106d74e8 0 0 8 0 0)
 
   (return 0 (lll {
     [count] (/ (calldatasize) 32)
@@ -111,7 +111,7 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
   [[ (caller) ]]: 0x1000000000000000000000000
   ;; Register with the NameReg contract.
   [0] "GavCoin"
-  (call (- (gas) 21) 0x2d0aceee7e5ab874e22ccf8d1a649f59106d74e8 0 0 7 0 0)
+  (call (- (gas) 100) 0x2d0aceee7e5ab874e22ccf8d1a649f59106d74e8 0 0 7 0 0)
 
   (return 0 (lll {
     (when (!= (calldatasize) 64) (stop))      ; stop if there's not enough data passed.
