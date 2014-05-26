@@ -111,7 +111,7 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
   [[ (caller) ]]: 0x1000000000000000000000000
   ;; Register with the NameReg contract.
   [0] "GavCoin"
-  (call 0x929b11b8eeea00966e873a241d4b67f7540d1f38 0 0 0 7 0 0)
+  (call (- (gas) 21) 0x929b11b8eeea00966e873a241d4b67f7540d1f38 0 0 7 0 0)
 
   (return 0 (lll {
     (when (!= (calldatasize) 64) (stop))      ; stop if there's not enough data passed.
