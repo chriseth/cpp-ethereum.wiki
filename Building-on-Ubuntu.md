@@ -79,6 +79,11 @@ sudo make install
 sudo ldconfig   
 ```
 
+To test this is working, check the coinbase with cURL:
+```
+curl -X POST --data '{"jsonrpc": "2.0","method": "coinbase","params": null,"id": 1}' http://localhost:8080
+```
+
 ## Building the client
 
 First grab/unpack the sources. If you want to build the latest version, clone the repository:
