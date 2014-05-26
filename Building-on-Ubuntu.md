@@ -58,11 +58,13 @@ unzip cryptopp562.zip
 make
 cd ..
 ```
-Note: If this doesn't build the .so file, you could try and get cryptopp from here:
-https://github.com/mmoss/cryptopp
-and build it with:
+Note: If this doesn't build the .so file, you could try and get cryptopp from https://github.com/mmoss/cryptopp and build it with SCons:
+
+Make sure SCons is installed first with `sudo apt-get install scons` or `brew install scons`
 
 ```
+git clone https://github.com/mmoss/cryptopp.git
+cd cryptopp
 scons --shared --prefix=/usr
 ```
 
