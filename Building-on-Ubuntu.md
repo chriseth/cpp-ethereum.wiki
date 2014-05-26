@@ -105,14 +105,13 @@ Create and configure the build environment and the build:
 ```
 mkdir build
 cd cpp-ethereum/build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-make
+cmake .. -DCMAKE_BUILD_TYPE=Release && make
 ```
 
 If you're not interested in the GUI parts of Ethereum, then you can compile the command line interface (CLI) client with a headless build:
 
 ```
-cmake .. -DCMAKE_BUILD_TYPE=Release -DHEADLESS=1
+cmake .. -DCMAKE_BUILD_TYPE=Release -DHEADLESS=1 && make
 ```
 
 If you do a headless build, there's no need to install the Qt dependencies mentioned earlier.
