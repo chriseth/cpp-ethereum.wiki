@@ -65,7 +65,7 @@ Make sure SCons is installed first with `sudo apt-get install scons` or `brew in
 ```
 git clone https://github.com/mmoss/cryptopp.git
 cd cryptopp
-scons --shared --prefix=/usr
+sudo scons --shared --prefix=/usr
 ```
 
 ## JSONRPC build from source
