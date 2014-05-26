@@ -10,7 +10,7 @@ brew install ethereum
 brew linkapps
 ```
 
-Then `open /Applications/AlethZero.app` or run `eth` (with `-i` for interactive mode)
+Then `open /Applications/AlethZero.app`, `eth` (CLI) or `neth` (ncurses interface)
 
 More on options and patches: https://github.com/caktux/homebrew-ethereum
 
