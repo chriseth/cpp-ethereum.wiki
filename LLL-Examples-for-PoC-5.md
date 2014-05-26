@@ -5,7 +5,7 @@
   [[69]] (caller)
   (return 0 (lll
     (when (= (caller) @@69)
-      (for () (< @i (calldatasize)) [i](+ @i 64)
+      (for {} (< @i (calldatasize)) [i](+ @i 64)
         [[ (calldataload @i) ]] (calldataload (+ @i 32))
       )
     )
@@ -95,7 +95,7 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
     [pay] (/ (callvalue) @count)
 
     ;; Cycle through each address
-    (for () (< @i @count) [i](+ @i 1)
+    (for {} (< @i @count) [i](+ @i 1)
       ;; Send to 'i'th argument (assuming it's an address).
       (call (- (GAS) 100) (calldataload (* @i 32)) @pay 0 0 0 0)
     )
