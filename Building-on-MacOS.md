@@ -2,8 +2,6 @@ Although Mavericks is required for compiling the app, the app has been tested to
 
 ## Install with Homebrew
 
-Homebrew Tap for Ethereum https://github.com/caktux/homebrew-ethereum
-
 ```
 brew tap caktux/ethereum
 brew install ethereum
@@ -12,7 +10,7 @@ brew linkapps
 
 Then `open /Applications/AlethZero.app`, `eth` (CLI) or `neth` (ncurses interface)
 
-More on options and patches: https://github.com/caktux/homebrew-ethereum
+For options and patches, see: https://github.com/caktux/homebrew-ethereum
 
 ## Manual Build
 
