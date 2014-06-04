@@ -127,8 +127,6 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
 
 ### Timevault
 
-(By Nick Savers)
-
 ```
 {
   ;; Register with the NameReg contract.
