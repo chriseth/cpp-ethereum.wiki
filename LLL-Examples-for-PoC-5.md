@@ -72,8 +72,8 @@ A very simple bank. You can send ether in a transaction to load your account wit
         [[ (caller) ]] (- @@(caller) (calldataload 0))
         ;; Transfer the funds either to...
         (if (<= (calldatasize) 32)
-          (call (- (GAS) 100) (caller) (calldataload 0) 0 0 0 0)  ; ...the sender...
-          (call (- (GAS) 100) (calldataload 32) (calldataload 0) 0 0 0 0)  ; ...or the supplied account.
+          (call (- (gas) 100) (caller) (calldataload 0) 0 0 0 0)  ; ...the sender...
+          (call (- (gas) 100) (calldataload 32) (calldataload 0) 0 0 0 0)  ; ...or the supplied account.
         )
       }
       ;; Deposit; just increase the account balance by that amount.
@@ -141,23 +141,13 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
   (return 0 (lll
     ;; Owner starts a withdrawal authorisation
     (if (and (= (caller) @@owner) (= (calldataload 0) "withdrawal"))
-     {
       [[withdrawal_start]]:(timestamp)
-     }
-     {
-      ;; Owner finalises withdrawal after waiting period
+      ;; Else, when owner finalises withdrawal after waiting period and time has elapsed
       (when (and (= (caller) @@owner) (= (calldataload 0) "finalize"))
-       {
-        ;; When time has elapsed
-        (when (> (+ @@withdrawal_start @@waiting_period) (timestamp))
-         {
-          ;; Send money to sender
-          (suicide @@owner)
-         }
-        )
-       }
+                 (> (+ @@withdrawal_start @@waiting_period) (timestamp)))
+        ;; Send money to sender
+        (suicide @@owner)
       )
-     }
     )
   0))
 }
