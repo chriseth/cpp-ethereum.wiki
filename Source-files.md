@@ -1,6 +1,19 @@
 # List of directories and what files do
 Note that this is both rough, and may not be updated wel enough.
 
+## libevm/
+The Ethereum Virtual Machine.
+
+#### VM
+Implements the actual Virtal machine.
+
+#### ExtEvmFace
+Defines a class that the EVM talks too, but doesnt actually implement it.
+'null implementation'.
+
+#### FeeStructure
+Defines what the fees for different operations are.
+
 ## libethcore/
 Shared, core components to the Ethereum and (potentially) other related projects.
 Includes RLP and the Merkle Patricia tree.
