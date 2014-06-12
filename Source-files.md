@@ -5,7 +5,7 @@ Note that this is both rough, and may not be updated wel enough.
 The Ethereum Virtual Machine.
 
 #### VM
-Implements the actual Virtal machine.
+Implements the actual Virtual machine.
 
 #### ExtEvmFace
 Defines a class that the EVM talks too, but doesnt actually implement it.
