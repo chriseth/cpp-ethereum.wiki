@@ -34,6 +34,7 @@ wget http://download.qt-project.org/official_releases/online_installers/qt-opens
 chmod +x qt-opensource-linux-x64-1.6.0-3-online.run
 ./qt-opensource-linux-x64-1.6.0-3-online.run
 ```
+You can install just 5.2.1 with gnu 64bit support.
 
 ### Precise 12.04
 
@@ -48,8 +49,19 @@ wget http://launchpadlibrarian.net/148520969/libleveldb-dev_1.13.0-1_amd64.deb &
 ## Cryptopp 5.6.2 install from source
 
 Then grab, build, and install the latest cryptopp. 
-Note that even on 14.04, ubuntu package for `libcrypto++-dev` has cryptopp v5.6.1 only. You definitely need 5.6.2:
+Note that even on 14.04, ubuntu package for `libcrypto++-dev` has cryptopp v5.6.1 only. You definitely need 5.6.2.
 
+Make sure SCons is installed first with `sudo apt-get install scons` or `brew install scons`
+
+Install cryptopp from https://github.com/mmoss/cryptopp and build it with SCons:
+
+```
+git clone https://github.com/mmoss/cryptopp.git
+cd cryptopp
+sudo scons --shared --prefix=/usr
+```
+
+Obsolete instructions that **fails** to build the .so file and cause "LSLOC not found" problem while building cpp-ethereum:
 ```
 mkdir cryptopp562
 cd cryptopp562
@@ -57,15 +69,6 @@ wget http://www.cryptopp.com/cryptopp562.zip
 unzip cryptopp562.zip
 make
 cd ..
-```
-Note: If this doesn't build the .so file, you could try and get cryptopp from https://github.com/mmoss/cryptopp and build it with SCons:
-
-Make sure SCons is installed first with `sudo apt-get install scons` or `brew install scons`
-
-```
-git clone https://github.com/mmoss/cryptopp.git
-cd cryptopp
-sudo scons --shared --prefix=/usr
 ```
 
 ## JSONRPC build from source
@@ -79,7 +82,7 @@ sudo make install
 sudo ldconfig   
 ```
 
-To test this is working, check the coinbase with cURL:
+To test this is working after you lunched `eth`, check the coinbase with cURL:
 ```
 curl -X POST --data '{"jsonrpc": "2.0","method": "coinbase","params": null,"id": 1}' http://localhost:8080
 ```
@@ -101,10 +104,10 @@ tar xjf cpp-ethereum-<version>.tar.bz2
 cd cpp-ethereum-<version>
 ```
 
-Create and configure the build environment and the build:
+Create and configure the build environment and the build inside the cpp-ethereum directory:
 ```
 mkdir build
-cd cpp-ethereum/build
+cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release && make
 ```
 
@@ -116,12 +119,20 @@ cmake .. -DCMAKE_BUILD_TYPE=Release -DHEADLESS=1 && make
 
 If you do a headless build, there's no need to install the Qt dependencies mentioned earlier.
 
+If later, you change your mind and you want to build the full version with the GUI, use:
+```
+rm -rf build/*
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release && make
+```
+
 ## Start 
 
 Command line interface client (see [[Using Ethereum CLI Client]]):
 
 ```
-eth
+cd eth
+./eth
 ```
 
 Once done, you might then [[Configure a Server]] and start a [[Local Test Net]].
@@ -129,6 +140,7 @@ Once done, you might then [[Configure a Server]] and start a [[Local Test Net]].
 Start AlethZero to run the experimental Ethereum GUI client (also see [[Using AlethZero]]).
 
 ```
+cd alethzero
 alethzero
 ```
 If you're updating from a previous version and you find you get errors when running, delete your old block chain before restarting:
