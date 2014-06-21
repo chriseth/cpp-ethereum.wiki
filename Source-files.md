@@ -73,3 +73,8 @@ Handles logging things.
 #### Common
 Defines some arrays and sets with names that are easier to type and read, as
 well as some other simple definitions.
+
+## eth/
+
+#### EthStubServer
+Functions that do things with string input, used for JSON rpc commands.
