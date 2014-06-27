@@ -79,12 +79,24 @@ git clone git://github.com/cinemast/libjson-rpc-cpp.git
 cd libjson-rpc-cpp/build
 cmake .. && make
 sudo make install
-sudo ldconfig   
+sudo ldconfig
+cd ..
 ```
 
 To test this is working after you lunched `eth`, check the coinbase with cURL:
 ```
 curl -X POST --data '{"jsonrpc": "2.0","method": "coinbase","params": null,"id": 1}' http://localhost:8080
+```
+
+## Serpent supper
+
+To enable support for Vitalik's implementation of the Serpent language, clone the Serpent repository into the same path as cpp-ethereum and build:
+
+```
+git clone https://github.com/ethereum/serpent
+cd serpent
+make
+cd ..
 ```
 
 ## Building the client
