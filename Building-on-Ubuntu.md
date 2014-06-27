@@ -88,7 +88,7 @@ To test this is working after you lunched `eth`, check the coinbase with cURL:
 curl -X POST --data '{"jsonrpc": "2.0","method": "coinbase","params": null,"id": 1}' http://localhost:8080
 ```
 
-## Serpent supper
+## Serpent support
 
 To enable support for Vitalik's implementation of the Serpent language, clone the Serpent repository into the same path as cpp-ethereum and build:
 
