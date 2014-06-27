@@ -99,6 +99,17 @@ make
 cd ..
 ```
 
+## Unit tests support
+
+To enable support for the common Ethereum unit tests (CEUT), clone the tests repository into the same path as cpp-ethereum and checkout the develop branch:
+
+```
+git clone https://github.com/ethereum/tests
+cd tests
+git checkout develop
+cd ..
+```
+
 ## Building the client
 
 First grab/unpack the sources. If you want to build the latest version, clone the repository:
