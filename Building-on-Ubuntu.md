@@ -36,10 +36,14 @@ To enable the remote-JavaScript API:
 sudo apt-get install libcurl4-openssl-dev
 ```
 
-For everything, use:
+For convenience, here's all the above compacted into a single command:
 ```
-sudo apt-get install build-essential g++-4.8 git cmake libgmp-dev libgmp3-dev libboost-all-dev automake unzip libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libcurl4-openssl-dev
+sudo apt-get install build-essential g++-4.8 git cmake libgmp-dev libgmp3-dev \
+libboost-all-dev automake unzip libtool libleveldb-dev yasm libminiupnpc-dev \
+libreadline-dev scons libncurses5-dev qtbase5-dev qt5-default qtdeclarative5-dev \
+libqt5webkit5-dev libcurl4-openssl-dev
 ```
+
 ### Wheezy 13.04 and Saucy 13.10
 
 #### Install Repos
