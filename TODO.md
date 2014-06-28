@@ -57,6 +57,7 @@ Network:
 
 Cleanups & caching
 - State DB should keep only last few N blocks worth of nodes (except for restore points - configurable, defaults to every 30000th block - all blocks that are restore points should be stored so their stateRoots are known good).
+- Logger: cleanup windows-specific code, determine impact of Release vs Debug, settings
 
 General:
 - Better logging.
