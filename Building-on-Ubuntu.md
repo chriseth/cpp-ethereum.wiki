@@ -7,23 +7,45 @@ Before you begin, update your repositories:
 sudo apt-get update && sudo apt-get upgrade
 ```
 
-Install the package dependencies. This is slighlty different for Ubuntu versions.
+Install the package dependencies. This is slightly different between Ubuntu versions.
 
 ### Trusty 14.04 
 
+For the essentials; you need only this if you're only wanting the LLL & Serpent tools:
 ```
-sudo apt-get install build-essential g++-4.8 automake libtool unzip git cmake # for build
-sudo apt-get install libncurses5-dev libgmp-dev libgmp3-dev libboost-all-dev libleveldb-dev yasm libminiupnpc-dev libreadline-dev # for ethereum
-sudo apt-get install qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev # for GUI. Not needed for headless build
-sudo apt-get install libcurl4-openssl-dev # for json-rpc serving client
+sudo apt-get install build-essential g++-4.8 git cmake libgmp-dev libgmp3-dev libboost-all-dev
 ```
 
+For the main Ethereum library and GUI clients:
+```
+sudo apt-get install automake unzip libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons
+```
+
+For the NCurses-based GUI:
+```
+sudo apt-get install libncurses5-dev 
+```
+
+For the Qt-based GUIs:
+```
+sudo apt-get install qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev
+```
+
+To enable the remote-JavaScript API:
+```
+sudo apt-get install libcurl4-openssl-dev
+```
+
+For everything, use:
+```
+sudo apt-get install build-essential g++-4.8 git cmake libgmp-dev libgmp3-dev libboost-all-dev automake unzip libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libcurl4-openssl-dev
+```
 ### Wheezy 13.04 and Saucy 13.10
 
 #### Install Repos
 ```
 sudo apt-get install build-essential g++-4.8 automake libtool unzip git cmake # for build
-sudo apt-get install libncurses5-dev libgmp-dev libgmp3-dev libboost1.53-all-dev libleveldb-dev yasm libminiupnpc-dev libreadline-dev # for ethereum
+sudo apt-get install libncurses5-dev libgmp-dev libgmp3-dev libboost1.53-all-dev libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons # for ethereum
 sudo apt-get install libcurl4-openssl-dev # for json-rpc serving client
 ```
 #### Web Install QT 5.2
@@ -34,7 +56,7 @@ wget http://download.qt-project.org/official_releases/online_installers/qt-opens
 chmod +x qt-opensource-linux-x64-1.6.0-3-online.run
 ./qt-opensource-linux-x64-1.6.0-3-online.run
 ```
-You can install just 5.2.1 with gnu 64bit support.
+You can install just 5.2.1 with GNU 64-bit support.
 
 ### Precise 12.04
 
@@ -48,30 +70,21 @@ wget http://launchpadlibrarian.net/148520969/libleveldb-dev_1.13.0-1_amd64.deb &
 
 ## Cryptopp 5.6.2 install from source
 
-Then grab, build, and install the latest cryptopp. 
-Note that even on 14.04, ubuntu package for `libcrypto++-dev` has cryptopp v5.6.1 only. You definitely need 5.6.2.
+*NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
 
-Make sure SCons is installed first with `sudo apt-get install scons` or `brew install scons`
+You'll need to grab, build, and install the latest Crypto++ library. Note that even on Ubuntu 14.04, ubuntu package for `libcrypto++-dev` has Crypto++ v5.6.1 only. You definitely need 5.6.2.
 
 Install cryptopp from https://github.com/mmoss/cryptopp and build it with SCons:
-
 ```
 git clone https://github.com/mmoss/cryptopp.git
 cd cryptopp
 sudo scons --shared --prefix=/usr
-```
-
-Obsolete instructions that **fails** to build the .so file and cause "LSLOC not found" problem while building cpp-ethereum:
-```
-mkdir cryptopp562
-cd cryptopp562
-wget http://www.cryptopp.com/cryptopp562.zip
-unzip cryptopp562.zip
-make
 cd ..
 ```
 
 ## JSONRPC build from source
+
+*NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
 
 To enable the remote-JavaScript API functionality, you must have the JSON-RPC library installed:
 ```
@@ -88,18 +101,9 @@ To test this is working after you lunched `eth`, check the coinbase with cURL:
 curl -X POST --data '{"jsonrpc": "2.0","method": "coinbase","params": null,"id": 1}' http://localhost:8080
 ```
 
-## Serpent support
-
-To enable support for Vitalik's implementation of the Serpent language, clone the Serpent repository into the same path as cpp-ethereum and build:
-
-```
-git clone https://github.com/ethereum/serpent
-cd serpent
-make
-cd ..
-```
-
 ## Unit tests support
+
+*NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
 
 To enable support for the common Ethereum unit tests (CEUT), clone the tests repository into the same path as cpp-ethereum and checkout the develop branch:
 
@@ -134,8 +138,12 @@ cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release && make
 ```
 
-If you're not interested in the GUI parts of Ethereum, then you can compile the command line interface (CLI) client with a headless build:
+If you want to build only the Serpent/LLL tools, exchange the last line for:
+```
+cmake .. -DCMAKE_BUILD_TYPE=Release -DLANGUAGES=1 && make
+```
 
+If you're not interested in the GUI parts of Ethereum, then you can compile the command line interface (CLI) client with a headless build:
 ```
 cmake .. -DCMAKE_BUILD_TYPE=Release -DHEADLESS=1 && make
 ```
@@ -144,9 +152,18 @@ If you do a headless build, there's no need to install the Qt dependencies menti
 
 If later, you change your mind and you want to build the full version with the GUI, use:
 ```
-rm -rf build/*
 cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release && make
+```
+
+To build a debug build, exchange `Release` for `Debug`:
+```
+cmake .. -DCMAKE_BUILD_TYPE=Debug && make
+```
+
+VM tracing (useful for cross-implementation VM debugging) and additional run-time checks can be enabled with the `VMTRACE` and `PARANOIA` flags:
+```
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 && make
 ```
 
 ## Start 
