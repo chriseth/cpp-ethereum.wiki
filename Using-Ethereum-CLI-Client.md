@@ -44,7 +44,7 @@ cd /tmp
 mkdir client1
 /path/to/eth -d client1 -u 127.0.0.1 -l 30303 &
 mkdir client2
-/path/to/eth -d client2 -u 127.0.0.1 -p 30300 127.0.0.1
+/path/to/eth -d client2 -u 127.0.0.1 -l 30300 -p 30303 127.0.0.1
 ```
 
 This creates two full clients on the same host, possible because the databases are stored in different paths, and connects them together. One listens on the local host on port 30303, and the other on 30300.
