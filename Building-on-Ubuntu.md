@@ -120,10 +120,9 @@ git checkout develop
 cd ..
 ```
 
-## Building the client
+## Sorting the source
 
 First grab/unpack the sources. If you want to build the latest version, clone the repository:
-
 ```
 git clone https://github.com/ethereum/cpp-ethereum
 cd cpp-ethereum
@@ -131,22 +130,28 @@ git checkout develop
 ```
 
 If you have a prepackaged source distribution from code.ethereum.org, then simply unpack:
-
 ```
 tar xjf cpp-ethereum-<version>.tar.bz2
 cd cpp-ethereum-<version>
 ```
 
+
+## Building Serpent/LLL tools
+
+*IF YOU JUST WANT SERPENT/LLL TOOLS:*
+
 Create and configure the build environment and the build inside the cpp-ethereum directory:
 ```
 mkdir build
 cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release && make
+cmake .. -DCMAKE_BUILD_TYPE=Release -DLANGUAGES=1 && make
 ```
 
-If you want to build only the Serpent/LLL tools, exchange the last line for:
+## Building the client
+
+If you want to build the full client:
 ```
-cmake .. -DCMAKE_BUILD_TYPE=Release -DLANGUAGES=1 && make
+cmake .. -DCMAKE_BUILD_TYPE=Release && make
 ```
 
 If you're not interested in the GUI parts of Ethereum, then you can compile the command line interface (CLI) client with a headless build:
