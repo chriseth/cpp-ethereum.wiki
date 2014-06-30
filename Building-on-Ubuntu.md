@@ -15,12 +15,12 @@ Install the package dependencies. This is slightly different between Ubuntu vers
 
 For the essentials; you need only this if you're only wanting the LLL & Serpent tools:
 ```
-sudo apt-get install build-essential g++-4.8 git cmake libgmp-dev libgmp3-dev libboost-all-dev
+sudo apt-get install build-essential g++-4.8 git cmake libboost-all-dev
 ```
 
 For the main Ethereum library and GUI clients:
 ```
-sudo apt-get install automake unzip libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons
+sudo apt-get install automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons
 ```
 
 For the NCurses-based GUI:
@@ -40,7 +40,7 @@ sudo apt-get install libcurl4-openssl-dev
 
 For convenience, here's all the above compacted into a single command:
 ```
-sudo apt-get install build-essential g++-4.8 git cmake libgmp-dev libgmp3-dev \
+sudo apt-get install build-essential g++-4.8 git cmake libgmp-dev \
 libboost-all-dev automake unzip libtool libleveldb-dev yasm libminiupnpc-dev \
 libreadline-dev scons libncurses5-dev qtbase5-dev qt5-default qtdeclarative5-dev \
 libqt5webkit5-dev libcurl4-openssl-dev
@@ -50,8 +50,8 @@ libqt5webkit5-dev libcurl4-openssl-dev
 
 #### Install Repos
 ```
-sudo apt-get install build-essential g++-4.8 automake libtool unzip git cmake # for build
-sudo apt-get install libncurses5-dev libgmp-dev libgmp3-dev libboost1.53-all-dev libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons # for ethereum
+sudo apt-get install build-essential g++-4.8 git cmake libboost1.53-all-dev # for build
+sudo apt-get install libncurses5-dev automake libtool unzip libgmp-dev libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons # for ethereum
 sudo apt-get install libcurl4-openssl-dev # for json-rpc serving client
 ```
 #### Web Install QT 5.2
