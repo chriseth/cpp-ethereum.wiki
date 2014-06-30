@@ -35,7 +35,7 @@ There's a short form for accessing memory:
 * `@ EXPR` expands to `(mload EXPR)`, used for dereferencing a location in memory. The C-language equivalent would be `*EXPR`.
 * `[ EXPR1 ] EXPR2` expands to `(mstore EXPR1 EXPR2)`, used for placing a value into a location of memory. The C-language equivalent would be `*EXPR1 = EXPR2`.
 * `@@ EXPR` expands to `(sload EXPR)`, used for dereferencing a location in storage.
-* `[[ EXPR1 ]] EXPR2` expands to `(sstore EXPR1 EXPR2)`, used for placing a value into a location of storage.
+* `[[ EXPR1 ]] EXPR2` expands to `(sstore EXPR1 EXPR2)`, used for placing a value, `EXPR2`, into a location in storage, `EXPR1`.
 
 In the cases of both `[...]` and `[[...]]`, the last closing square-bracket may optionally have a colon inserted for readability.
 
