@@ -149,7 +149,13 @@ cmake .. -DCMAKE_BUILD_TYPE=Release -DLANGUAGES=1 && make
 
 ## Building the client
 
-If you want to build the full client:
+If you want to build the full client, first create the build directory:
+```
+mkdir build
+cd build
+
+
+Then run cmake and make:
 ```
 cmake .. -DCMAKE_BUILD_TYPE=Release && make
 ```
