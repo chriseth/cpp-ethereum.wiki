@@ -153,7 +153,7 @@ If you want to build the full client, first create the build directory:
 ```
 mkdir build
 cd build
-
+```
 
 Then run cmake and make:
 ```
@@ -169,7 +169,6 @@ If you do a headless build, there's no need to install the Qt dependencies menti
 
 If later, you change your mind and you want to build the full version with the GUI, use:
 ```
-cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release && make
 ```
 
