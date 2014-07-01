@@ -28,7 +28,7 @@ sudo apt-get install build-essential g++-4.8 git cmake libboost1.53-all-dev
 **incomplete - need to update to correct g++ and boost versions. anyone?**
 
 ```
-sudo apt-get install build-essential g++-4.8 git cmake libboost1.53-all-dev
+sudo apt-get install build-essential g++-4.7 git cmake libboost-all-dev
 ```
 
 ## Sorting the source
