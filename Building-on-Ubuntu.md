@@ -148,6 +148,7 @@ cmake .. -DCMAKE_BUILD_TYPE=Release -DLANGUAGES=1 && make
 ```
 
 ## Building the client
+*NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
 
 If you want to build the full client, first create the build directory:
 ```
