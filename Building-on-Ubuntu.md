@@ -1,4 +1,4 @@
-(NOTE: These are the client build instructions. For building just the language components, see [[Building Only LLL Serpent]])
+(NOTE: These are the client build instructions. For building just the language components, see [[Serpent LLL Only Build]])
 
 Below are the build instructions for the latest versions of Ubuntu. Older versions or Ubuntu-based distributions like [Linux Mint](http://www.linuxmint.com/) should work very similarly, but they may need updated buildtools.
 
