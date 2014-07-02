@@ -113,4 +113,38 @@ In order to prevent deliberate attacks and abuse, the Ethereum protocol charges 
 
 The way the fee works is as follows. Every transaction must contain, alongside its other data, a `GASPRICE` and `STARTGAS` value. `STARTGAS` is the amount of "gas" that the transaction assigns itself, and `GASPRICE` is the fee that the transaction pays per unit of gas; thus, when a transaction is sent, the first thing that is done during evaluation is subtracting `STARTGAS * GASPRICE` wei plus the transaction's value from the sending account balance. `GASPRICE` is set by the transaction sender, but miners have the ability to refuse to process transactions whose `GASPRICE` is too low. When transaction execution starts, a special value is initialized and maintained alongside the PC, memory and stack, known as "gas"; initially the value is set to `STARTGAS - 500 - 5 * TXDATALEN` where `TXDATALEN` is the number of bytes in transaction data. Every computational step, a certain amount (usually 1, sometimes more depending on the operation) is subtracted from the gas. If gas goes down to zero, then all execution reverts, but the transaction is still valid and the sender still has to pay for gas. If transaction execution finishes with `N >= 0` gas remaining, then the sending account is refunded with `N * GASPRICE` wei.
 
-During contract execution, when a contract sends a message, that message call itself comes with a gas limit, and the sub-execution works the same way (namely, it can either run out of gas and revert or execute successfully and return a value). If sub-execution runs out of gas, however, the parent execution continues; thus, it is perfectly "safe" for a contract to call another contract if you set a gas limit on the sub-execution.
+During contract execution, when a contract sends a message, that message call itself comes with a gas limit, and the sub-execution works the same way (namely, it can either run out of gas and revert or execute successfully and return a value). If sub-execution runs out of gas, the parent execution continues; thus, it is perfectly "safe" for a contract to call another contract if you set a gas limit on the sub-execution. If sub-execution has some gas remaining, then that gas is returned to the parent execution to continue using.
+
+### Virtual machine opcodes
+
+The opcodes in the EVM fall into the following categories:
+
+* `0x01` - `0x0f`: arithmetic (ie. pop two values `a`,`b` from the stack, push `a+b`, `a%b`, etc)
+* `0x10` - `0x13`: bitwise operations (eg. AND, OR, XOR)
+* `0x20`: SHA3 (takes a start location and length in memory, and outputs the SHA3 of that onto the stack)
+* `0x30` - `0x3a`: data about the incoming message, originating transaction, and your contract
+* `0x40` - `0x45`: data about the block (eg. number, timestamp, prevhash)
+* `0x50` - `0x5c`: operations that manipulate or provide information about the temporary state (stack, program counter, memory) and storage
+* `0x60` - `0x7f`: push the next 1 to 32 bytes as a value onto the stack, zero-padding to 32 bytes
+* `0xf0` - create a new contract
+* `0xf1` - send a message to a contract
+* `0xf2` - return data from memory
+* `0xff` - suicide, deleting the contract and sending remaining balance into a particular address
+
+Note that high-level languages will often have their own wrappers for these opcodes, sometimes with very different interfaces.
+
+### Fine Points To Keep Track Of
+
+* Storage is a key/value store where keys and values are both 32 bytes
+* Values on the stack are 32 bytes
+* Memory is a byte-array. Memory starts off zero-size, but can be expanded in 32-byte chunks by simply accessing or storing memory at indices greater than its current size. There is a fee of 1 gas per 32 bytes for expanding memory.
+* All arithmetic is modulo 2<sup>256</sup>. For division, modulo and comparison, both signed and unsigned operators exist (eg. `(0 - 27) / 3` returns -9 if `SDIV` is used, but `38597363079105398474523661669562635951089994888546854679819194669304376546636` if `DIV` is used.
+* Truncation and modulo operations with negative operators in the `SDIV`/`SMOD` case are handled as in Python (eg. `25 / 3 = 8`, `25 / -3 = -9`, `-25 / 3 = -9`, `-25 / -3 = 8`, `25 % 3 = 1`, `25 % -3 = -2`, `-25 % 3 = 2`, `-25 % -3 = -1`)
+* `DIV`, `SDIV`, `MOD` and `SMOD` with dividend (second argument) zero are equivalent to `STOP`
+* Any operation that tries to take more values off the stack than are on the stack is equivalent to `STOP`
+* The SHA3 and RETURN opcodes take two values off the stack: start memory index and memory length, eg. `PUSH1 13 PUSH1 75 SHA3` takes the SHA3 of memory bytes 75...87.
+* The `CREATE` opcode takes three values: endowment (ie. initial amount of ether), memory start and memory length, and pushes onto the stack the address of the new contract. `CREATE` gives the initializing sub-execution all the gas that you have (and if gas remains then it gets refunded back to the parent execution)
+* The `CALL` opcode takes seven values: gas, recipient, ether value, memory location of start of input data, length of input data, memory location to put start of output data, length of output data. It puts onto the stack either 1 for success (ie. did not run out of gas) or 0 for failure. Note that if execution stops due to a non-gas-related error (eg. division by zero) that still counts as success; the only thing that counts as failure is 0 gas.
+* When a contract calls `SUICIDE`, its ether is immediately sent to the desired address, but the contract continues existing until the end of transaction execution.
+* If contract A calls contract B calls contract A, then the inner execution of A will have its own, fresh, memory, stack and PC, but it will modify and read the same balance and storage.
+* If contract initialization returns an empty array, then no contract will be created. This allows you to "abuse" contract initialization as an atomic multi-operation, which might be useful in some protocols where you want to do multiple things but you don't want some of them to be able to process without others.
