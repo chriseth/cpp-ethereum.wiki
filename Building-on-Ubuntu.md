@@ -1,3 +1,5 @@
+(NOTE: These are the client build instructions. For building just the language components, see [[Building Only LLL Serpent]])
+
 Below are the build instructions for the latest versions of Ubuntu. Older versions or Ubuntu-based distributions like [Linux Mint](http://www.linuxmint.com/) should work very similarly, but they may need updated buildtools.
 
 Note: The best supported platform as of June 2014 is Ubuntu 14.04. Documentation for older versions may be patchy and you are encouraged to update this guide with improvements according to your experiences.
