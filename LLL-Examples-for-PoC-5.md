@@ -144,7 +144,7 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
       [[withdrawal_start]]:(timestamp)
       ;; Else, when owner finalises withdrawal after waiting period and time has elapsed
       (when (and (= (caller) @@owner) (= (calldataload 0) "finalize")
-                 (> (+ @@withdrawal_start @@waiting_period) (timestamp)))
+                 (< (+ @@withdrawal_start @@waiting_period) (timestamp)))
         ;; Send money to sender
         (suicide @@owner)
       )
