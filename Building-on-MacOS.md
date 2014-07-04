@@ -25,6 +25,7 @@ For options and patches, see: https://github.com/caktux/homebrew-ethereum
 
 ### Clone source repo and create build folder
     git clone https://github.com/ethereum/cpp-ethereum.git
+    cd cpp-ethereum
     mkdir -p build # create build folder ('build' ignored by git)
 
 ### Compile 
