@@ -20,7 +20,7 @@ For options and patches, see: https://github.com/caktux/homebrew-ethereum
 * XQuartz  http://xquartz.macosforge.org/landing/
 
 ### Install dependencies (homebrew)
-    brew install boost --c++11  # this takes awhile
+    brew install boost --c++11 --with-python # this takes awhile
     brew install cmake qt5 cryptopp miniupnpc leveldb gmp
 
 ### Clone source repo and create build folder
