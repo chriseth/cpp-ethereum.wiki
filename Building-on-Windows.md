@@ -23,6 +23,7 @@ $ cd ..
 
 Ensure you have installed:
 - [Visual Studio Express 2013](http://www.microsoft.com/en-gb/download/details.aspx?id=40787). VS 2013 is a minimum as cpp-ethereum uses languages features not supported in 2012. The Professional edition should also work, but this has not been tested.
+- [Windows 7 SDK](http://www.microsoft.com/en-us/download/details.aspx?id=8279) or [Windows 8 SDK](http://msdn.microsoft.com/en-us/windows/bg162891.aspx) - for files like winsock2.h and gdi32.lib
 - [Python](http://www.python.org/download/releases/). Needed to compile Qt.
 - [Perl](http://www.perl.org/get.html#win32). Needed to compile Qt (they suggest ActiveState Perl).
 - [Ruby](http://rubyinstaller.org/downloads/). Needed to compile Qt.
