@@ -67,7 +67,7 @@ If you are using a 32-bit machine, or the above link is broken, download from th
 chmod +x qt-opensource-linux-x64-1.6.0-4-online.run
 ./qt-opensource-linux-x64-1.6.0-4-online.run
 ```
-Make sure to install 5.2.1, and not any newer or older version.
+When the installer asks you for the desired version, make sure to install 5.2.1, and not any newer or older version.
 
 ### Precise 12.04
 
