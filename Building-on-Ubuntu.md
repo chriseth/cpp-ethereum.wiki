@@ -4,7 +4,27 @@ Below are the build instructions for the latest versions of Ubuntu. Older versio
 
 Note: The best supported platform as of June 2014 is Ubuntu 14.04. Documentation for older versions may be patchy and you are encouraged to update this guide with improvements according to your experiences.
 
-##Dependencies from repositories
+### Table of Contents
+- [Install dependencies](#user-content-install-dependencies)
+	- [From repositories](#user-content-from-repositories)
+		- [Trusty 14.04](#user-content-trusty-1404)
+		- [Wheezy 13.04 and Saucy 13.10](#user-content-wheezy-1304-and-saucy-1310)
+			- [Web Install Qt version >= 5.2](#user-content-web-install-qt-version--52)
+		- [Precise 12.04](#user-content-precise-1204)
+	- [Cryptopp 5.6.2 (from source)](#user-content-cryptopp-562-from-source)
+	- [JSONRPC (from source)](#user-content-jsonrpc-from-source)
+	- [Unit tests support](#user-content-unit-tests-support)
+- [Choose your source](#user-content-choose-your-source)
+- [Build](#user-content-build)
+	- [Building Serpent/LLL tools](#user-content-building-serpentlll-tools)
+	- [Building the client](#user-content-building-the-client)
+- [Start your client](#user-content-start-your-client)
+
+# Install dependencies
+
+Before you can build the source, you need several tools and dependencies for the application to get started.
+
+## From repositories
 
 Before you begin, update your repositories:
 ```
@@ -50,7 +70,8 @@ libqt5webkit5-dev libcurl4-openssl-dev
 
 ### Wheezy 13.04 and Saucy 13.10
 
-#### Install Repos
+Here the necessary packages are almost the same, however since some dependencies are not available in these releases, the installation is a little different:
+
 ```
 sudo apt-get install build-essential g++-4.8 git cmake libboost1.53-all-dev # for build
 sudo apt-get install libncurses5-dev automake libtool unzip libgmp-dev libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons # for ethereum
@@ -84,7 +105,7 @@ sudo apt-add-repository ppa:ubuntu-sdk-team/ppa && sudo apt-add-repository ppa:a
 wget http://launchpadlibrarian.net/148520969/libleveldb-dev_1.13.0-1_amd64.deb && wget http://launchpadlibrarian.net/148520968/libleveldb1_1.13.0-1_amd64.deb && sudo dpkg -i libleveldb*1.13.0-1*deb
 ```
 
-## Cryptopp 5.6.2 install from source
+## Cryptopp 5.6.2 (from source)
 
 *NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
 
@@ -98,7 +119,7 @@ sudo scons --shared --prefix=/usr
 cd ..
 ```
 
-## JSONRPC build from source
+## JSONRPC (from source)
 
 *NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
 
@@ -130,7 +151,7 @@ git checkout develop
 cd ..
 ```
 
-## Sorting the source
+# Choose your source
 
 First grab/unpack the sources. If you want to build the latest version, clone the repository:
 ```
@@ -145,6 +166,9 @@ tar xjf cpp-ethereum-<version>.tar.bz2
 cd cpp-ethereum-<version>
 ```
 
+# Build
+
+You can decide to either build just the serpent/lll tools or the full client.
 
 ## Building Serpent/LLL tools
 
@@ -198,7 +222,7 @@ VM tracing (useful for cross-implementation VM debugging) and additional run-tim
 cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 && make
 ```
 
-## Start 
+# Start your client
 
 Command line interface client (see [[Using Ethereum CLI Client]]):
 
@@ -213,7 +237,7 @@ Start AlethZero to run the experimental Ethereum GUI client (also see [[Using Al
 
 ```
 cd alethzero
-alethzero
+./alethzero
 ```
 If you're updating from a previous version and you find you get errors when running, delete your old block chain before restarting:
 
