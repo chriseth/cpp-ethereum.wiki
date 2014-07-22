@@ -95,6 +95,11 @@ chmod +x qt-opensource-linux-???-1.6.0-4-online.run
 ```
 When the installer asks you for the desired version, make sure to install at minimum version 5.2 and not any older version. For the location, put `/opt/Qt`.
 
+To prepare the environment for the new Qt installation (and prevent it using any previous Qt install), we'll tell cmake we prefer this version:
+```
+export CMAKE_PREFIX_PATH=/opt/Qt/5.*/gcc
+```
+
 ### Precise 12.04
 
 **incomplete**
@@ -188,11 +193,6 @@ If you want to build the full client, first create the build directory:
 ```
 mkdir build
 cd build
-```
-
-If you installed QT per the 13.10 instructions above, run:
-```
-export CMAKE_PREFIX_PATH=/opt/Qt/5.2.0/gcc
 ```
 
 Then run cmake and make:
