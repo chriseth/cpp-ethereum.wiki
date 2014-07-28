@@ -1,6 +1,7 @@
 ### API
 
-5 x word arguments:
+Placing an order is conducted with `new`. In addition to the method-tag, it takes 4 x word arguments, so its protocol is:
+
 ```
 "new"
 offer-currency-address
