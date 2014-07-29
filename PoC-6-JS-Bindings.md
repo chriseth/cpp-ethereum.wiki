@@ -63,7 +63,7 @@ The block number you wish to query can be given either as an extra parameter (or
   * `_xGasPrice`, the price of gas for this transaction.
   * `_fn`, the callback function, called on completion of the transaction.
 
-**Message Filtering** Past messages may be filtered and their attributes inspected with this method.
+**Watches and Message Filtering** Past messages may be filtered and their attributes inspected, and future messages (and the changes they implicitly bring) may be notified of.
 
 * `messages(_filter)`: Returns the list of messages in Ethereum matching the given `_filter`. The filter is an object including fields:
   * `earliest`: The number of the earliest block (-1 may be given to mean the most recent, currently mining, block).
@@ -86,12 +86,16 @@ The block number you wish to query can be given either as an extra parameter (or
     * `coinbase`: The coinbase of the block in which the message takes place.
     * `block`: The hash of the block in which the message takes place.
     * `number`: The number of the block in which the message takes place.
-
-**Events**
-
-* `watch(_filter)`: Creates a  changes, and also on the initial load. 
-* `watch(_a, _x, _fn)`: Registers _fn as a callback for whenever the given storage location of the given address changes, and also on the initial load.
-* `newBlock(_fn)`: Registers _fn as a callback for whenever the state changes, and also on the initial load.
+* `watch(_filter)`: Creates a watch object to notify when the state changes in a particular way, given by `_filter` (as defined in above). Returns a watch object with the following methods:
+  * `changed(_f)`: Installs a handler, `_f`, which is called when the state changes due to messages that fit `_filter`.
+  * `messages`: Returns the messages that fit `_filter`.
+  * `uninstall`: Uninstalls the watch. Should always be called once it is done with.
+* `watchChain()`: Creates a watch object to notify when the blockchain changes. Returns a watch object with the following methods:
+  * `changed(_f)`: Installs a handler, `_f`, which is called when the state changes due to messages that fit `_filter`.
+  * `uninstall`: Uninstalls the watch. Should always be called once it is done with.
+* `watchPending()`: Creates a watch object to notify when the set of pending transactions changes. Returns a watch object with the following methods:
+  * `changed(_f)`: Installs a handler, `_f`, which is called when the state changes due to messages that fit `_filter`.
+  * `uninstall`: Uninstalls the watch. Should always be called once it is done with.
 
 **Misc**
 
