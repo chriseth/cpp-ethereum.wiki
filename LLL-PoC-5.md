@@ -138,6 +138,30 @@ For example:
 
 Evaluates into the value 111. Note any assembler fragment that results in fewer than zero items being deposited on the stack or greater than 1 will almost certainly not interoperate with the rest of the language and thus cause compile errors. Here be (even more than usual) dragons.
 
+### Additional helpers
+
+There are several addition helper operations to aid in program construction. These are implemented as macros (for what little it matters).
+
+* `gav`: My address.
+* `config`: The address of the configuration contract.
+* `allgas`: All gas available, when used as a parameter to `send`, `call` or `msg`.
+* `(sendgavcoin <to> <value>)`: Sends `<value>` GAV to account `<to>`.
+* `(regname <name>)`: Registers the name `name` with the caller.
+* `(regcoins <currency-code>)`: Registers the three-letter upper-case currency code `<currency-code>` with the caller.
+* `(send <to> <value>)`: Sends `<value>` Wei to the account `<to>`.
+* `(send <gaslimit> <to> <value>)`: Sends `<value>` Wei to the account `<to>` with a limit on the allowed gas `<gaslimit>`.
+* `(msg <to> <data>)`: Sends a message to the account `<to>` with word-sized data item `<data>`, evaluates to the word-sized return value.
+* `(msg <to> <value> <data>)`: Sends a message to the account `<to>` with word-sized data item `<data>` and `<value>` Wei, evaluates to the word-sized return value.
+* `(msg <gaslimit> <to> <value> <data>)`: Sends a message to the account `<to>` with word-sized data item `<data>` and `<value>` Wei and a limit of gas `<gaslimit>`, evaluates to the word-sized return value.
+* `(msg <gaslimit> <to> <value> <data> <datasize>)`: Sends a message to the account `<to>` with data of length `<datasize>`, stored in memory at position `<data>` and `<value>` Wei and a limit of gas `<gaslimit>`, evaluates to the word-sized return value.
+* `(create <code>)`: Creates a new contract with initialisation code `<code>`.
+* `(create <endowment> <code>)`: Creates a new contract with `endowment` Wei and initialisation code `<code>`.
+* `(sha3 <value>)`: Evaluates to the sha3 of the given `<value>`.
+* `(sha3pair <value1> <value2>)`: Evaluates to the sha3 of the 64-bytes given by the concatenation of `<value1>` and `<value2>`.
+* `(sha3trip <value1> <value2> <value3>)`: Evaluates to the sha3 of the 64-bytes given by the concatenation of `<value1>`, `<value2>` and `<value3>`.
+* `(return <value>)`: Returns from the call with the word-sized data `<value>`.
+* `(returnlll <expression>)`: Returns from the call with the code representing the LLL expression `<expression>`.
+
 ### Examples
 
 See [[LLL Examples for PoC 5]] for examples.
