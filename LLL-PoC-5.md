@@ -11,7 +11,7 @@ A contract written in LLL takes the form of a single expression. An expression m
 * An integer, optionally prefixed with `0x` for hex base and suffixed with any of the standard Ethereum denominations. e.g. `69`, `0x42`, `10 ether` or `3finney`.
 * An executed expression which takes the form of a parenthesised list of expressions e.g. `(add 1 2)`, with the first expression of the list being the operation and the others being operands.
 
-All instructions of the EVM-code 1 spec are valid, though you generally shouldn't need to use the stack manipulation and jump operations. The operands should be given in order from top of the stack downwards.
+Technically, all instructions of the EVM-code 1 spec are valid. However, they generally shouldn't be used directly since in almost all cases you'll find operations here that do a better job.
 
 Any comments should begin with a `;`, after which all text will be ignored until the end of the line.
 
@@ -168,4 +168,4 @@ There are several addition helper operations to aid in program construction. The
 
 ### Examples
 
-See [[LLL Examples for PoC 5]] for examples.
+See [LLL Examples](LLL Examples for PoC 5) for examples.
