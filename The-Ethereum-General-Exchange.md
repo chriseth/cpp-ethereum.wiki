@@ -12,5 +12,5 @@ want-value
 
 If either of `offer-currency-address` or `want-currency-address` are `0`, then the corresponding currency is assumed to be ETH. In the case of the offer currency being ETH, the `offer-value` is ignored and the `callvalue` is used instead. If it is not ETH, then a call is immediately made into the contract to secure the funds (if this fails for whatever reason, the operation will be aborted).
 
-The currency contracts must conform to at least the `send` interface of the [[Ethereum MetaCoin API]].
+The currency contracts must conform to at least the `send` interface of [[The Ethereum MetaCoin API]].
 
