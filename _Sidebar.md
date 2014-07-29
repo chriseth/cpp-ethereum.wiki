@@ -15,6 +15,14 @@
 * [[Configure a Server]]
 * [[Local Test Net]]
 
+### Authoring on PoC-6
+* [[LLL PoC 5]]
+* [[LLL Examples for PoC 5]]
+* [[PoC 6 JS Bindings]]
+* [[Client Development with PoC 6]]
+* [[Ethereum MetaCoin API]]
+* [[Ethereum General Exchange]]
+
 ### Authoring on PoC-5
 * [[LLL PoC 5]]
 * [[LLL Examples for PoC 5]]
