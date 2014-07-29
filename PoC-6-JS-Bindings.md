@@ -1,4 +1,4 @@
-To make your ÐApp work with on Ethereum, you'll need to know about the Ethereum Javascript bindings, or, if you like, magic Javascript objects. These are pretty simple for PoC-5, rest assured, they'll become nicer as time goes on. In the meantime, bear with us.
+To make your ÐApp work with on Ethereum, you'll need to know about the Ethereum Javascript bindings, or, if you like, magic Javascript objects. These are still pretty simple for PoC-6, rest assured, they'll become nicer as time goes on. In the meantime, bear with us.
 
 There is currently only one such object; the `eth` object.
 
@@ -10,18 +10,18 @@ Parameters are, in general, strings which are interpreted according to the requi
 * `"0x414243"`
 * `"4276803"`
 
-In each case, they are interpreted as the number 4276803. The first two values may be alternated between with `bin()` and `unbin()`.
+In each case, they are interpreted as the number 4276803. They can each be converted between with the three calls placed on the protocol of the string object. Respectively, there are `bin()`, `unbin()` and `dec()`. 
 
-Such byte-arrays may be concatenated with the `+` operator as is normal for strings.
+When dealing with binary byte-arrays, they may of course be sensibly concatenated with the `+` operator as is normal for strings.
 
-Strings also have a number of additional methods to help with conversion and alignment when switching between addresses, 256-bit integers and free-form byte-arrays for transaction data:
+In general, Strings also have a number of additional methods to help with conversion and alignment when switching between addresses, 256-bit integers and free-form byte-arrays for transaction data:
 
-* `bin()`: Converts the string to binary format.
-* `pad(a, b)`: Converts the string to binary format (ready for data parameters) and pads with zeroes on the left size until it is of width `a`. Then pads with zeroes on the right side until it has grown to size `b`. If `b` is less that the width of the string, it is resized accordingly.
-* `pad(l)`: Converts the string to binary format (ready for data parameters) and pads with zeroes until it is of width `l`. Will pad to the left if the original string is numeric, or to the right if binary. If `l` is less than the width of the string, it is resized accordingly.
+* `bin()`: Converts the string from either hex or decimal to binary format.
 * `unbin()`: Converts the string from binary format to hex format.
+* `dec()`: Converts the string from hex format (or, if it doesn't begin `0x` from binary format) to decimal format.
+* `pad(a, b)`: Converts the string from either hex or decimal (depending on the `0x` prefix's existance) to binary format (ready for data parameters) and then pads with zeroes on the left size until it is of width `a`. Then pads with zeroes on the right side until it has grown to size `b`. If `b` is less that the width of the string, it is resized accordingly.
+* `pad(l)`: Converts the string from either hex or decimal (depending on the `0x` prefix's existance) to binary format (ready for data parameters) and pads with zeroes until it is of width `l`. Will pad to the left if the original string is numeric, or to the right if binary. If `l` is less than the width of the string, it is resized accordingly.
 * `unpad()`: Converts the string from binary format to hex format, first removing any zeroes from the right side.
-* `dec()`: Converts the string to decimal format.
 
 ### eth
 
@@ -34,13 +34,16 @@ Strings also have a number of additional methods to help with conversion and ali
 * `key` Returns the special key-pair object corresponding to the preferred account owned by the client.
 * `keys` Returns a list of the special key-pair objects corresponding to all accounts owned by the client.
 * `peerCount` Returns the number of peers currently connected to the client.
+* `defaultBlock` The default block number/age to use when querying state. When positive this is a block number, when 0 or negative it is a block age. -1 therefore means the most recently mined block, 0 means the block being currently mined (i.e. to include pending transactions). Defaults to -1.
 
 **Synchronous Getters**: For each such item, there is also an asynchronous method, taking an additional parameter of the callback function, itself taking a single parameter of the synchronous method's return value and of the same name but prefixed with get and recapitalised, e.g. `getBalanceAt(_a, _fn)`.
 
 * `balanceAt(_a)` Returns the balance of the account of address given by the address `_a`.
-* `storageAt(_a, _x)` Returns the value in storage at position given by the number `_x` of the account of address given by the address `_a`.
-* `txCountAt(_a)` Returns the number of transactions send from the account of address given by `_a`.
-* `isContractAt(_a)` Returns true if the account of address given by `_a` is a contract-account.
+* `stateAt(_a, _x)` Returns the value in storage at position given by the number `_x` of the account of address given by the address `_a`.
+* `countAt(_a)` Returns the number of transactions send from the account of address given by `_a`.
+* `codeAt(_a)` Returns true if the account of address given by `_a` is a contract-account.
+
+The block number you wish to query can be given either as an extra parameter (or age if less than 1: you may use 0 to include pending transactions, use -1 to include only mined transactions &c.), or alternatively, you may use these without the extra parameter, in which case the state at the end of the most recently mined block will be used. This can be altered with the `defaultBlock` property.
 
 **Transactions**
 
