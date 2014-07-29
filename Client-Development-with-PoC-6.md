@@ -84,11 +84,32 @@ Calling `check` resets the status of the watch (calling it twice in a row will g
 
 Watches are non-copyable by design, though may be swapped (there is a std::swap method for them).
 
-While determining when the chain changes is an important ability, it is rather a fine net and tends to catch everything. As such there are ways of filtering much more 
+While determining when the chain changes is an important ability, it is rather a fine net and tends to catch everything. There are ways of filtering in a much more detailed way avoiding being notified of uninteresting changes. This is done with `MessageFilter`s.
 
-### Gathering Transactions
+### Filtering
 
+A `MessageFilter` specifies a set of conditions against which messages (i.e. calls and contract creations) can be matched against.
 
+To use a message filter, you construct the object and then narrow-down the types of messages you wish to know about. For example, suppose we wish to be notified of messages that alter our account:
+
+```
+Watch myAccountWatch(client, MessageFilter().altered(me.address()));
+```
+
+There are a number of other ways of narrowing-down the messages that we might want to be notified of. `MessageFilter::from` and `::to` allow us to filter based on the source and receipt addresses. `MessageFilter::altered(addr, loc)` allows to to filter based on a particular contract's point in storage changing.
+
+### Gathering Messages
+
+Once notified of changes, it is often useful to know the precise nature of those changes. As such, `MessageFilter`s have another purpose; namely to gather these messages and allow them to be inspected. Once a `Watch` is set up, you may call `messages` to return you a number of `PastMessage` objects. This is an ordered list, each one describing a particular message that was sent within Ethereum.
+
+```
+for (PastMessage const& m: myWatchAccount.messages())
+  cout << "I was altered by a message from " << m.from << " in block " << m.number << endl;
+```
+
+The `PastMessage` object has a number of fields of information. Particularly useful are the `input` and `output` fields, which can allow a contract to provide useful information to its operation to you, the querier. There is also `to`, `from` and `value`, together with `path` giving you insight into where in the block's message tree it is. There are also several fields which describe the block in which the message was active.
+
+Aside from using watches to rake in `PastMessage`s, you may also use the `Client` directly with the `messages` call. As might be expected, this takes a `MessageFilter` object and returns messages. This is particularly useful when combined with the `MessageFilter`'s ability to match only against a particular set of blocks on the blockchain (see `withEarliest` and `withLatest`).
 
 ### Transacting
 
