@@ -16,7 +16,7 @@
 * [[Local Test Net]]
 
 ### Authoring on PoC-6
-* [LLL PoC 6](LLL PoC 5)
+* [[LLL PoC 6]]
 * [LLL Examples for PoC 6](LLL Examples for PoC 5)
 * [[PoC 6 JS Bindings]]
 * [[Client Development with PoC 6]]
