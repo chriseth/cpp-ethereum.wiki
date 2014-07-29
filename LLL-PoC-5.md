@@ -120,6 +120,10 @@ Unlike in C, macros here are scoped; environmental definitions at the time of th
 
 This can be used to great effect for implementing counters and some functional-programming-esque idioms.
 
+To include a whole file, you can use the `include` operation:
+
+* `(include FILENAME)`: Expands to the contents of the string FILENAME.
+
 ### Including Inline Assembler
 
 Low-level assembler may be included in line with one caveat; it must have transparent stack usage. This basically means that `JUMP` or `JUMPI` are best avoided; if used then ignoring their jump effects (and thus assuming the jump doesn't happen and the PC just gets incremented) must have a valid final result in terms of items deposited on the stack.
