@@ -1,14 +1,14 @@
-This document serves as a quick guide to doing client development on the Ethereum C++ PoC-4 codebase. It is for those who wish to interface to the PoC-4 testnet for the purposes of submitting transactions, mining blocks and querying state. Ethereum is still in the very early stages of development and as such the code, protocol and API are changing speedily and in significant ways. In short, here be dragons.
+This document serves as a quick guide to doing client development on the Ethereum C++ PoC-6 codebase. It is for those who wish to interface to the PoC-6 testnet for the purposes of submitting transactions, mining blocks and querying state. Ethereum is still in the very early stages of development and as such the code, protocol and API are changing speedily and in significant ways. In short, here be dragons.
 
 ### Basics
 
-To utilise the Ethereum network for your application you must create a new Ethereum client. Though a non-trivial undertaking, it is fairly streamlined. As of PoC-4 there is no "node server", JSON-RPC interface or other such multiplexing mechanism.
+To utilise the Ethereum network for your application you must create a new Ethereum client. Though a non-trivial undertaking, it is fairly streamlined.
 
 To use any of this, you're going to need a development build of cpp-ethereum (see github.com/ethereum/cpp-ethereum and it's wiki for how to do that). Once built, you'll end up with libethereum and a bunch of clients. You'll be using libethereum. 
 
 The Ethereum library, libethereum, gives you all the APIs you need to develop a new Ethereum client, however for ease of development, a single class is provided in order to streamline your path to a useful client, called, surprisingly enough, `Client`.
 
-Find the header at libethereum/Client.h. You'll need to link your code to libethereum.a (or .so, .dylib, .lib, .dll depending on your platform and build settings).
+Find the header at libethereum/Client.h. You'll need to link your code to libethereum.so (or .dylib, .dll depending on your platform and build settings).
 
 ### Client class overview
 
@@ -28,42 +28,67 @@ If the client does any mining, any proceeds will be placed in the account identi
 Creating this instance initialises the databases (if they don't already exist), but does little else. We're not on the network yet! To connect to the network, we use `startNetwork()`:
 
 ```
-client.startNetwork(30303, "54.72.31.55", 30303);
+client.startNetwork(30303, "54.76.56.74", 30303);
 ```
 
-This call puts us on the Ethereum peer network. We have to specify the port on which we want to listen (the first `30303`), the initial peer to which we want to connect (`"54.72.31.55"`, the PoC-4 testnet nexus, but any other peer will do if you know their address), the port to connect on (the second `30303`). There are  also bunch of parameters about how our peer behaves which we leave at the defaults; in this case we want a full peer, maintaining ideally 5 connections and we don't know its public IP but we'll use UPnP to determine that and set up any port forwarding (this will make this call block for a second or two).
+This call puts us on the Ethereum peer network. We have to specify the port on which we want to listen (the first `30303`), the initial peer to which we want to connect (`"54.76.56.74"`, the PoC-6 testnet nexus, but any other peer will do if you know their address), the port to connect on (the second `30303`). There are  also bunch of parameters about how our peer behaves which we leave at the defaults; in this case we want a full peer, maintaining ideally 5 connections and we don't know its public IP but we'll use UPnP to determine that and set up any port forwarding (this will make this call block for a second or two).
 
 Once made, a second thread will service the network; you need to do nothing.
 
 ### Querying state
 
-So to query state of the network we use the `State` class. It's quite complex, but for just querying information, the usage is pretty straightforward. Suppose we want to check our balance (of the account we created earlier, stored in `me`):
+So we use the client class to query state of the network. Suppose we want to check our balance (of the account we created earlier, stored in `me`):
 
 ```
-eth::u256 myBalance = client.state().balance(me.address());
+eth::u256 myBalance = client.balanceAt(me.address());
 if (myBalance > 0)
 {}   // Got Ether! :-)
 else
 {}   // Still Wei-less. :-(
 ```
 
-In this case we just use the `State::balance()` method and get the state from the client with the `Client::state()` method. Easy.
+In this case we just use the `Client::balanceAt()` method. Easy.
 
 Suppose we have a contract address (`myContract`, let's say) and we wish to query what is stored at address index `3`:
 
 ```
 eth::Address myContract;
 // ...
-eth::u256 at3 = client.state().contractStorage(myContract, 3);
+eth::u256 at3 = client.stateAt(myContract, 3);
 ```
 
 or perhaps we know that there's something interesting to us stored at our address:
 
 ```
-eth::u256 atMyAddress = client.state().contractStorage(myContract, me.address());
+eth::u256 atMyAddress = client.stateAt(myContract, me.address());
 ```
 
-Note: There is not currently any method to be notified of state changes on the network. You're just going to have to poll for the time being. This will be integrated by the time PoC-6 hits the streets.
+### Learning of Changes
+
+Ethereum includes a powerful mechanism for determining when the state of the system changes, either because a transaction is submitted or because somebody mined something. At present, the system is based around a polling mechanism and 'watch'es; watches are triggered on particular changes to the system state and can be queried (in a thread-safe manner) whether the state has since changed. Watches can be created with the `Watch` class:
+
+```
+Watch chainChanged(client, ChainChangedFilter);
+```
+
+This creates a watch which _watches_ (geddit?) for whenever the blockchain changes (i.e. when a new block is mined or the chain has altered in some other way). In addition to the ChainChangedFilter, there is another inbuilt filter for watching the pending transaction list: PendingChangedFilter. It works in the same way.
+
+The watch can be queried with `check`:
+
+```
+if (chainChanged.check())
+  cout << "The chain has changed!" << endl;
+```
+
+Calling `check` resets the status of the watch (calling it twice in a row will generally result in the second returning false). If you don't want to reset the status, use `peek`.
+
+Watches are non-copyable by design, though may be swapped (there is a std::swap method for them).
+
+While determining when the chain changes is an important ability, it is rather a fine net and tends to catch everything. As such there are ways of filtering much more 
+
+### Gathering Transactions
+
+
 
 ### Transacting
 
@@ -133,7 +158,7 @@ client.transact(me.secret(), 0, donations);
 This will run the same code as before, but this time, the caller is the same as the original creator and so it would suicide, depositing the entire balance (which is apparently just Alice's measly 100 Finney). And so, all other things being equal, we should be able to assert that we have 100 Finney more than we had earlier (stored in `myBalance`):
 
 ```
-std::assert (client.state().balance(me) == myBalance + 100 * eth::finney);
+std::assert (client.balanceAt(me) == myBalance + 100 * eth::finney);
 ```
 
 And that's it. Any questions?
