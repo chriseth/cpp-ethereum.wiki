@@ -63,9 +63,22 @@ The block number you wish to query can be given either as an extra parameter (or
   * `_xGasPrice`, the price of gas for this transaction.
   * `_fn`, the callback function, called on completion of the transaction.
 
+**Messages**
+
+* `messages(_filter)`: Returns the list of messages in Ethereum matching the given `_filter`. The filter is an object including fields:
+  * `earliest`: The number of the earliest block (-1 may be given to mean the most recent, currently mining, block).
+  * `latest`: The number of the latest block (-1 may be given to mean the most recent, currently mining, block).
+  * `max`: The maximum number of messages to return.
+  * `skip`: The number of messages to skip before the list is constructed. May be used with `max` to paginate messages into multiple calls.
+  * `from`: Either an address or a list of addresses to restrict messages by requiring them to be made from a particular account.
+  * `to`: Either an address or a list of addresses to restrict messages by requiring them to be made to a particular account.
+  * `altered`: Either an address, or an address/location object, or a mixed list of such values, to restrict messages by requiring them to have made an alteration, respectively either to an account, a particular contract's storage location, or one of a number of these. An address/location object is an object that contains two fields:
+    * `id`: The address of the contract.
+    * `at`: The location of a point in contract's storage.
+
 **Events**
 
-* `watch(_a, _fn)`: Registers _fn as a callback for whenever anything about the given address's state changes, and also on the initial load. 
+* `watch(_filter)`: Creates a  changes, and also on the initial load. 
 * `watch(_a, _x, _fn)`: Registers _fn as a callback for whenever the given storage location of the given address changes, and also on the initial load.
 * `newBlock(_fn)`: Registers _fn as a callback for whenever the state changes, and also on the initial load.
 
