@@ -20,8 +20,10 @@
 * [LLL Examples for PoC 6](LLL Examples for PoC 5)
 * [[PoC 6 JS Bindings]]
 * [[Client Development with PoC 6]]
-* [[The Ethereum MetaCoin API]]
-* [[The Ethereum General Exchange]]
+* [[MetaCoin API]]
+* [[Exchange API]]
+* [[Name Registration API]]
+* [[Coins API]]
 
 ### Authoring on PoC-5
 * [[LLL PoC 5]]
