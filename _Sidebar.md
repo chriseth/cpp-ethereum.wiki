@@ -21,7 +21,8 @@
 * [[The Ethereum MetaCoin API]]
 * [[The Ethereum General Exchange]]
 * [[LLL PoC 5]](LLL PoC 6)
-* [[LLL Examples for PoC 5]](LLL Examples for PoC 6)
+* (LLL Examples for PoC 6)[[LLL Examples for PoC 5]]
+* (LLL Examples for PoC 6)[LLL Examples for PoC 5]
 
 ### Authoring on PoC-5
 * [[LLL PoC 5]]
