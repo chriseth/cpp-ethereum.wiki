@@ -63,7 +63,7 @@ The block number you wish to query can be given either as an extra parameter (or
   * `_xGasPrice`, the price of gas for this transaction.
   * `_fn`, the callback function, called on completion of the transaction.
 
-**Messages**
+**Message Filtering** Past messages may be filtered and their attributes inspected with this method.
 
 * `messages(_filter)`: Returns the list of messages in Ethereum matching the given `_filter`. The filter is an object including fields:
   * `earliest`: The number of the earliest block (-1 may be given to mean the most recent, currently mining, block).
@@ -75,6 +75,17 @@ The block number you wish to query can be given either as an extra parameter (or
   * `altered`: Either an address, or an address/location object, or a mixed list of such values, to restrict messages by requiring them to have made an alteration, respectively either to an account, a particular contract's storage location, or one of a number of these. An address/location object is an object that contains two fields:
     * `id`: The address of the contract.
     * `at`: The location of a point in contract's storage.
+  * Returns a list of past message objects; each includes the following fields:
+    * `from`: The sender address of the message.
+    * `to`: The recipient address of the message (or '' if it was a contract-creation message).
+    * `input`: The input data to the message (the initialisation code if it was a contract-creation message).
+    * `output`: The output data of the message (the body code if it was a contract-creation message).
+    * `path`: The call-path of the message. The first entry is the transaction index into the block. The second, if there is one, is the index of the message within the transaction, and so on.
+    * `origin`: The original sender of the transaction.
+    * `timestamp`: The timestamp of the block in which the message takes place.
+    * `coinbase`: The coinbase of the block in which the message takes place.
+    * `block`: The hash of the block in which the message takes place.
+    * `number`: The number of the block in which the message takes place.
 
 **Events**
 
