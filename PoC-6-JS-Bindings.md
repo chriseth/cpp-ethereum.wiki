@@ -108,12 +108,12 @@ A simple HTML snippet that will display the user's primary account balance of Et
 ```html
 <div>You have <span id="ether">?</span>.</div>
 <script>
-eth.changed.connect(function() {
+eth.watch({altered: eth.secretToAddress(eth.key)}).changed(function() {
     document.getElementById("ether").innerText = eth.balanceAt(eth.secretToAddress(eth.key))
 });
 </script>
 ```
 
-To test it, just put `<html><body>` before it and `</body></html>` after, then save the file. Load it in AlethZero PoC-5 and point the URL to file:///WHEREVER_YOU_SAVED_IT
+To test it, just put `<html><body>` before it and `</body></html>` after, then save the file. Load it in AlethZero PoC-6 and point the URL to file:///WHEREVER_YOU_SAVED_IT
 
 Job done. Now go create.
