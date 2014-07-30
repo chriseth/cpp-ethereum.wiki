@@ -209,7 +209,7 @@ If you do a headless build, there's no need to install the Qt dependencies menti
 
 If later, you change your mind and you want to build the full version with the GUI, use:
 ```
-cmake .. -DCMAKE_BUILD_TYPE=Release && make
+cmake .. -DCMAKE_BUILD_TYPE=Release -DHEADLESS=0 && make
 ```
 
 To build a debug build, exchange `Release` for `Debug`:
