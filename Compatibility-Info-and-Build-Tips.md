@@ -26,6 +26,9 @@ Create a directory for the libraries which will be built, as you probably don't 
 
 Download miniupnpc-1.6.20120502.tar.gz from http://miniupnp.tuxfamily.org/ , unpack and build it. Install it with `PREFIX=<prefix> make install`
 
+Make sure you have following packages installed:
+`python-all-dev` and `libbz2-dev`
+
 Download boost_1_55_tar.bz2 from boost.org. Build according to the instructions and install with `b2 install --prefix=<prefix>`
 
 Build cryptopp562 and SECP256k1 according to the Ubuntu-instructions.
