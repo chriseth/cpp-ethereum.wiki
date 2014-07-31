@@ -20,7 +20,7 @@ Works similar to Ubuntu, but needs newer versions of libboost and libminiupnpc. 
 * Install the following packages:
 ```
 sudo apt-get install build-essential libgmp-dev libgmp3-dev libcrypto++-dev \
-  git cmake  automake libtool libleveldb-dev yasm unzip
+  git cmake  automake libtool libleveldb-dev yasm unzip python-all-dev libbz2-dev
 ```
 Create a directory for the libraries which will be built, as you probably don't want them as system libraries. This will be used as a prefix for the builds. Add `<prefix>/lib` and `<prefix>/usr/lib` to your LD_LIBRARY_PATH. Add `<prefix>/include` and `<prefix>/usr/include` to your C_INCLUDE_PATH and CPLUS_INCLUDE_PATH.
 
