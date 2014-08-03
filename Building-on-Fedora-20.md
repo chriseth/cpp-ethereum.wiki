@@ -6,7 +6,7 @@ First install the required packages and dependencies:
 yum install git automake autoconf libtool cmake gcc gcc-c++ xkeyboard-config \
             leveldb-devel boost-devel gmp-devel cryptopp-devel miniupnpc-devel \
             qt5-qtbase-devel qt5-qtdeclarative-devel qt5-qtquick1-devel qt5-qtwebkit-devel \
-            mesa-dri-drivers snappy-devel ncurses-devel
+            mesa-dri-drivers snappy-devel ncurses-devel readline-devel curl-devel
 ```
 
 Then build the client:
