@@ -140,10 +140,10 @@ Simple cash splitter; splits the value sent amongst each of the addresses given 
 
   (return 0 (lll
     ;; Owner starts a withdrawal authorisation
-    (if (&& (= (caller) @@owner) (= (calldataload 0) "withdrawal"))
+    (if (&& (= (caller) @@'owner) (= (calldataload 0) "withdrawal"))
       [['withdrawal_start]]:(timestamp)
       ;; Else, when owner finalises withdrawal after waiting period and time has elapsed
-      (when (&& (= (caller) @@owner) (= (calldataload 0) "finalize")
+      (when (&& (= (caller) @@'owner) (= (calldataload 0) "finalize")
                  (< (+ @@'withdrawal_start @@'waiting_period) (timestamp)))
         ;; Send money to sender
         (suicide @@'owner)
