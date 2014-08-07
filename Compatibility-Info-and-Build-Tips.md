@@ -2,16 +2,17 @@ Please use this page to specify any hints on the compatibility of the Ethereum s
 
 ## Ubuntu
 
-### 12.04
+### 12.04 (Precise) TROUBLESHOOTING
 Pretty problematic building/installation, with plenty of issues. Highly recommended to upgrade to the 14.04 (which is also a LTS version). 
-#### TROUBLESHOOTING
 
-##### Basic references & requirements
+#### Basic references & requirements
 Here there is a step-by-step guide (although it gives some problems, it's the best available):
 http://askubuntu.com/questions/414293/how-to-install-ethereum
 
 And here a thread of common problems found with 12.04:
 http://forum.ethereum.org/discussion/203/how-to-install-ethereum-on-ubuntu-12-04
+
+And of course use this wiki, both the [Building on Ubuntu](https://github.com/ethereum/cpp-ethereum/wiki/Building-on-Ubuntu) (checking 13.04 and other versions) and especially this troubleshooting you are reading.
 
 Requirements: you will need gcc-4.7, g++-4.7, libboost1.53-all-dev (apart from libboost1.53-dev), qtbase5-dev. You need PPA repositories for all of them, e.g.:
 ```
