@@ -5,34 +5,41 @@ Please use this page to specify any hints on the compatibility of the Ethereum s
 ### 12.04
 Pretty problematic building/installation, with plenty of issues. Highly recommended to upgrade to the 14.04 (which is also a LTS version). 
 #### TROUBLESHOOTING
-##### Basic references
+
+##### Basic references & requirements
 Here there is a step-by-step guide (although it gives some problems, it's the best available):
 http://askubuntu.com/questions/414293/how-to-install-ethereum
 
 And here a thread of common problems found with 12.04:
 http://forum.ethereum.org/discussion/203/how-to-install-ethereum-on-ubuntu-12-04
 
-#### Version conflict with libminiupnpc8 / libminiupnpc-dev
-That's a library that has a version conflict (1.6-3ubuntu1 and 1.6-precise2), probably related to previous Bitcoin-related software in the same Ubuntu. `sudo aptitude install libminiupnpc-dev` should help solving it. Otherwise, `apt-cache policy libminiupnpc8` will show the different versions it has available in the repositories. You can either use repository pinning (to change priorities) or remove repositories to force apt-get to install the desired version. Some related info in: http://forum.ethereum.org/discussion/203/how-to-install-ethereum-on-ubuntu-12-04
-
-#### Requirements
-You need gcc-4.7, g++-4.7, libboost1.53-all-dev (apart from libboost1.53-dev), qtbase5-dev. You need PPA repositories for all of them, e.g.:
-`sudo apt-add-repository ppa:ubuntu-sdk-team/ppa`
-`sudo apt-add-repository ppa:apokluda/boost1.53`
-`sudo apt-get update`
+Requirements: you will need gcc-4.7, g++-4.7, libboost1.53-all-dev (apart from libboost1.53-dev), qtbase5-dev. You need PPA repositories for all of them, e.g.:
+```
+sudo apt-add-repository ppa:ubuntu-sdk-team/ppa
+sudo apt-add-repository ppa:apokluda/boost1.53
+sudo apt-get update
+```
 
 For gcc, the linked http://www.swiftsoftwaregroup.com/upgrade-gcc-4-7-ubuntu-12-04/ is useful but you still may find issues. There is plenty of info googling < ubuntu 12.04 gcc 4.7 >. Note the following troubleshooting on gcc. 
+
+#### Version conflict with libminiupnpc8 / libminiupnpc-dev
+That's a library that has a version conflict (1.6-3ubuntu1 and 1.6-precise2), probably related to previous Bitcoin-related software in the same Ubuntu. `sudo aptitude install libminiupnpc-dev` should help solving it. Otherwise, `apt-cache policy libminiupnpc8` will show the different versions it has available in the repositories. You can either use repository pinning (to change priorities) or remove repositories to force apt-get to install the desired version. Some related info in: http://forum.ethereum.org/discussion/203/how-to-install-ethereum-on-ubuntu-12-04
 
 #### "CMake Error at CMakeLists.txt:104 (message): ethereum requires g++ 4.7 or greater" error
 While executing `cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release`, such error may appear even if you installed gcc-4.7 and g++-4.7. You can check the default version by `g++ --version`. You may be able to fix it using update-alternatives. Following http://askubuntu.com/questions/26498/choose-gcc-and-g-version you may do:
 Remove the alternatives if any, and make sure the 4.7 versions are installed:
-`sudo update-alternatives --remove-all gcc `
-`sudo update-alternatives --remove-all gcc `
-`sudo update-alternatives --remove-all g++`
-`sudo apt-get install gcc-4.7 g++-4.7`
+```
+sudo update-alternatives --remove-all gcc 
+sudo update-alternatives --remove-all gcc 
+sudo update-alternatives --remove-all g++
+sudo apt-get install gcc-4.7 g++-4.7
+```
 Check that there is `/usr/bin/gcc-4.6`, `/usr/bin/gcc-4.7`  and  `/usr/bin/gcc`:
+```
 ls /usr/bin/gcc*
+```
 Include the different alternatives with different priorities:
+```
 `sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.6 10`
 `sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.7 20`
 `sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.6 10`
@@ -41,12 +48,17 @@ Include the different alternatives with different priorities:
 `sudo update-alternatives --set cc /usr/bin/gcc`
 `sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++ 30`
 `sudo update-alternatives --set c++ /usr/bin/g++`
+```
 Check which are now the automatic versions (should be 4.7):
+```
 `sudo update-alternatives --config gcc`
 `sudo update-alternatives --config g++`
+```
 If everything is correct, now clean and try again the cmake that gave you the error, e.g.: 
+```
 `cmake clean`
 `cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release`
+```
 
 #### "Linking CXX executable eth" error due to libleveldb-dev:
 Solution found in:
