@@ -15,7 +15,7 @@ http://forum.ethereum.org/discussion/comment/905/
 
 And of course use this wiki, both the [Building on Ubuntu](https://github.com/ethereum/cpp-ethereum/wiki/Building-on-Ubuntu) (checking 13.04 and other versions) and especially this troubleshooting you are reading.
 
-**For less experienced users**: you will need to know how to [look up the version of an installed package](http://www.howtogeek.com/howto/ubuntu/see-what-version-of-a-package-is-installed-on-ubuntu/) and [how to install specific versions of packages](http://askubuntu.com/questions/92019/how-to-install-specific-ubuntu-packages-with-exact-version).
+**For less experienced users**: you may need to know how to [look up the version of an installed package](http://www.howtogeek.com/howto/ubuntu/see-what-version-of-a-package-is-installed-on-ubuntu/) and [how to install specific versions of packages](http://askubuntu.com/questions/92019/how-to-install-specific-ubuntu-packages-with-exact-version).
 
 **Requirements**: you will need gcc-4.7, g++-4.7, libboost1.53-all-dev (apart from libboost1.53-dev), qtbase5-dev. You need PPA repositories for all of them, e.g.:
 ```
