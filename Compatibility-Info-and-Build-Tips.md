@@ -2,6 +2,20 @@ Please use this page to specify any hints on the compatibility of the Ethereum s
 
 ## Ubuntu
 
+### 12.04
+Pretty problematic building/installation, with plenty of issues. Highly recommended to upgrade to the 14.04 (which is also a LTS version). 
+#### TROUBLESHOOTING
+##### Basic references
+Here there is a step-by-step guide (although it gives some problems, it's the best available):
+http://askubuntu.com/questions/414293/how-to-install-ethereum
+And here a thread of common problems found with 12.04:
+http://forum.ethereum.org/discussion/203/how-to-install-ethereum-on-ubuntu-12-04
+
+#### Version conflict with libminiupnpc8 / libminiupnpc-dev
+That's a library that has a version conflict (1.6-3ubuntu1 and 1.6-precise2), probably related to previous Bitcoin-related software in the same Ubuntu. `sudo aptitude install libminiupnpc-dev` should help solving it. Otherwise, `apt-cache policy libminiupnpc8` will show the different versions it has available in the repositories. You can either use repository pinning (to change priorities) or remove repositories to force apt-get to install the desired version.
+
+
+
 ### 13.04
 
 Works with build instructions as per the Wiki
