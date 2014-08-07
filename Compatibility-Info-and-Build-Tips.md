@@ -60,9 +60,139 @@ If everything is correct, now clean and try again the cmake that gave you the er
 `cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release`
 ```
 
-#### "Linking CXX executable eth" error due to libleveldb-dev:
-Solution found in:
+#### Cmake Error: Boost libraries
+While executing `cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release`, the error looks like this:
+```
+CMake Error at /usr/share/cmake-2.8/Modules/FindBoost.cmake:1194 (message):
+  Unable to find the requested Boost libraries.
+
+  Boost version: 1.53.0
+
+  Boost include path: /usr/include
+
+  The following Boost libraries could not be found:
+```
+It may complain about boost_thread, boost_date_time, boost_python... doesn't matter which. You should make sure "libboost1.53-all-dev" is correctly installed. 
+
+#### Cmake Error: Qt5Quick
+While executing `cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release`, the error looks like this:
+```
+CMake Error at libqethereum/CMakeLists.txt:29 (find_package):
+  By not providing "FindQt5Quick.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "Qt5Quick",
+  but CMake did not find one.
+
+  Could not find a package configuration file provided by "Qt5Quick" with any
+  of the following names:
+
+    Qt5QuickConfig.cmake
+    qt5quick-config.cmake
+
+  Add the installation prefix of "Qt5Quick" to CMAKE_PREFIX_PATH or set
+  "Qt5Quick_DIR" to a directory containing one of the above files.  If
+  "Qt5Quick" provides a separate development package or SDK, be sure it has
+  been installed.
+```
+I solved it by installing the following packages: qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev
+
+#### Make Error: libcryptopp
+While executing the make of cpp-ethereum (after a successful cmake), the error looks like:
+```
+[ 40%] Building CXX object libethcore/CMakeFiles/ethcore.dir/BlockInfo.cpp.o
+Linking CXX shared library libethcore.so
+/usr/bin/ld: /opt/cryptopp562/libcryptopp.a(cryptlib.o): relocation R_X86_64_32S against `_ZTVN8CryptoPP9ExceptionE can not be used when making a shared object; recompile with -fPIC
+/opt/cryptopp562/libcryptopp.a: could not read symbols: Bad value
+collect2: error: ld returned 1 exit status
+make[2]: *** [libethcore/libethcore.so] Error 1
+make[1]: *** [libethcore/CMakeFiles/ethcore.dir/all] Error 2
+make: *** [all] Error 2
+```
+Thus, it is related to the installation of cryptopp562. You can notice it says "recompile with -fPIC". If you open the "GNUmakefile" of cryptopp562, it says "-fPIC" is supported, and you can uncomment the line 
+```
+# CXXFLAGS += -fPIC
+```
+so it looks like:
+```
+CXXFLAGS += -fPIC
+```
+Afterwards, in the cryptopp562 directory, you may:
+```
+make clean
+make
+```
+And now run again the cpp-ethereum make. 
+
+#### Make Error: "Linking CXX executable eth"
+While executing the make of cpp-ethereum (after a successful cmake), the error looks like:
+```
+[ 75%] Building CXX object test/CMakeFiles/testeth.dir/rlp.cpp.o
+Linking CXX executable testeth
+/usr/bin/ld: warning: libsnappy.so.1, needed by /usr/lib/gcc/x86_64-linux-gnu/4.7/../../../x86_64-linux-gnu/libleveldb.so, not found (try using -rpath or -rpath-link)
+/usr/lib/gcc/x86_64-linux-gnu/4.7/../../../x86_64-linux-gnu/libleveldb.so: undefined reference to `snappy::GetUncompressedLength(char const*, unsigned long, unsigned long*)'
+/usr/lib/gcc/x86_64-linux-gnu/4.7/../../../x86_64-linux-gnu/libleveldb.so: undefined reference to `snappy::MaxCompressedLength(unsigned long)'
+/usr/lib/gcc/x86_64-linux-gnu/4.7/../../../x86_64-linux-gnu/libleveldb.so: undefined reference to `snappy::RawUncompress(char const*, unsigned long, char*)'
+/usr/lib/gcc/x86_64-linux-gnu/4.7/../../../x86_64-linux-gnu/libleveldb.so: undefined reference to `snappy::RawCompress(char const*, unsigned long, char*, unsigned long*)'
+collect2: error: ld returned 1 exit status
+make[2]: *** [test/testeth] Error 1
+make[1]: *** [test/CMakeFiles/testeth.dir/all] Error 2
+make: *** [all] Error 2
+```
+The issue is due to libleveldb-dev, as found in:
 http://forum.ethereum.org/discussion/comment/905/#Comment_905
+You may need `aptitude remove libleveldb-dev`.
+
+#### Make Error: libleveldb.so
+While executing the make of cpp-ethereum (after a successful cmake), the error looks like:
+```
+[ 40%] Building CXX object libethcore/CMakeFiles/ethcore.dir/BlockInfo.cpp.o
+make[2]: *** no rule to build target «/usr/lib/x86_64-linux-gnu/libleveldb.so», needed by «libethcore/libethcore.so». 
+```
+This was caused by having a libleveldb version for i386 (libleveldb1:i386) while having a amd64 architecture. A simple `apt-get install libleveldb1` reveals it. Downloading and installing the packages libleveldb-dev and/or libleveldb1 and/or libsnappy1 for amd64 solved it. You may need `aptitude install libminiupnpc-dev`
+
+#### Make Error: neth
+While executing the make of cpp-ethereum (after a successful cmake), the error looks like:
+```
+Scanning dependencies of target neth
+[ 80%] Building CXX object neth/CMakeFiles/neth.dir/main.cpp.o
+/opt/cpp-ethereum/neth/main.cpp:46:21: fatal error: ncurses.h: No such file or directory
+compilation terminated.
+make[2]: *** [neth/CMakeFiles/neth.dir/main.cpp.o] Error 1
+make[1]: *** [neth/CMakeFiles/neth.dir/all] Error 2
+make: *** [all] Error 2
+```
+Install `libncurses5-dev`.
+
+#### Make Error: alethzero
+While executing the make of cpp-ethereum (after a successful cmake), the error looks like:
+```
+[ 87%] Building CXX object alethzero/CMakeFiles/alethzero.dir/MainWin.cpp.o
+In file included from /opt/cpp-ethereum/alethzero/MainWin.cpp:43:0:
+/opt/cpp-ethereum-build/alethzero/ui_Main.h: In member function ‘void Ui_Main::setupUi(QMainWindow*)’:
+/opt/cpp-ethereum-build/alethzero/ui_Main.h:685:27: error: ‘class QLineEdit’ has no member named ‘setClearButtonEnabled’
+make[2]: *** [alethzero/CMakeFiles/alethzero.dir/MainWin.cpp.o] Error 1
+make[1]: *** [alethzero/CMakeFiles/alethzero.dir/all] Error 2
+make: *** [all] Error 2
+```
+The QT used is not the right version. The Class QLineEdit in 5.0.2 doesn't have such method 'setClearButtonEnabled' (http://qt.apidoc.info/5.0.2/qtwidgets/qlineedit.html ), while in 5.2 it does (http://qt.apidoc.info/5.2.0/qtwidgets/qlineedit.html ). If you execute `qmake -v` it would show which version you are using:
+```
+QMake version 3.0
+Using Qt version 5.0.2 
+```
+You may try to install the packages `qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev` but depending on the repositories used it may not work. For me, it worked downloading the official qt5 release and installing it:
+```
+wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-1.6.0-4-online.run 
+chmod +x qt-opensource-linux-x64-1.6.0-4-online.run 
+./qt-opensource-linux-x64-1.6.0-4-online.run 
+echo "PATH=/opt/Qt5.2/5.2.1/gcc_64/bin:$PATH" >> ~/.bashrc
+source ~/.bashrc
+```
+(change the PATH line accordingly). Now executing `qmake -v` should show something like:
+```
+QMake version 3.0
+Using Qt version 5.2.1 in /opt/Qt5.2/5.2.1/gcc_64/lib
+```
+A cpp-ethereum make straight away may not work (as it needs to be relinked to the right QT). Try cleaning and redoing the clone, cmake and make if it doesn't work otherwise.
+
 
 ### 13.04
 
