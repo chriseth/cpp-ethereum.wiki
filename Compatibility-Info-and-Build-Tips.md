@@ -9,19 +9,22 @@ Pretty problematic building/installation, with plenty of issues. Highly recommen
 Here there is a step-by-step guide (although it gives some problems, it's the best available):
 http://askubuntu.com/questions/414293/how-to-install-ethereum
 
-And here a thread of common problems found with 12.04:
+And here two threads of common problems found with 12.04:
 http://forum.ethereum.org/discussion/203/how-to-install-ethereum-on-ubuntu-12-04
+http://forum.ethereum.org/discussion/comment/905/
 
 And of course use this wiki, both the [Building on Ubuntu](https://github.com/ethereum/cpp-ethereum/wiki/Building-on-Ubuntu) (checking 13.04 and other versions) and especially this troubleshooting you are reading.
 
-Requirements: you will need gcc-4.7, g++-4.7, libboost1.53-all-dev (apart from libboost1.53-dev), qtbase5-dev. You need PPA repositories for all of them, e.g.:
+**For less experienced users**: you will need to know how to [look up the version of an installed package](http://www.howtogeek.com/howto/ubuntu/see-what-version-of-a-package-is-installed-on-ubuntu/) and [how to install specific versions of packages](http://askubuntu.com/questions/92019/how-to-install-specific-ubuntu-packages-with-exact-version).
+
+**Requirements**: you will need gcc-4.7, g++-4.7, libboost1.53-all-dev (apart from libboost1.53-dev), qtbase5-dev. You need PPA repositories for all of them, e.g.:
 ```
 sudo apt-add-repository ppa:ubuntu-sdk-team/ppa
 sudo apt-add-repository ppa:apokluda/boost1.53
 sudo apt-get update
 ```
 
-For gcc, the linked http://www.swiftsoftwaregroup.com/upgrade-gcc-4-7-ubuntu-12-04/ is useful but you still may find issues. There is plenty of info googling < ubuntu 12.04 gcc 4.7 >. Note the following troubleshooting on gcc. 
+For gcc, the referenced http://www.swiftsoftwaregroup.com/upgrade-gcc-4-7-ubuntu-12-04/ is useful but you still may find issues. There is plenty of info googling  _ubuntu 12.04 gcc 4.7_ . Note the following troubleshooting on gcc Cmake problems. 
 
 #### Version conflict with libminiupnpc8 / libminiupnpc-dev
 That's a library that has a version conflict (1.6-3ubuntu1 and 1.6-precise2), probably related to previous Bitcoin-related software in the same Ubuntu. `sudo aptitude install libminiupnpc-dev` should help solving it. Otherwise, `apt-cache policy libminiupnpc8` will show the different versions it has available in the repositories. You can either use repository pinning (to change priorities) or remove repositories to force apt-get to install the desired version. Some related info in: http://forum.ethereum.org/discussion/203/how-to-install-ethereum-on-ubuntu-12-04
