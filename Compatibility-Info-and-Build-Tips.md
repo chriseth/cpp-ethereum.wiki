@@ -26,8 +26,12 @@ For gcc, the linked http://www.swiftsoftwaregroup.com/upgrade-gcc-4-7-ubuntu-12-
 #### Version conflict with libminiupnpc8 / libminiupnpc-dev
 That's a library that has a version conflict (1.6-3ubuntu1 and 1.6-precise2), probably related to previous Bitcoin-related software in the same Ubuntu. `sudo aptitude install libminiupnpc-dev` should help solving it. Otherwise, `apt-cache policy libminiupnpc8` will show the different versions it has available in the repositories. You can either use repository pinning (to change priorities) or remove repositories to force apt-get to install the desired version. Some related info in: http://forum.ethereum.org/discussion/203/how-to-install-ethereum-on-ubuntu-12-04
 
-#### "CMake Error at CMakeLists.txt:104 (message): ethereum requires g++ 4.7 or greater" error
-While executing `cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release`, such error may appear even if you installed gcc-4.7 and g++-4.7. You can check the default version by `g++ --version`. You may be able to fix it using update-alternatives. Following http://askubuntu.com/questions/26498/choose-gcc-and-g-version you may do:
+#### Cmake Error: gcc / g++ version
+While executing `cmake ../cpp-ethereum -DCMAKE_BUILD_TYPE=Release`, and error such as this may appear (even if you installed gcc-4.7 and g++-4.7):
+```
+CMake Error at CMakeLists.txt:104 (message): ethereum requires g++ 4.7 or greater
+```
+You can check the default version with `g++ --version`. You may be able to fix it using update-alternatives. Following http://askubuntu.com/questions/26498/choose-gcc-and-g-version you may do:
 Remove the alternatives if any, and make sure the 4.7 versions are installed:
 ```
 sudo update-alternatives --remove-all gcc 
@@ -150,7 +154,7 @@ make[2]: *** no rule to build target «/usr/lib/x86_64-linux-gnu/libleveldb.so»
 ```
 This was caused by having a libleveldb version for i386 (libleveldb1:i386) while having a amd64 architecture. A simple `apt-get install libleveldb1` reveals it. Downloading and installing the packages libleveldb-dev and/or libleveldb1 and/or libsnappy1 for amd64 solved it. You may need `aptitude install libminiupnpc-dev`
 
-#### Make Error: neth
+#### Make Error: neth & ncurses
 While executing the make of cpp-ethereum (after a successful cmake), the error looks like:
 ```
 Scanning dependencies of target neth
@@ -163,7 +167,7 @@ make: *** [all] Error 2
 ```
 Install `libncurses5-dev`.
 
-#### Make Error: alethzero
+#### Make Error: alethzero & QLineEdit
 While executing the make of cpp-ethereum (after a successful cmake), the error looks like:
 ```
 [ 87%] Building CXX object alethzero/CMakeFiles/alethzero.dir/MainWin.cpp.o
