@@ -50,6 +50,9 @@ The block number you wish to query can be given either as an extra parameter (or
     * `gas`, the amount of gas to purchase for the transaction (unused gas is refunded), defaults to the most gas your ether balance allows; and
     * `gasPrice`, the price of gas for this transaction, defaults to the mean network gasPrice.
   * `_fn`, the callback function, called on completion of the transaction. If the transaction was a contract-creation transaction, it is passed with a single argument; the address of the new account.
+* `call(_params, _fn)` Executes a new message-call immediately without creating a transaction on the block chain.
+  * `_params`, an anonymous object specifying the parameters of the transaction, similar to that above.
+  * `_fn`, the callback function, called on completion of the message call. A single argument is passed equal to the output data of the message call.
 
 **Watches and Message Filtering** Past messages may be filtered and their attributes inspected, and future messages (and the changes they implicitly bring) may be notified of.
 
