@@ -42,31 +42,24 @@ In general, Strings also have a number of additional methods to help with conver
 * `stateAt(_a, _x)` Returns the value in storage at position given by the number `_x` of the account of address given by the address `_a`.
 * `countAt(_a)` Returns the number of transactions send from the account of address given by `_a`.
 * `codeAt(_a)` Returns true if the account of address given by `_a` is a contract-account.
+* `block(_hash)` Returns an anonymous object describing the block with hash `_hash`, passed as a string.
+* `block(_number)` Returns an anonymous object describing the block with number `_number`, passed as an integer.
 
 The block number you wish to query can be given either as an extra parameter (or age if less than 1: you may use 0 to include pending transactions, use -1 to include only mined transactions &c.), or alternatively, you may use these without the extra parameter, in which case the state at the end of the most recently mined block will be used. This can be altered with the `defaultBlock` property.
 
 **Transactions**
 
-* `create(_sec, _xEndowment, _bCode, _xGas, _xGasPrice, _fn)` Creates a new contract-creation transaction, given parameters:
-  * `_sec`, the secret-key for the sender;
-  * `_xEndowment`, the number equal to the contract's endowment;
-  * `_bCode`, the byte-array EVM-bytecode for the initialisation of the contract;
-  * `_xGas`, the number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and
-  * `_xGasPrice`, the number equal to the price of gas for this transaction.
-  * `_fn`, the callback function, called on completion of the transaction with a single argument; the address of the new account.
-
-* `transact(_a, _f)` Creates a new message-call transaction:
-
-* `call(_a, _f)` Creates a new message-call transaction:
-
-* `transact(_sec, _xValue, _aDest, _bData, _xGas, _xGasPrice, _fn)` Creates a new message-call transaction, given parameters:
-  * `_sec`, the secret-key for the sender;
-  * `_xValue`, the value transferred for the transaction (in Wei);
-  * `_aDest`, the address representing the destination address of the message;
-  * `_bData`, the byte array containing the associated data of the message;
-  * `_xGas`, the amount of gas to purchase for the transaction (unused gas is refunded); and
-  * `_xGasPrice`, the price of gas for this transaction.
-  * `_fn`, the callback function, called on completion of the transaction.
+* `transact(_params, _fn)` Creates a new message-call transaction.
+  * `_params`, an anonymous object specifying the parameters of the transaction.
+    * `from`, the secret-key for the sender;
+    * `value`, the value transferred for the transaction (in Wei), also the endowment if it's a contract-creation transaction;
+    * `endowment`, synonym for `value`;
+    * `to`, the destination address of the message, left undefined for a contract-creation transaction;
+    * `data`, either a byte array or an array of values, to be 32-byte aligned, containing the associated data of the message, or in the case of a contract-creation transaction, the initialisation code;
+    * `code`, a synonym for `data`;
+    * `gas`, the amount of gas to purchase for the transaction (unused gas is refunded), defaults to the most gas your ether balance allows; and
+    * `gasPrice`, the price of gas for this transaction, defaults to the mean network gasPrice.
+  * `_fn`, the callback function, called on completion of the transaction. If the transaction was a contract-creation transaction, it is passed with a single argument; the address of the new account.
 
 **Watches and Message Filtering** Past messages may be filtered and their attributes inspected, and future messages (and the changes they implicitly bring) may be notified of.
 
@@ -91,21 +84,18 @@ The block number you wish to query can be given either as an extra parameter (or
     * `coinbase`: The coinbase of the block in which the message takes place.
     * `block`: The hash of the block in which the message takes place.
     * `number`: The number of the block in which the message takes place.
-* `watch(_filter)`: Creates a watch object to notify when the state changes in a particular way, given by `_filter` (as defined in above). Returns a watch object with the following methods:
+* `watch(_filter)`: Creates a watch object to notify when the state changes in a particular way, given by `_filter`. Filter may be a message filter object, as defined above. It may also be either `'chain'` or `'pending'` to watch for changes in the chain or pending transactions respectively. Returns a watch object with the following methods:
   * `changed(_f)`: Installs a handler, `_f`, which is called when the state changes due to messages that fit `_filter`.
   * `messages`: Returns the messages that fit `_filter`.
-  * `uninstall`: Uninstalls the watch. Should always be called once it is done with.
-* `watchChain()`: Creates a watch object to notify when the blockchain changes. Returns a watch object with the following methods:
-  * `changed(_f)`: Installs a handler, `_f`, which is called when the state changes due to messages that fit `_filter`.
-  * `uninstall`: Uninstalls the watch. Should always be called once it is done with.
-* `watchPending()`: Creates a watch object to notify when the set of pending transactions changes. Returns a watch object with the following methods:
-  * `changed(_f)`: Installs a handler, `_f`, which is called when the state changes due to messages that fit `_filter`.
   * `uninstall`: Uninstalls the watch. Should always be called once it is done with.
 
 **Misc**
 
 * `secretToAddress(_a)`: Determines the address from the secret key `_a`.
 * `lll(_s)`: Compiles the LLL source code `_s` and returns the binary output.
+* `sha3(_s)`: Returns the SHA3 of the given bytes (as a hex string).
+
+
 
 ## Example
 
