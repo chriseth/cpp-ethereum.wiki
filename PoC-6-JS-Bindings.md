@@ -79,8 +79,8 @@ The block number you wish to query can be given either as an extra parameter (or
     * `number`: The number of the block in which the message takes place.
 * `watch(_filter)`: Creates a watch object to notify when the state changes in a particular way, given by `_filter`. Filter may be a message filter object, as defined above. It may also be either `'chain'` or `'pending'` to watch for changes in the chain or pending transactions respectively. Returns a watch object with the following methods:
   * `changed(_f)`: Installs a handler, `_f`, which is called when the state changes due to messages that fit `_filter`.
-  * `messages`: Returns the messages that fit `_filter`.
-  * `uninstall`: Uninstalls the watch. Should always be called once it is done with.
+  * `messages()`: Returns the messages that fit `_filter`.
+  * `uninstall()`: Uninstalls the watch. Should always be called once it is done with.
 
 **Misc**
 
