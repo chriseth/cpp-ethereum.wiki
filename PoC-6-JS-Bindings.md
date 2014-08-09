@@ -4,24 +4,14 @@ There is currently only one such object; the `eth` object.
 
 ### Parameters
 
-Parameters are, in general, strings which are interpreted according to the required type. When converting between integers and hashes/byte-arrays, it is interpreted as a big-endian as is standard for Ethereum. The following forms are allowed; they are all interpreted in the same way:
+Parameters are hex represented data.
 
-* `"ABC"`
+There's automatic conversion from decimal strings to the hex representation (interpreted as a big-endian as is standard for Ethereum). So, the following forms are allowed; they are all interpreted in the same way:
+
 * `"0x414243"`
 * `"4276803"`
 
-In each case, they are interpreted as the number 4276803. They can each be converted between with the three calls placed on the protocol of the string object. Respectively, there are `bin()`, `unbin()` and `dec()`. 
-
-When dealing with binary byte-arrays, they may of course be sensibly concatenated with the `+` operator as is normal for strings.
-
-In general, Strings also have a number of additional methods to help with conversion and alignment when switching between addresses, 256-bit integers and free-form byte-arrays for transaction data:
-
-* `bin()`: Converts the string from either hex or decimal to binary format.
-* `unbin()`: Converts the string from binary format to hex format.
-* `dec()`: Converts the string from hex format (or, if it doesn't begin `0x` from binary format) to decimal format.
-* `pad(a, b)`: Converts the string from either hex or decimal (depending on the `0x` prefix's existance) to binary format (ready for data parameters) and then pads with zeroes on the left size until it is of width `a`. Then pads with zeroes on the right side until it has grown to size `b`. If `b` is less that the width of the string, it is resized accordingly.
-* `pad(l)`: Converts the string from either hex or decimal (depending on the `0x` prefix's existance) to binary format (ready for data parameters) and pads with zeroes until it is of width `l`. Will pad to the left if the original string is numeric, or to the right if binary. If `l` is less than the width of the string, it is resized accordingly.
-* `unpad()`: Converts the string from binary format to hex format, first removing any zeroes from the right side.
+In each case, they are interpreted as the number 4276803.
 
 ### eth
 
@@ -93,11 +83,9 @@ The block number you wish to query can be given either as an extra parameter (or
 
 * `secretToAddress(_a)`: Determines the address from the secret key `_a`.
 * `lll(_s)`: Compiles the LLL source code `_s` and returns the binary output.
-* `sha3(_s)`: Returns the SHA3 of the given hex-represented bytes.
-* `toAscii(_s)`: Returns an ASCII string made from the bytes `_s`.
-* `fromAscii(_s, _padding [default 32])`: Returns a hex representation of the ASCII string `_s`, auto-padded to 32-bytes (left-aligned).
-
-
+* `sha3(_s)`: Returns the SHA3 of the given data.
+* `toAscii(_s)`: Returns an ASCII string made from the data `_s`.
+* `fromAscii(_s, _padding = 32)`: Returns data of the ASCII string `_s`, auto-padded to `_padding` bytes (default to 32) and left-aligned.
 
 ## Example
 
