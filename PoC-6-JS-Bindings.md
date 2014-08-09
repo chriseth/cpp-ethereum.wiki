@@ -54,6 +54,11 @@ The block number you wish to query can be given either as an extra parameter (or
   * `_xGas`, the number equal to the amount of gas to purchase for the transaction (unused gas is refunded); and
   * `_xGasPrice`, the number equal to the price of gas for this transaction.
   * `_fn`, the callback function, called on completion of the transaction with a single argument; the address of the new account.
+
+* `transact(_a, _f)` Creates a new message-call transaction:
+
+* `call(_a, _f)` Creates a new message-call transaction:
+
 * `transact(_sec, _xValue, _aDest, _bData, _xGas, _xGasPrice, _fn)` Creates a new message-call transaction, given parameters:
   * `_sec`, the secret-key for the sender;
   * `_xValue`, the value transferred for the transaction (in Wei);
