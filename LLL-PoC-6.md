@@ -102,7 +102,7 @@ Contract creation code will typically look something like:
 Macros are supported with the `def` operation. This works for a single non-parameterised expression as well as one with parameters.
 
 * `(def NAME EXPR)` From this point onwards in the code, any uses of the unquoted `NAME` as an expression will instead result in the code `EXPR`. `NAME` will typically be a quoted string, but if it is a symbol it must resolve through previous definitions into a string.
-* `(def NAME (ARG1, ARG2, ...) EXPR)` Similar to the above, but `EXPR` here may involve the symbols `ARG1`, `ARG2`, &c. which will each be substituted at the time of macro expansion.
+* `(def NAME (ARG1 ARG2 ...) EXPR)` Similar to the above, but `EXPR` here may involve the symbols `ARG1`, `ARG2`, &c. which will each be substituted at the time of macro expansion.
 
 The behaviour is similar to `#define` in C, for example:
 
