@@ -98,7 +98,7 @@ A simple HTML snippet that will display the user's primary account balance of Et
 <div>You have <span id="ether">?</span>.</div>
 <script>
 eth.watch({altered: eth.secretToAddress(eth.key)}).changed(function() {
-    document.getElementById("ether").innerText = eth.balanceAt(eth.secretToAddress(eth.key))
+    document.getElementById("ether").innerText = eth.toDecimal(eth.balanceAt(eth.secretToAddress(eth.key)))
 });
 </script>
 ```
