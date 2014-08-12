@@ -152,7 +152,7 @@ There are several addition helper operations to aid in program construction. The
 * `(sendgavcoin <to> <value>)`: Sends `<value>` GAV to account `<to>`.
 * `(regname <name>)`: Registers the name `name` with the caller.
 * `(regcoins <currency-code>)`: Registers the three-letter upper-case currency code `<currency-code>` with the caller.
-* `(send <to> <value>)`: Sends `<value>` Wei to the account `<to>`.
+* `(send <to> <value>)`: Sends `<value>` [Wei] to the account `<to>`.
 * `(send <gaslimit> <to> <value>)`: Sends `<value>` Wei to the account `<to>` with a limit on the allowed gas `<gaslimit>`.
 * `(msg <to> <data>)`: Sends a message to the account `<to>` with word-sized data item `<data>`, evaluates to the word-sized return value.
 * `(msg <to> <value> <data>)`: Sends a message to the account `<to>` with word-sized data item `<data>` and `<value>` Wei, evaluates to the word-sized return value.
