@@ -90,6 +90,7 @@ The block number you wish to query can be given either as an extra parameter (or
 * `toDecimal(_s)`: Returns the decimal string representing the data `_s` (when interpreted as a big-endian integer).
 * `toFixed(_s)`: Returns the floating-point number representing the data `_s` (when interpreted as a fixed-point value divided by 2^128).
 * `fromFixed(_s)`: Returns data representing the floating-point number `_s` (when interpreted as a fixed-point value divided by 2^128).
+* `offset(_s, _o)`: Returns data representing the data `_s` when offset by the integer `_o`.
 
 ## Example
 
