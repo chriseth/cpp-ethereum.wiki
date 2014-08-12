@@ -4,14 +4,12 @@ There is currently only one such object; the `eth` object.
 
 ### Parameters
 
-Parameters are hex represented data.
-
-There's automatic conversion from decimal strings to the hex representation (interpreted as a big-endian as is standard for Ethereum). So, the following forms are allowed; they are all interpreted in the same way:
+Parameters are always data represented as hex, prefixed with an `0x`. There's automatic conversion from decimal strings to the hex representation (interpreted as a big-endian as is standard for Ethereum). So, the following two forms are identically interpreted:
 
 * `"0x414243"`
 * `"4276803"`
 
-In each case, they are interpreted as the number 4276803.
+In each case, they are interpreted as the number 4276803. To convert to or from other datatypes, there are a number of conversion functions, detailed later.
 
 ### eth
 
