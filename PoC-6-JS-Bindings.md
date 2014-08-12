@@ -83,7 +83,7 @@ The block number you wish to query can be given either as an extra parameter (or
 **Misc**
 
 * `secretToAddress(_a)`: Determines the address from the secret key `_a`.
-* `lll(_s)`: Compiles the LLL source code `_s` and returns the binary output.
+* `lll(_s)`: Compiles the LLL source code `_s` and returns the output data.
 * `sha3(_s)`: Returns the SHA3 of the given data.
 * `toAscii(_s)`: Returns an ASCII string made from the data `_s`.
 * `fromAscii(_s, _padding = 32)`: Returns data of the ASCII string `_s`, auto-padded to `_padding` bytes (default to 32) and left-aligned.
