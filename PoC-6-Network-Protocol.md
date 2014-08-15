@@ -17,6 +17,8 @@ New network protocol & strategy.
   - Find the latest block hash that our peer has (we know the hash of their latest).
   - Ask for N blocks, by giving the N latest hashes. Mark them as on their way so we don't get them from another peer.
 
+### Required Changes
+
 Additional parameters to Hello: TD (integer, as found in block header), BestHash (hash of the best (i.e. highest TD) known block.
 
 Additional Message types:
