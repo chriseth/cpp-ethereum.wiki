@@ -1,11 +1,11 @@
-New network protocol & strategy:
+New network protocol & strategy.
 
-Goals:
+### Goals
 - Achieve parallel downloads of chain
 - Introduce framework that can form basis of Swarm
 - Minimise unnecessary block transfers
 
-Basic Overview:
+### Basic Overview
 
 [1 at a time] {
     Clients connect
