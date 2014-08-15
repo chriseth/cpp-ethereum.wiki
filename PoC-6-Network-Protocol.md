@@ -19,10 +19,11 @@ New network protocol & strategy.
 
 ### Required Changes
 
-Additional parameters to Hello: TD (integer, as found in block header), BestHash (hash of the best (i.e. highest TD) known block.
+Additional parameters to Hello:
+- TD (integer, as found in block header).
+- BestHash (hash of the best (i.e. highest TD) known block.
 
 Additional Message types:
-
 - GetBlockHashes [ hash : B_32, maxBlocks: P ]: Requests a BlockHashes message of at most *maxBlocks* entries, of block hashes from the blockchain, starting at the parent of block *hash*.
 - BlockHashes [ hash_0: B_32, hash_1: B_32, .... ]
 - GetBlocks [ hash_0: B_32, hash_1: B_32, .... ]
