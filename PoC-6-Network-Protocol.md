@@ -11,6 +11,7 @@ New network protocol & strategy.
 - Two peers connect & say Hello. Hello includes the TD & hash of their best block.
 - The client with the worst TD asks peer for full chain just block hashes.
 - Chain of hashes is stored in space shared by all peer connections.
+
 [next steps can happen for multiple peers in parallel.]
 - While there are hashes in the chain of hashes that we don't have in our chain:
   - Find the latest block hash that our peer has (we know the hash of their latest).
