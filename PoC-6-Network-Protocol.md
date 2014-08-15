@@ -27,4 +27,4 @@ Additional Message types:
 - GetBlockHashes [ hash : B_32, maxBlocks: P ]: Requests a BlockHashes message of at most *maxBlocks* entries, of block hashes from the blockchain, starting at the parent of block *hash*.
 - BlockHashes [ hash_0: B_32, hash_1: B_32, .... ]
 - GetBlocks [ hash_0: B_32, hash_1: B_32, .... ]
-- Blocks [ [ <BLOCK_0> ], [ <BLOCK_1> ], ... ]
+- Blocks [ [ BLOCK0 ], [ BLOCK_1 ], ... ]
