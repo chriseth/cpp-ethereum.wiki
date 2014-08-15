@@ -7,12 +7,12 @@ New network protocol & strategy.
 
 ### Basic Overview
 
-[1 - 3 happens one peer at a time:]
-1. Two peers connect & say Hello. Hello includes the TD & hash of their best block.
-2. The client with the worst TD asks peer for full chain just block hashes.
-3. Chain of hashes is stored in space shared by all peer connections.
-[4 onwards can happen for multiple peers in parallel.]
-4. While there are hashes in the chain of hashes that we don't have in our chain:
+[first 3 steps happen one peer at a time.]
+- Two peers connect & say Hello. Hello includes the TD & hash of their best block.
+- The client with the worst TD asks peer for full chain just block hashes.
+- Chain of hashes is stored in space shared by all peer connections.
+[next steps can happen for multiple peers in parallel.]
+- While there are hashes in the chain of hashes that we don't have in our chain:
   - Find the latest block hash that our peer has (we know the hash of their latest).
   - Ask for N blocks, by giving the N latest hashes. Mark them as on their way so we don't get them from another peer.
 
