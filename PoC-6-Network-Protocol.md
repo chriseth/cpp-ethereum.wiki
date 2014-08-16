@@ -19,6 +19,8 @@ New network protocol & strategy.
 
 ### Required Changes
 
+Network protocol: 27
+
 Additional parameters to Hello:
 - `TD`: Total Difficulty of the best chain. Integer, as found in block header.
 - `BestHash`: The hash of the best (i.e. highest TD) known block.
