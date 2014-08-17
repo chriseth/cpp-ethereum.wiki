@@ -69,6 +69,7 @@ The block number you wish to query can be given either as an extra parameter (or
     * `to`: The recipient address of the message (or '' if it was a contract-creation message).
     * `input`: The input data to the message (the initialisation code if it was a contract-creation message).
     * `output`: The output data of the message (the body code if it was a contract-creation message).
+    * `value`: The value associated with the message (in Wei, the endowment if it was a contract-creation message). [ C++ : TODO ]
     * `path`: The call-path of the message. The first entry is the transaction index into the block. The second, if there is one, is the index of the message within the transaction, and so on.
     * `origin`: The original sender of the transaction.
     * `timestamp`: The timestamp of the block in which the message takes place.
