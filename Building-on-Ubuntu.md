@@ -11,6 +11,7 @@ Note: The best supported platform as of June 2014 is Ubuntu 14.04. Documentation
 		- [Wheezy 13.04 and Saucy 13.10](#user-content-wheezy-1304-and-saucy-1310)
 			- [Web Install Qt version >= 5.2](#user-content-web-install-qt-version--52)
 		- [Precise 12.04](#user-content-precise-1204)
+- [Compile additional dependencies](#user-content-compile-additional-dependencies)
 	- [Cryptopp 5.6.2 (from source)](#user-content-cryptopp-562-from-source)
 	- [JSONRPC (from source)](#user-content-jsonrpc-from-source)
 	- [Unit tests support](#user-content-unit-tests-support)
@@ -110,6 +111,8 @@ sudo apt-add-repository ppa:ubuntu-sdk-team/ppa && sudo apt-add-repository ppa:a
 wget http://launchpadlibrarian.net/148520969/libleveldb-dev_1.13.0-1_amd64.deb && wget http://launchpadlibrarian.net/148520968/libleveldb1_1.13.0-1_amd64.deb && sudo dpkg -i libleveldb*1.13.0-1*deb
 ```
 More info in the "[Compatibility Info and Build Tips](https://github.com/ethereum/cpp-ethereum/wiki/Compatibility-Info-and-Build-Tips)" of this wiki. 
+
+# Compile additional dependencies
 
 ## Cryptopp 5.6.2 (from source)
 
