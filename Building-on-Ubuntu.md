@@ -139,7 +139,7 @@ sudo ldconfig
 cd ..
 ```
 
-To test this is working after you lunched `eth`, check the coinbase with cURL:
+To test this is working after you launched `eth`, check the coinbase with cURL:
 ```
 curl -X POST --data '{"jsonrpc": "2.0","method": "coinbase","params": null,"id": 1}' http://localhost:8080
 ```
