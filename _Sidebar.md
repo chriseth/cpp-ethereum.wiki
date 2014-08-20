@@ -18,7 +18,7 @@
 ### Authoring on PoC-6
 * [[LLL PoC 6]]
 * [LLL Examples for PoC 6](LLL Examples for PoC 5)
-* [[PoC 6 JS Bindings]]
+* [[PoC 6 JS API]]
 * [[Client Development with PoC 6]]
 * [[MetaCoin API]]
 * [[Exchange API]]
