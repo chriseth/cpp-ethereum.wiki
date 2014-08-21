@@ -27,7 +27,9 @@ Ensure you have installed:
 - [Python](http://www.python.org/download/releases/). Needed to compile Qt.
 - [Perl](http://www.perl.org/get.html#win32). Needed to compile Qt (they suggest ActiveState Perl).
 - [Ruby](http://rubyinstaller.org/downloads/). Needed to compile Qt.
-- [Git for Windows 1.9.0+](http://msysgit.github.io/). This includes (among other things) git and curl which are needed for bootstrap.sh. Make sure a newer perl installation is on the PATH, otherwise QtWebkit will fail to compile when it picks up the git installed perl. bootstrap.sh should (hopefully) automatically juggle the paths correctly.
+- [Git for Windows 1.9.0+](http://msysgit.github.io/). This includes (among other things) git and curl which are needed for bootstrap.sh. 
+ - Make sure a newer perl installation is on the PATH, otherwise QtWebkit will fail to compile when it picks up the git installed perl. bootstrap.sh should (hopefully) automatically juggle the paths correctly.
+ - Note that msysgit version 1.9.4-preview20140815 (the current one at moment of writing) includes a bug which prevents <code>git svn</code> from working, breaking the bootstrap script. The <a href="https://github.com/msysgit/msysgit/pull/245">bug report</a> contains a workaround using rebase.
 - [7-Zip](http://www.7-zip.org/download.html).
 
 Ensure 7z.exe, perl.exe, python.exe and ruby.exe have been added to the PATH.
