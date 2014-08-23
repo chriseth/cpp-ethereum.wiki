@@ -16,12 +16,20 @@ For options and patches, see: https://github.com/caktux/homebrew-ethereum
 
 ### Prerequisites
 * Latest Xcode on Mavericks (tested on 5.0.2) 5A3005
-* Homebrew package manager  http://brew.sh
+* Homebrew package manager  http://brew.sh *or* MacPorts package manager  http://macports.org
 * XQuartz  http://xquartz.macosforge.org/landing/
 
-### Install dependencies (homebrew)
-    brew install boost --c++11 --with-python # this takes awhile
+### Install dependencies
+
+Using homebrew:
+
+    brew install boost --c++11 --with-python # this takes a while
     brew install cmake qt5 cryptopp miniupnpc leveldb gmp
+
+Or, using MacPorts:
+
+    port install boost +universal # this takes a while
+    port install cmake qt5-mac libcryptopp miniupnpc leveldb gmp
 
 ### Clone source repo and create build folder
     git clone https://github.com/ethereum/cpp-ethereum.git
@@ -44,3 +52,13 @@ cd build_xc
 cmake -G Xcode ..
 ```
 This will generate an xcode project file along with some configs for you: ethereum.xcodeproj . Open this file in XCode and you should be able to build the project
+
+## Troubleshooting
+
+Linking errors can usually be resolved by ensuring correct paths:
+
+    export LIBRARY_PATH=/opt/local/lib # this is MacPorts's default
+
+Make sure your `macdeployqt` can be found. Ethereum expects it to be in `/usr/local/opt/qt5/bin/macdeployqt` so symlink it if it's not:
+
+    ln -s `which macdeployqt` /usr/local/opt/qt5/bin/macdeployqt
