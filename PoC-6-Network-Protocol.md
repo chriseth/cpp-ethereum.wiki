@@ -20,6 +20,7 @@ Network protocol: 27
 Additional parameters to Hello:
 - `TD`: Total Difficulty of the best chain. Integer, as found in block header.
 - `BestHash`: The hash of the best (i.e. highest TD) known block.
+- `GenesisHash`: The hash of the Genesis block.
 
 Additional Message types:
 - `0x17`: `GetBlockHashes` [ `hash` : `B_32`, `maxBlocks`: `P` ]: Requests a `BlockHashes` message of at most `maxBlocks` entries, of block hashes from the blockchain, starting at the parent of block `hash`. Does not _require_ the peer to give `maxBlocks` hashes - they could give somewhat fewer.
