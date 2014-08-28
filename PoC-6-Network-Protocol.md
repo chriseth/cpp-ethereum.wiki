@@ -15,7 +15,7 @@ New network protocol & strategy.
 
 ### Required Changes
 
-Network protocol: 27
+Network protocol: 29
 
 Additional parameters to Hello:
 - `TD`: Total Difficulty of the best chain. Integer, as found in block header.
