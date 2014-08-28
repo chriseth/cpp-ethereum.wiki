@@ -50,12 +50,10 @@ Executing bootstrap.sh again should only be necessary if in future Ethereum requ
 
 #### Fresh builds
 
-After setting up the dependencies and running your first successful build, you can make a fresh build from the latest code much faster by keeping most of the dependencies intact.
+After setting up the dependencies and running your first successful build, you can make a fresh build from the latest code much faster by just fetching the new code and rebuilding.
 
-1. Delete the folder `cpp-ethereum`
-2. Run `bootstrap.sh`
-
-This will ensure you get a completely fresh copy of the sources, which will then be built.
+1. In the directory `cpp-ethereum`, run the command `git pull`.
+2. Run `bootstrap.sh`.
 
 #### Troubleshooting
 ##### Errors about missing files or "unresolved external symbol"
