@@ -21,6 +21,8 @@ $ cd ..
 
 ### Compiling with Visual Studio Express 2013
 
+#### Initial configuration and build
+
 Ensure you have installed:
 - [Visual Studio Express 2013](http://www.microsoft.com/en-gb/download/details.aspx?id=40787). VS 2013 is a minimum as cpp-ethereum uses languages features not supported in 2012. The Professional edition should also work, but this has not been tested.
 - [Windows 7 SDK](http://www.microsoft.com/en-us/download/details.aspx?id=8279) or [Windows 8 SDK](http://msdn.microsoft.com/en-us/windows/bg162891.aspx) - for files like winsock2.h and gdi32.lib
@@ -40,4 +42,43 @@ $ curl -o bootstrap.sh -L https://raw.github.com/ethereum/cpp-ethereum/develop/w
 $ ./bootstrap.sh
 ```
 
-This will fetch about 300MB of sources and take many hours to compile (mostly Qt). It should then be possible to compile and debug by opening Ethereum.sln with Visual Studio 2013. Executing bootstrap.sh again should only be necessary if in future Ethereum requires additional libaries that weren't compiled in the previous run. Note that bootstrap.sh has been heavily updated since 22/04/2013, so a clean run is required from earlier versions. If Qt apps are not required, then it should be possible to edit bootstrap.sh to skip this stuff and save a lot of time.
+This will fetch about 300MB of sources and take many hours to compile (mostly Qt). The resulting binaries are placed in the directory `_binaries`.
+
+It should also be possible to compile and debug by opening Ethereum.sln with Visual Studio 2013.
+
+Executing bootstrap.sh again should only be necessary if in future Ethereum requires additional libaries that weren't compiled in the previous run. Note that bootstrap.sh has been heavily updated since 22/04/2013, so a clean run is required from earlier versions. If Qt apps are not required, then it should be possible to edit bootstrap.sh to skip this stuff and save a lot of time.
+
+#### Fresh builds
+
+After setting up the dependencies and running your first successful build, you can make a fresh build from the latest code much faster by keeping most of the dependencies intact.
+
+1. Delete the folder `cpp-ethereum`
+2. Run `bootstrap.sh`
+
+This will ensure you get a completely fresh copy of the sources, which will then be built.
+
+#### Troubleshooting
+##### Errors about missing files or "unresolved external symbol"
+The project files for Visual Studio (*.vcxproj), which are all located in the ```windows``` directory, list which files are to be included in the build. The primary way of building cpp-ethereum uses CMake, and the Visual Studio files are updated manually after every add or delete of a file. Differences can arise between the files that should be built and the files in the VS project files, breaking the build for Visual Studio until the project files are updated.
+
+* When a file has been deleted, but the .vcxproj file still refers to it, building will show a "file not found" type error.
+* When a file has been added, but the .vcxproj file doesn't contain it, building will show "unresolved external symbol" type errors.
+
+As a workaround to get a succesful build, correct the .vcxproj files in your version so they match the current files.
+
+The following git commands are helpful to see which files have been recently added or deleted. Execute them from the git command prompt in the ```cpp-ethereum``` directory.
+
+```
+git log --diff-filter=D --summary | grep delete | head -n 20
+git log --diff-filter=A --summary | grep create | head -n 20
+```
+
+For example if the git command shows that a file ```libethereum/EthereumHost.cpp``` has been added, but ```LibEthereum.vcxproj``` doesn't contain it, it should be added with a line like:
+
+```
+(...)
+  <ItemGroup>
+(...)
+    <ClCompile Include="..\libethereum\EthereumHost.cpp" />
+(...)
+```
