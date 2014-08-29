@@ -185,11 +185,11 @@ For example, should a DApp, malicious or otherwise, attempt to send a transactio
 
 ```
 Untrusted ÐApp "Foo Sprocket DApp" attempting to transact in your name:
-Send 45.780 GAV to an account accessible only by Foo Sprocket DApp.
+Send 45.780 GAV from the account of Your Name Here to an account accessible only by Foo Sprocket DApp.
 Do you wish to allow this?
 ```
 
-Of course, they might be a bit more cunning and send it to an anonymous address, however, by differentiating friend's (and other known people) addresses from anonymous or untrusted addresses both visibly and clearly, we can imagine a mechanism that, at least for simple contracts allow users a good level of security without excessive harm to the user experience.
+Of course, they might be a bit more cunning and send it to an anonymous address, however, by differentiating friends' (and other known people) addresses from anonymous or untrusted addresses both visibly and clearly, we can imagine a mechanism that, at least for simple contracts, allow users a good level of security without excessive harm to their experience.
 
 ### Getting the Documentation in
 
