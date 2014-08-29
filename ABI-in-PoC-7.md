@@ -119,7 +119,7 @@ contract GavCoin
   }
 
 invariants:
-  reduce(0, +, map(valueOf, balances)) == 0x100000000000;
+  reduce(0, +, map(valueOf, balances)) == 100000000000;
 
 construction:
   balances[transaction.sender] = 100000000000;
@@ -168,7 +168,7 @@ contract GavCoin
 
 invariants:
   /// The sum total amount of GAV in the system is 1 million.
-  reduce(0, add, map(valueOf, balances)) == 0x100000000000;
+  reduce(0, add, map(valueOf, balances)) == 100000000000;
 
 construction:
   /// Endows $(message.caller.address()) with 1m GAV.
