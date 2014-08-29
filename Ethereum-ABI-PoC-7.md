@@ -182,4 +182,26 @@ Of course, they might be a bit more cunning and send it to an anonymous address,
 
 ### Getting the Documentation in
 
-The documentation, would be extracted from the source code ready to sit in a (probably JSON) file. This file would be hashed and distributed (either on a centralised website or, more preferably, through Swarm). It would be referenced by the Ethereum Singleton Trust contract in order to allow people or organisations that you know or trust to help inform you of its audit results and trustworth. Of course if you were a coder you could audit it manually (in this case it's pretty trivial) and determine how well the formal documentation matches the code, and also submit newer versions, perhaps in different languages that incorporate changes you feel are required to better descibe its actions & ramifications.
+The documentation, would be extracted from the source code ready to sit in a (probably JSON) file:
+
+```
+{
+  "methods": {
+    "send": "Send $(_valueInmGAV / 1000):fixed(0,3) GAV to an account accessible only by $(_to):address.",
+    "balance": "$(_balanceInmGAV / 1000):fixed(0,3) GAV is the total funds available to $(_who):address."
+  },
+  "invariants": [
+    "The sum total amount of GAV in the system is 1 million."
+  ],
+  "construction": [
+    "Endows $(transaction.sender):address with 1m GAV."
+  ]
+}
+
+```
+
+This file would be hashed and distributed (either on a centralised website or, more preferably, through Swarm). It would be referenced by the Ethereum Singleton Trust contract in order to allow people or organisations that you know or trust to help inform you of its audit results and trustworth. Of course if you were a coder you could audit it manually (in this case it's pretty trivial) and determine how well the formal documentation matches the code, and also submit newer versions, perhaps in different languages that incorporate changes you feel are required to better descibe its actions & ramifications.
+
+### How the ABI woud look
+
+
