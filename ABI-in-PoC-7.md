@@ -19,7 +19,7 @@ Note you haven't seen this language before. This is a new high level language co
 * static typing;
 * contracts as first-class entities;
 * state as part of a contract able to map & segment information into the storage;
-* assertions, invariants, pre- and post-conditions as part of a contract;
+* invariants, pre- and post-conditions as part of a contract;
 * variadic return values with named components.
 
 The above would result in three methods being exposed: `bar`, `baz` and `sam`, roughly expressed in JSON as:
@@ -89,6 +89,9 @@ We assume the following types:
 - `string<N>`: binary type of `N` bytes, `N > 0`. Assumed to be UTF-8 encoded, right-aligned, zero-passed data.
 - `string`: dynamic sized string (up to 256 bytes). Assumed to be UTF-8 encoded.
 - `text`: dynamic sized large string (up to 65536 bytes). Assumed to be UTF-8 encoded.
+- `real<N>x<M>`: fixed-point signed quantity of `N+M` bits, `N+M <= 256`, `N+M > 0`, `N % 8 == 0`, `M % 8 == 0`. Corresponds to the uint equivalent binary value divided by `256^M`.
+- `ureal<N>x<M>`: unsigned variant of `real<N>x<M>`.
+- `real`: equivalent to `real128x128` (same with `ureal`).
 
 Thus for our `Foo` example if we wanted to call `baz` with the parameters 69 and true, we would pass 6 bytes total `0x010000004501`, which can be broken down into:
 
