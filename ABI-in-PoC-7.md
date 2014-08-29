@@ -20,7 +20,9 @@ Note you haven't seen this language before. This is a new high level language co
 * contracts as first-class entities;
 * state as part of a contract able to map & segment information into the storage;
 * invariants, pre- and post-conditions as part of a contract;
-* variadic return values with named components.
+* variadic return values with named components;
+* a safe language subset allowing guaranteed static analysis & proofs;
+* an inbuilt test-generation and execution environment for situations where formal proofing is not practical.
 
 The above would result in three methods being exposed: `bar`, `baz` and `sam`, roughly expressed in JSON as:
 
