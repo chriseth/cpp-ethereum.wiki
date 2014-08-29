@@ -1,0 +1,39 @@
+An ABI is intended to serve as the de facto method for encoding & decoding data into & out of transactions.
+
+For this ABI, contracts are treated as objects. They export a particular interface, not dissimilar from that of an OO language, for example for a contract `Foo`:
+
+```
+contract Foo
+{
+  Foo();
+  bool bar(uint32, bool);
+  {string, bool} baz(uint256, string);
+  void sam(string32);
+
+state:
+  uint tom;
+}
+```
+
+This would result in three methods being exposed: `bar`, `baz` and `sam`. In previous versions of the proof-of-concept series, these would have been exposed as their ASCII representation within the first 32 bytes of the message data.
+
+The purpose of the ABI is twofold:
+* to avoid such a large waste of data by efficiently encoding the method;
+* to provide a clear and formal means to specify the actions that a contract may do.
+
+### Basic design
+
+We assume the ABI is strongly typed, known at compilation time and static. No introspection mechanism will be provided. We assert that all contracts will have the interface definitions of any contracts they call available at compile-time.
+
+This specification does not address contracts whose interface is dynamic or otherwise known only at run-time. Should these cases become important they can be adequately handled as facilities built within the Ethereum ecosystem.
+
+### ABI specifics
+
+The basic data input is encoded as:
+
+* 1 byte *Method ID*; the 0-based index of the alphabetically ordered list of methods of the contract.
+* Multiple N-byte *Parameter*; dependent on the specific parameter series.
+
+Parameters are encoded as their full binary (and in the case of integral types, big-endian) representation. Integral types are allowed to be of arbitrary byte size up to 256-bits. Hash (or short unformatted data) types are again allowed to be of similar size. Bools are encoded as a simple byte. Enumerations are encoded as their shortest integral representation possible.
+
+Strings may be either static (`string32`) or dynamic (`string`, `text`). In the static case, they are left-aligned within their container (making them compatible with C-style string manipulation functions). In the dynamic case, they are prefixed by one (`string`) or possibly two (`text`) bytes specifying the length. This (chosen over a zero-terminated strings) is to minimise gas used wile parsing the data input. There is no provision within the ABI for strings of greater than 65536 bytes. (To be honest, if you're wanting to communicate > 64K between contracts within such a storage-constrained environment like Ethereum 1.0, you should probably question your solution.)
