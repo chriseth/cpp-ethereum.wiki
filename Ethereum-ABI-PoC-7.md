@@ -99,16 +99,16 @@ For GavCoin, a meta coin that that is sub-divisible down to 1,000, and includes 
 ```
 contract GavCoin
 {
-  method send(address _to, u256 _valueInmGAV) {
-    balances[_to] += _valueInmGAV;
-    balances[transaction.sender] -= _valueInmGAV;
+  method send(address to, uint256 valueInmGAV) {
+    balances[to] += valueInmGAV;
+    balances[transaction.sender] -= valueInmGAV;
   }
-  method balance(address _who) constant returns (u256 _balanceInmGAV) {
-    _balanceInmGAV = balances[_who];
+  method balance(address who) constant returns (uint256 balanceInmGAV) {
+    _balanceInmGAV = balances[who];
   }
 
 invariant:
-  reduce(0, +, map(value_of, balances)) == 0x100000000000;
+  reduce(0, +, map(valueOf, balances)) == 0x100000000000;
 
 construction:
   balances[transaction.sender] = 100000000000;
@@ -121,18 +121,18 @@ state:
 Of course it is wrong. A static checker will analyse this (with the language assertion that the uint256 type must not be allowed to underflow unless explicitly given that attribute) and come back with something like:
 
 ```
-Line 8: >>> balances[transaction.sender] -= _valueInmGAV <<<:
-  balances[...] may underflow with -= operation using unbounded operand _valueInmGAV.
-  Suggestion: surround code with conditional to bound operand _valueInmGAV.
+Line 8: >>> balances[transaction.sender] -= valueInmGAV <<<:
+  balances[...] may underflow with '-=' operation using unbounded operand valueInmGAV.
+  Suggestion: surround code with conditional to bound operand valueInmGAV.
 ```
 
 This is basically saying that it can see no reason why `_valueInmGAV` could be no bigger than `balances[transaction.sender]`. And it's right. We forgot to check the parameters. It's easily fixed by adding the conditional and altering the method to:
 
 ```
-  void send(address _to, u256 _valueInmGAV) {
-    if (balances[transaction.sender] >= _valueInmGAV) {
-      balances[_to] += _valueInmGAV;
-      balances[transaction.sender] -= _valueInmGAV;
+  void send(address to, uint256 valueInmGAV) {
+    if (balances[transaction.sender] >= valueInmGAV) {
+      balances[to] += valueInmGAV;
+      balances[transaction.sender] -= valueInmGAV;
     }
   }
 ```
@@ -142,22 +142,22 @@ This would then be formally documented:
 ```
 contract GavCoin
 {
-  /// Send $(_valueInmGAV / 1000):fixed(0,3) GAV to an account accessible only by $(_to):address.
-  method send(address _to, u256 _valueInmGAV) {
-    if (balances[transaction.sender] >= _valueInmGAV) {
-      balances[_to] += _valueInmGAV;
-      balances[transaction.sender] -= _valueInmGAV;
+  /// Send $(valueInmGAV / 1000):fixed(0,3) GAV to an account accessible only by $(to):address.
+  method send(address to, uint256 valueInmGAV) {
+    if (balances[transaction.sender] >= valueInmGAV) {
+      balances[to] += valueInmGAV;
+      balances[transaction.sender] -= valueInmGAV;
     }
   }
   
-  /// $(_balanceInmGAV / 1000):fixed(0,3) GAV is the total funds available to $(_who):address.
-  method balance(address _who) constant returns (u256 _balanceInmGAV) {
-    _balanceInmGAV = balances[_who];
+  /// $(balanceInmGAV / 1000):fixed(0,3) GAV is the total funds available to $(who):address.
+  method balance(address who) constant returns (uint256 balanceInmGAV) {
+    balanceInmGAV = balances[who];
   }
 
 invariant:
   /// The sum total amount of GAV in the system is 1 million.
-  reduce(0, +, map(value_of, balances)) == 0x100000000000;
+  reduce(0, add, map(valueOf, balances)) == 0x100000000000;
 
 construction:
   /// Endows $(transaction.sender):address with 1m GAV.
@@ -187,8 +187,8 @@ The documentation, would be extracted from the source code ready to sit in a (pr
 ```
 {
   "methods": {
-    "send": "Send $(_valueInmGAV / 1000):fixed(0,3) GAV to an account accessible only by $(_to):address.",
-    "balance": "$(_balanceInmGAV / 1000):fixed(0,3) GAV is the total funds available to $(_who):address."
+    "send": "Send $(valueInmGAV / 1000):fixed(0,3) GAV to an account accessible only by $(to):address.",
+    "balance": "$(balanceInmGAV / 1000):fixed(0,3) GAV is the total funds available to $(who):address."
   },
   "invariants": [
     "The sum total amount of GAV in the system is 1 million."
@@ -202,6 +202,15 @@ The documentation, would be extracted from the source code ready to sit in a (pr
 
 This file would be hashed and distributed (either on a centralised website or, more preferably, through Swarm). It would be referenced by the Ethereum Singleton Trust contract in order to allow people or organisations that you know or trust to help inform you of its audit results and trustworth. Of course if you were a coder you could audit it manually (in this case it's pretty trivial) and determine how well the formal documentation matches the code, and also submit newer versions, perhaps in different languages that incorporate changes you feel are required to better descibe its actions & ramifications.
 
-### How the ABI woud look
+### The ABI-Description File
 
+So the ABI description file ("header file") for the contract would be trivially derivable from the contract source code. It would be distributed by the author for anyone who wanted to message or transact with it. It would contain only enough information to compose the input data for a transaction and to decode the output data. Here's how the GAVCoin example contract would look:
 
+```
+[
+  { "name": "send", "input": [ { "name": "to", "type": "address" }, { "name": "valueInmGAV", "type": "uint256" } ], "output": [] },
+  { "name": "balance", "input": [ { "name": "who", "type": "address" } ], "output": [ { "name": "balanceInmGAV", "type": "uint256" } ] }
+]
+```
+
+And that's it. Any questions to Gav.
