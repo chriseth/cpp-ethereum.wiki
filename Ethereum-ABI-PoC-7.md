@@ -5,16 +5,18 @@ For this ABI, contracts are treated as objects. They export a particular interfa
 ```
 contract Foo
 {
-  method sam(string32 in1);
-  method bar(uint256 in1, string in2) returns (string out1, bool out2);
-  method baz(uint32 in1, bool in2) returns bool;
+  method sam(string32 in1) { ... }
+  method bar(uint256 in1, string in2) returns (string out1, bool out2) { ... }
+  method baz(uint32 in1, bool in2) returns bool { ... }
 
 state:
   uint256 tom;
 }
 ```
 
-This would result in three methods being exposed: `bar`, `baz` and `sam`, roughly expressed in JSON as:
+Note you haven't seen this language before. This is a new high level language, that will feel mostly similar to something between JavaScript and C++ but with a number of syntactic additions to make it suitable for writing contracts within Ethereum. Additions include static typing, first-class entities contracts, methods, state, invariants and construction and variadic return values with named components.
+
+The above would result in three methods being exposed: `bar`, `baz` and `sam`, roughly expressed in JSON as:
 
 ```
 {
@@ -126,7 +128,7 @@ Line 8: >>> balances[transaction.sender] -= valueInmGAV <<<:
   Suggestion: surround code with conditional to bound operand valueInmGAV.
 ```
 
-This is basically saying that it can see no reason why `_valueInmGAV` could be no bigger than `balances[transaction.sender]`. And it's right. We forgot to check the parameters. It's easily fixed by adding the conditional and altering the method to:
+This is basically saying that it can see no reason why `valueInmGAV` could be no bigger than `balances[transaction.sender]`. And it's right. We forgot to check the parameters. It's easily fixed by adding the conditional and altering the method to:
 
 ```
   void send(address to, uint256 valueInmGAV) {
@@ -142,15 +144,15 @@ This would then be formally documented:
 ```
 contract GavCoin
 {
-  /// Send $(valueInmGAV / 1000):fixed(0,3) GAV to an account accessible only by $(to):address.
+  /// Send $((valueInmGAV / 1000).fixed(0,3)) GAV from the account of $(message.caller.address()), to an account accessible only by $(to.address()).
   method send(address to, uint256 valueInmGAV) {
-    if (balances[transaction.sender] >= valueInmGAV) {
+    if (balances[message.caller] >= valueInmGAV) {
       balances[to] += valueInmGAV;
-      balances[transaction.sender] -= valueInmGAV;
+      balances[message.caller] -= valueInmGAV;
     }
   }
   
-  /// $(balanceInmGAV / 1000):fixed(0,3) GAV is the total funds available to $(who):address.
+  /// $((balanceInmGAV / 1000).fixed(0,3)) GAV is the total funds available to $(who.address()).
   method balance(address who) constant returns (uint256 balanceInmGAV) {
     balanceInmGAV = balances[who];
   }
@@ -160,8 +162,8 @@ invariant:
   reduce(0, add, map(valueOf, balances)) == 0x100000000000;
 
 construction:
-  /// Endows $(transaction.sender):address with 1m GAV.
-  balances[transaction.sender] = 100000000000;
+  /// Endows $(message.caller.address()) with 1m GAV.
+  balances[message.caller] = 100000000000;
 
 state:
   mapping balances(address) returns uint256 with function(address a) returns uint256 { return a; };
@@ -187,14 +189,14 @@ The documentation, would be extracted from the source code ready to sit in a (pr
 ```
 {
   "methods": {
-    "send": "Send $(valueInmGAV / 1000):fixed(0,3) GAV to an account accessible only by $(to):address.",
-    "balance": "$(balanceInmGAV / 1000):fixed(0,3) GAV is the total funds available to $(who):address."
+    "send": "Send $((valueInmGAV / 1000).fixed(0,3)) GAV to an account accessible only by $(to.address()).",
+    "balance": "$((balanceInmGAV / 1000).fixed(0,3)) GAV is the total funds available to $(who.address())."
   },
   "invariants": [
     "The sum total amount of GAV in the system is 1 million."
   ],
   "construction": [
-    "Endows $(transaction.sender):address with 1m GAV."
+    "Endows $(message.caller.address()) with 1m GAV."
   ]
 }
 
