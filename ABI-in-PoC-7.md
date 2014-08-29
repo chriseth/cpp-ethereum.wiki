@@ -7,7 +7,7 @@ contract Foo
 {
   function sam(string32 in1) { ... }
   function bar(uint256 in1, string in2) returns (string out1, bool out2) { ... }
-  function baz(uint32 in1, bool in2) returns bool { ... }
+  function baz(uint32 in1, real in2) returns bool { ... }
 
 state:
   uint256 tom;
@@ -39,7 +39,7 @@ The above would result in three methods being exposed: `bar`, `baz` and `sam`, r
   "baz": {
     "inputs": [
       "in1": "uint32",
-      "in2": "bool"
+      "in2": "real"
     ],
     "outputs": [
       "__default": "bool"
