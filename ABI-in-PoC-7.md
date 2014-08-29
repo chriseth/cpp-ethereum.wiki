@@ -5,16 +5,22 @@ For this ABI, contracts are treated as objects. They export a particular interfa
 ```
 contract Foo
 {
-  method sam(string32 in1) { ... }
-  method bar(uint256 in1, string in2) returns (string out1, bool out2) { ... }
-  method baz(uint32 in1, bool in2) returns bool { ... }
+  function sam(string32 in1) { ... }
+  function bar(uint256 in1, string in2) returns (string out1, bool out2) { ... }
+  function baz(uint32 in1, bool in2) returns bool { ... }
 
 state:
   uint256 tom;
 }
 ```
 
-Note you haven't seen this language before. This is a new high level language, that will feel mostly similar to something between JavaScript and C++ but with a number of syntactic additions to make it suitable for writing contracts within Ethereum. Additions include static typing, first-class entities contracts, methods, state, invariants and construction and variadic return values with named components.
+Note you haven't seen this language before. This is a new high level language codenamed Solidity, that will feel mostly similar to something between JavaScript and C++ but with a number of syntactic additions to make it suitable for writing contracts within Ethereum. Language additions include:
+
+* static typing;
+* contracts as first-class entities;
+* state as part of a contract able to map & segment information into the storage;
+* invariants, pre- and post-conditions as part of a contract;
+* variadic return values with named components.
 
 The above would result in three methods being exposed: `bar`, `baz` and `sam`, roughly expressed in JSON as:
 
@@ -101,15 +107,15 @@ For GavCoin, a meta coin that that is sub-divisible down to 1,000, and includes 
 ```
 contract GavCoin
 {
-  method send(address to, uint256 valueInmGAV) {
+  function send(address to, uint256 valueInmGAV) {
     balances[to] += valueInmGAV;
     balances[transaction.sender] -= valueInmGAV;
   }
-  method balance(address who) constant returns (uint256 balanceInmGAV) {
+  function balance(address who) constant returns (uint256 balanceInmGAV) {
     _balanceInmGAV = balances[who];
   }
 
-invariant:
+invariants:
   reduce(0, +, map(valueOf, balances)) == 0x100000000000;
 
 construction:
@@ -145,7 +151,7 @@ This would then be formally documented:
 contract GavCoin
 {
   /// Send $((valueInmGAV / 1000).fixed(0,3)) GAV from the account of $(message.caller.address()), to an account accessible only by $(to.address()).
-  method send(address to, uint256 valueInmGAV) {
+  function send(address to, uint256 valueInmGAV) {
     if (balances[message.caller] >= valueInmGAV) {
       balances[to] += valueInmGAV;
       balances[message.caller] -= valueInmGAV;
@@ -153,11 +159,11 @@ contract GavCoin
   }
   
   /// $((balanceInmGAV / 1000).fixed(0,3)) GAV is the total funds available to $(who.address()).
-  method balance(address who) constant returns (uint256 balanceInmGAV) {
+  function balance(address who) constant returns (uint256 balanceInmGAV) {
     balanceInmGAV = balances[who];
   }
 
-invariant:
+invariants:
   /// The sum total amount of GAV in the system is 1 million.
   reduce(0, add, map(valueOf, balances)) == 0x100000000000;
 
