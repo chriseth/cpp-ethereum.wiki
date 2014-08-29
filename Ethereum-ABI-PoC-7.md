@@ -5,10 +5,9 @@ For this ABI, contracts are treated as objects. They export a particular interfa
 ```
 contract Foo
 {
-  Foo();
-  void sam(string32 in1);
-  (string out1, bool out2) bar(uint256 in1, string in2);
-  bool baz(uint32 in1, bool in2);
+  method sam(string32 in1);
+  method bar(uint256 in1, string in2) returns (string out1, bool out2);
+  method baz(uint32 in1, bool in2) returns bool;
 
 state:
   uint256 tom;
@@ -48,10 +47,10 @@ This would result in three methods being exposed: `bar`, `baz` and `sam`, roughl
 ```
 
 
-In previous versions of the proof-of-concept series, these would have been exposed as their ASCII representation within the first 32 bytes of the message data.
+In previous versions of the proof-of-concept series, these methods would have differentiated against through placing their zero-padded ASCII representation within the first 32 bytes of the message data; similarly, all fixed types would use a full 32-byte word, regardless of their intrinsic size.
 
 The purpose of the ABI is twofold:
-* to avoid such a large waste of data by efficiently encoding the method;
+* to avoid such a large waste of data by efficiently encoding the method identification and parameters;
 * to provide a clear and formal means to specify the actions that a contract may do.
 
 ### Basic design
@@ -73,6 +72,16 @@ Parameters are encoded as their full binary (and in the case of integral types, 
 
 Strings may be either static (`string32`) or dynamic (`string`, `text`). In the static case, they are left-aligned within their container (making them compatible with C-style string manipulation functions). In the dynamic case, they are prefixed by one (`string`) or possibly two (`text`) bytes specifying the length. This (chosen over a zero-terminated strings) is to minimise gas used wile parsing the data input. There is no provision within the ABI for strings of greater than 65536 bytes. (To be honest, if you're wanting to communicate > 64K between contracts within such a storage-constrained environment like Ethereum 1.0, you should probably question your solution.)
 
+We assume the following types:
+- `uint<N>` binary type of `N` bits, `N <= 256`, `N > 0`, `N % 8 == 0`. e.g. `uint32`, `uint8`, uint256.
+- `int<N>`, `hash<N>`: equivalent to `uint<N>` except for the assumed interpretation and language typing.
+- `uint`: equivalent to `uint256` (same with `int` and `hash`).
+- `address`: equivalent to `hash160`, except for the assumed interpretation and language typing.
+- `bool`: equivalent to `uint8`, except for the assumed interpretation and language typing.
+- `string<N>`: binary type of `N` bytes, `N > 0`. Assumed to be UTF-8 encoded, right-aligned, zero-passed data.
+- `string`: dynamic sized string (up to 256 bytes). Assumed to be UTF-8 encoded.
+- `text`: dynamic sized large string (up to 65536 bytes). Assumed to be UTF-8 encoded.
+
 Thus for our `Foo` example if we wanted to call `baz` with the parameters 69 and true, we would pass 6 bytes total `0x010000004501`, which can be broken down into:
 
 - `0x01`: the Method ID, (for `bar` it would be `0x00`, for `sam` 0x02).
@@ -85,16 +94,92 @@ It returns a single `bool`. If, for example, it were to return `false`, its outp
 
 It is expected that each method, together with the contract itself, will be documented in several ways. Aside from informal descriptions, each method should come with a formalised method to describe exactly its effect on the state of Ethereum. It should also include, where possible, pre- and post-conditions on the contract state, and the contract itself should include invariants over its own state, again each translated into natural language.
 
-For GavCoin, a meta coin that that is sub-divisible down to 1,000, and includes two functions `balance` and `send`, we might see the basic, undocumented contract interface as:
+For GavCoin, a meta coin that that is sub-divisible down to 1,000, and includes two functions `balance` and `send`, we might see the basic, undocumented contract as:
 
 ```
 contract GavCoin
 {
-  GavCoin();
-  send(address _to, )
-state:
+  method send(address _to, u256 _valueInmGAV) {
+    balances[_to] += _valueInmGAV;
+    balances[transaction.sender] -= _valueInmGAV;
+  }
+  method balance(address _who) constant returns (u256 _balanceInmGAV) {
+    _balanceInmGAV = balances[_who];
+  }
 
-}
+invariant:
+  reduce(0, +, map(value_of, balances)) == 0x100000000000;
+
+construction:
+  balances[transaction.sender] = 100000000000;
+
+state:
+  mapping balances (address) returns uint256 with function(address a) returns uint256 { return a; };
+};
 ```
 
+Of course it is wrong. A static checker will analyse this (with the language assertion that the uint256 type must not be allowed to underflow unless explicitly given that attribute) and come back with something like:
 
+```
+Line 8: >>> balances[transaction.sender] -= _valueInmGAV <<<:
+  balances[...] may underflow with -= operation using unbounded operand _valueInmGAV.
+  Suggestion: surround code with conditional to bound operand _valueInmGAV.
+```
+
+This is basically saying that it can see no reason why `_valueInmGAV` could be no bigger than `balances[transaction.sender]`. And it's right. We forgot to check the parameters. It's easily fixed by adding the conditional and altering the method to:
+
+```
+  void send(address _to, u256 _valueInmGAV) {
+    if (balances[transaction.sender] >= _valueInmGAV) {
+      balances[_to] += _valueInmGAV;
+      balances[transaction.sender] -= _valueInmGAV;
+    }
+  }
+```
+
+This would then be formally documented:
+
+```
+contract GavCoin
+{
+  /// Send $(_valueInmGAV / 1000):fixed(0,3) GAV to an account accessible only by $(_to):address.
+  method send(address _to, u256 _valueInmGAV) {
+    if (balances[transaction.sender] >= _valueInmGAV) {
+      balances[_to] += _valueInmGAV;
+      balances[transaction.sender] -= _valueInmGAV;
+    }
+  }
+  
+  /// $(_balanceInmGAV / 1000):fixed(0,3) GAV is the total funds available to $(_who):address.
+  method balance(address _who) constant returns (u256 _balanceInmGAV) {
+    _balanceInmGAV = balances[_who];
+  }
+
+invariant:
+  /// The sum total amount of GAV in the system is 1 million.
+  reduce(0, +, map(value_of, balances)) == 0x100000000000;
+
+construction:
+  /// Endows $(transaction.sender):address with 1m GAV.
+  balances[transaction.sender] = 100000000000;
+
+state:
+  mapping balances(address) returns uint256 with function(address a) returns uint256 { return a; };
+};
+```
+
+This documentation would then allow the Ethereum browser to translate any message (and thus transaction) going in to this contract into English (and on to other languages hence). It would also allow a lay viewer to immediate discern what the contract conforms to; in this case they could see that it's premined in favour of the transaction sender and that the total amount of coins in the system never changes.
+
+For example, should a DApp, malicious or otherwise, attempt to send a transaction that gives all the user's GAV to itself, the user would, prior to signing and submission, receive a message saying something like:
+
+```
+Untrusted ÐApp "Foo Sprocket DApp" attempting to transact in your name:
+Send 45.780 GAV to an account accessible only by Foo Sprocket DApp.
+Do you wish to allow this?
+```
+
+Of course, they might be a bit more cunning and send it to an anonymous address, however, by differentiating friend's (and other known people) addresses from anonymous or untrusted addresses both visibly and clearly, we can imagine a mechanism that, at least for simple contracts allow users a good level of security without excessive harm to the user experience.
+
+### Getting the Documentation in
+
+The documentation, would be extracted from the source code ready to sit in a (probably JSON) file. This file would be hashed and distributed (either on a centralised website or, more preferably, through Swarm). It would be referenced by the Ethereum Singleton Trust contract in order to allow people or organisations that you know or trust to help inform you of its audit results and trustworth. Of course if you were a coder you could audit it manually (in this case it's pretty trivial) and determine how well the formal documentation matches the code, and also submit newer versions, perhaps in different languages that incorporate changes you feel are required to better descibe its actions & ramifications.
