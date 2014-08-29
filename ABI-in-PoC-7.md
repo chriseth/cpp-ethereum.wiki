@@ -89,7 +89,7 @@ We assume the following types:
 - `string<N>`: binary type of `N` bytes, `N > 0`. Assumed to be UTF-8 encoded, right-aligned, zero-passed data.
 - `string`: dynamic sized string (up to 256 bytes). Assumed to be UTF-8 encoded.
 - `text`: dynamic sized large string (up to 65536 bytes). Assumed to be UTF-8 encoded.
-- `real<N>x<M>`: fixed-point signed quantity of `N+M` bits, `N+M <= 256`, `N+M > 0`, `N % 8 == 0`, `M % 8 == 0`. Corresponds to the uint equivalent binary value divided by `256^M`.
+- `real<N>x<M>`: fixed-point signed quantity of `N+M` bits, `N+M <= 256`, `N+M > 0`, `N % 8 == 0`, `M % 8 == 0`. Corresponds to the uint equivalent binary value divided by `2^M`.
 - `ureal<N>x<M>`: unsigned variant of `real<N>x<M>`.
 - `real`: equivalent to `real128x128` (same with `ureal`).
 
