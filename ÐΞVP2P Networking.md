@@ -11,17 +11,17 @@ Thus we split off the basic P2P networking portion of the protocol from the Ethe
 
 ### Required Changes
 
-- `0x01` `Hello`: `[0x01: P, protocolVersion: P, clientVersion: B, [cap0: B, cap1: B, ...], listenPort: P, id: B_64]`
+- `0x00` `Hello`: `[0x00: P, protocolVersion: P, clientVersion: B, [cap0: B, cap1: B, ...], listenPort: P, id: B_64]`
   - `protocolVersion`: The underlying network protocol. `0`
   - `clientVersion`: The underlying client. A user-readable string.
   - `capN`: A peer-network capability code, readable ASCII and 3 letters. Currently only `"eth"` and `"shh"` are known.
   - `listenPort`: The port on which the peer is listening for an incoming connection.
   - `id`: The identity and public key of the peer.
-- `0x02` `Disconnect`: Unchanged.
-- `0x03` `Ping`: Unchanged.
-- `0x04` `Pong`: Unchanged.
-- `0x05` `GetPeers`: Unchanged.
-- `0x06` `Peers`: Unchanged.
+- `0x01` `Disconnect`: Unchanged.
+- `0x02` `Ping`: Unchanged.
+- `0x03` `Pong`: Unchanged.
+- `0x04` `GetPeers`: Unchanged.
+- `0x05` `Peers`: Unchanged.
 
 Clients that are able and willing (i.e. not simply peer-servers) to take part in the Ethereum network should include the `"eth"` capability and recognise the following packets:
 - `0x10` `Status`: `[0x10: P, protocolVersion: P, networkID: P, totalDifficulty: P, latestHash: B_32, genesisHash: B_32]`
