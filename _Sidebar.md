@@ -15,8 +15,10 @@
 * [[Configure a Server]]
 * [[Local Test Net]]
 
-### Upcoming
+### Upcoming & Development
 * [[ABI in PoC 7]]
+* [[PoC 6 Network Protocol]]
+* [[ÐΞVP2P Networking]]
 
 ### Authoring on PoC-6
 * [[LLL PoC 6]]
