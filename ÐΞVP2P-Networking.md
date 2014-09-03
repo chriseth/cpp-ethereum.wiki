@@ -25,7 +25,7 @@ Thus we split off the basic P2P networking portion of the protocol from the Ethe
 
 Clients that are able and willing (i.e. not simply peer-servers) to take part in the Ethereum network should include the `"eth"` capability and recognise the following packets:
 - `0x10` `Status`: `[0x10: P, protocolVersion: P, networkID: P, totalDifficulty: P, latestHash: B_32, genesisHash: B_32]`
-  - `protocolVersion`: The version of the Ethereum protocol this peer implements. `30` at present.
+  - `protocolVersion`: The version of the Ethereum protocol this peer implements. `32` at present.
   - `networkID`: The network version of Ethereum for this peer. `0` for the official testnet.
   - `totalDifficulty`: Total Difficulty of the best chain. Integer, as found in block header.
   - `latestHash`: The hash of the latest block in our canonical chain, or alternatively put, the block with the highest validated total difficulty.
