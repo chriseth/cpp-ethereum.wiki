@@ -1,6 +1,6 @@
 ### Goals
 
-- Allow multiple protocols to exist leverage the same peer network.
+- Allow multiple protocols to leverage the same peer network & messaging system.
 - Maximise code reuse between protocols.
 
 ### Basic Overview
