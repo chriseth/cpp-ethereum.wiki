@@ -8,6 +8,7 @@
 ### Codebase
 * [[Overview]]
 * [[TODO]]
+* [[Namespaces]]
 
 ### Usage
 * [[Using AlethZero]]
