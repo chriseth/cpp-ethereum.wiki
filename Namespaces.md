@@ -4,4 +4,4 @@ For PoC-7 and onwards into the Release Series, we'll use a more expansive namesp
 - `dev::p2p` libp2p: The low-level peer-to-peer networking framework.
 - `dev::eth` libethcore, liblll, libevmface, libevm, libethereum: All Ethereum-specific code.
 - `dev::shh` libwhisper: The Whisper library.
-- `dev::all` libswarm: The Swarm library.
+- `dev::bzz` libswarm: The Swarm library.
