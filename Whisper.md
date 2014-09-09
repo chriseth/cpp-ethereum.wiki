@@ -26,7 +26,7 @@ Messages less than 64K bytes, typically not much larger than 1K.
 
 * UDP: Similar in API-level, native multicasting. No TTL, security or privacy safeguards.
 * 0MQ: A distributed messaging system, no inherant privacy safeguards.
-* Bitmessage: Similar in the basic approach of P2P network exchanging messages with baseline PKI for dark comms. Higher-level (e-mail replacement, only "several thousand/day", larger mails), fixed TLL and no hinting to optimise for throughput. Unclear incentivisation.
+* Bitmessage: Similar in the basic approach of P2P network exchanging messages with baseline PKI for dark comms. Higher-level (e-mail replacement, only "several thousand/day", larger mails), fixed TTL and no hinting to optimise for throughput. Unclear incentivisation.
 * TeleHash: Secure connection-orientated RTC comms. Similar in approach to BitTorrent (uses modified Kademila tech), but rather than discovering peers for a given hash, it routes to the recipient given its hash. Uses DHT to do deterministic routing therefore insecure against simple statistical packet-analysis attacks against a large-scale attacker. Connection orientated, so no TTL and not designed for asynchronous data publication.
 
 ### Basic Design
