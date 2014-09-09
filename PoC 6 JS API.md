@@ -26,7 +26,7 @@ In each case, they are interpreted as the number 4276803. To convert to or from 
 
 **Synchronous Getters**: For each such item, there is also an asynchronous method, taking an additional parameter of the callback function, itself taking a single parameter of the synchronous method's return value and of the same name but prefixed with get and recapitalised, e.g. `getBalanceAt(_a, _fn)`.
 
-* `balanceAt(_a)` Returns the balance of the account of address given by the address `_a`.
+* `balanceAt(_a)` Returns the balance of the account of address given by the address `_a`. For example, `eth.toDecimal(eth.balanceAt('0x1d916bed61249f6c12f3ca8b3f78b8f4cedbe24b'))` will return the balance (in Wei) for that account's address.
 * `stateAt(_a, _x)` Returns the value in storage at position given by the number `_x` of the account of address given by the address `_a`.
 * `countAt(_a)` Returns the number of transactions send from the account of address given by `_a`.
 * `codeAt(_a)` Returns true if the account of address given by `_a` is a contract-account.
