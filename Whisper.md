@@ -33,4 +33,6 @@ Messages less than 64K bytes, typically not much larger than 1K.
 
 ### Basic Design
 
+Uses the `"shh"` protocol string of ÐΞVP2P.
 
+Rest coming soon, once I've finished prototyping. Gav.
