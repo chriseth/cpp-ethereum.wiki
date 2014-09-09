@@ -88,7 +88,7 @@ The block number you wish to query can be given either as an extra parameter (or
 * `sha3(_s)`: Returns the SHA3 of the given data.
 * `toAscii(_s)`: Returns an ASCII string made from the data `_s`.
 * `fromAscii(_s, _padding = 32)`: Returns data of the ASCII string `_s`, auto-padded to `_padding` bytes (default to 32) and left-aligned.
-* `e(_s)`: Returns the decimal string representing the data `_s` (when interpreted as a big-endian integer).
+* `toDecimal(_s)`: Returns the decimal string representing the data `_s` (when interpreted as a big-endian integer).
 * `toFixed(_s)`: Returns the floating-point number representing the data `_s` (when interpreted as a fixed-point value divided by 2^128).
 * `fromFixed(_s)`: Returns data representing the floating-point number `_s` (when interpreted as a fixed-point value divided by 2^128).
 * `offset(_s, _o)`: Returns data representing the data `_s` when offset by the integer `_o`.
