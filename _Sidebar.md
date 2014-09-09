@@ -21,6 +21,7 @@
 * [[PoC 6 Network Protocol]]
 * [[ÐΞVP2P Networking]]
 * [[PoC 7 Peer Time]]
+* [[Whisper]]
 
 ### Authoring on PoC-6
 * [[LLL PoC 6]]
