@@ -28,7 +28,7 @@ Messages less than 64K bytes, typically not much larger than 1K.
 * 0MQ: A distributed messaging system, no inherant privacy safeguards.
 * Bitmessage: Similar in the basic approach of P2P network exchanging messages with baseline PKI for dark comms. Higher-level (e-mail replacement, only "several thousand/day", larger mails), fixed TTL and no hinting to optimise for throughput. Unclear incentivisation.
 * TeleHash: Secure connection-orientated RTC comms. Similar in approach to BitTorrent (uses modified Kademila tech), but rather than discovering peers for a given hash, it routes to the recipient given its hash. Uses DHT to do deterministic routing therefore insecure against simple statistical packet-analysis attacks against a large-scale attacker. Connection orientated, so no TTL and not designed for asynchronous data publication.
-* [https://github.com/irungentoo/toxcore/blob/master/docs/updates/DHT.md](Tox): Higher-level (IM & AV chat) replacement. 
+* [Tox](https://github.com/irungentoo/toxcore/blob/master/docs/updates/DHT.md): Higher-level (IM & AV chat) replacement. 
 ### Basic Design
 
 Uses the `"shh"` protocol string of ÐΞVP2P.
