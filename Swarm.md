@@ -13,7 +13,7 @@ Reverse hash-lookup (given hash it finds the data) with:
 
 ### Existing solutions
 
-* BitTorrent: 
+* [BitTorrent](http://www.bittorrent.org/beps/bep_0005.html): 
 
 ### Basic Design
 
