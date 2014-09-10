@@ -8,7 +8,7 @@ Reverse hash-lookup (given hash it finds the data) with:
 
 * **Low-ish latency** Lowest likely download rate of asset should be reasonable, even (especially) for assets of < 1MB.
 * **High throughput** Average download rate of asset should be minimal.
-* **Private** Plausible deniability against data publication.
+* **Private** Plausible deniability against data publication or subscription.
 * **Lossy** No implicit guarantee that other nodes will maintain data.
 
 ### Existing solutions
