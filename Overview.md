@@ -8,7 +8,7 @@ The library code exists as several separate projects:
 
 * **libwhisper**: The Whisper software, namespace `dev::shh`.
 
-* **libswarm**: The Whisper software, namespace `dev::bzz`.
+* **libswarm**: The Swarm software, namespace `dev::bzz`.
 
 * Ethereum software, namespace `dev::eth`, depends on libdev* and libp2p.
   - **libethcore** Core interfaces and components.
