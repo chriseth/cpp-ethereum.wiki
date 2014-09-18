@@ -84,15 +84,15 @@ You can download it from their [website](http://qt-project.org/downloads), or us
 
 ```
 # For 32-bit:
-wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-1.6.0-4-online.run
+wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-1.6.0-5-online.run
 # For 64-bit:
-wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-1.6.0-4-online.run
+wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-1.6.0-5-online.run
 ```
 
 Run with:
 ```
-chmod +x qt-opensource-linux-???-1.6.0-4-online.run
-./qt-opensource-linux-???-1.6.0-4-online.run
+chmod +x qt-opensource-linux-???-1.6.0-5-online.run
+./qt-opensource-linux-???-1.6.0-5-online.run
 ```
 When the installer asks you for the desired version, make sure to install at minimum version 5.2 and not any older version. For the location, put `/opt/Qt`.
 
