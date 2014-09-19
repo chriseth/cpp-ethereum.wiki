@@ -8,6 +8,8 @@ See [[http://ubuntu.com]] for more details on installing Ubuntu.
 
 Set up a crossbuild environment as described in [[Setting-up-prebuilt-crossbuild-environment]], or for full instructions on how to set up the environment from scratch, [[Setting-up-crossbuild-environment-from-scratch]].
 
+**Note:** As of (at least) 19.09.2014 cross compiling seems to be broken, both when compiling everything yourself and with the prebuilt libs. This is because cpp-ethereum now uses/looks for Qt5Webkit(Config) which is disabled by qmake/configure but also implicitly disabled because qt is supposed to be built statically.
+
 ```
 Build cpp-ethereum:
 
