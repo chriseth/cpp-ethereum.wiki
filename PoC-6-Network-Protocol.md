@@ -18,7 +18,7 @@ New network protocol & strategy.
 Network protocol: 33
 
 Additional parameters to Hello:
-- `TD`: Total Difficulty of the best chain. Integer, as found in block header.
+- `TD`: Total Difficulty of the best chain. Integer.
 - `BestHash`: The hash of the best (i.e. highest TD) known block.
 - `GenesisHash`: The hash of the Genesis block.
 
