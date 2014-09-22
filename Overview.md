@@ -31,9 +31,11 @@ The core executable projects within cpp-ethereum are four:
 - **eth** A command-line Ethereum server and shell able to be a full-node on the Ethereum network.
 - **alethzero** A Qt-based all-encompassing GUI for interacting with Ethereum.
 - **third** A basic Ethereum browser.
-- **test** A set of unit tests for the Ethereum libraries.
-- **walleth** An optimised QML-based UI for Ethereum. Currently unmaintained.
 - **neth** An NCurses-based command line UI for Ethereum.
+
+A number of additional executables also exist for testing and development:
+
+- **test** A set of unit tests for the Ethereum libraries.
 - **exp** Experimental code.
 - **lllc** The LLL command-line compiler.
 - **sc** The Serpent command-line compiler.
