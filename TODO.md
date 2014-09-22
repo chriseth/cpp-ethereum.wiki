@@ -31,9 +31,7 @@ GUI
 - Qt/QML class.
 
 Thread-Safety
-- State
-
-### Soonish
+- State class?
 
 Crypto stuff:
 - kFromMessage
