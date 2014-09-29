@@ -29,7 +29,7 @@ Ensure you have installed:
 - [Visual Studio Express 2013](http://www.microsoft.com/en-gb/download/details.aspx?id=40787). VS 2013 is a minimum as cpp-ethereum uses languages features not supported in 2012. The Professional edition should also work, but this has not been tested.
 - [Windows 7 SDK](http://www.microsoft.com/en-us/download/details.aspx?id=8279) or [Windows 8 SDK](http://msdn.microsoft.com/en-us/windows/bg162891.aspx) - for files like winsock2.h and gdi32.lib
 - [Python](http://www.python.org/download/releases/). Needed to compile Qt.
-- [Perl](http://www.perl.org/get.html#win32). Needed to compile Qt (they suggest ActiveState Perl).
+- [Perl](http://www.perl.org/get.html#win32). Needed to compile Qt (they suggest ActiveState Perl). Hint: Make sure that Perl is added to the path in front of git since that ships an outdated version (Perl 5.8), which will cause the scripts to fail. (tested but also says so on Qt website)
 - [Ruby](http://rubyinstaller.org/downloads/). Needed to compile Qt.
 - [Git for Windows 1.9.0+](http://msysgit.github.io/). This includes (among other things) git and curl which are needed for bootstrap.sh. 
  - Make sure a newer perl installation is on the PATH, otherwise QtWebkit will fail to compile when it picks up the git installed perl. bootstrap.sh should (hopefully) automatically juggle the paths correctly.
