@@ -66,12 +66,14 @@ The project files for Visual Studio (*.vcxproj), which are all located in the ``
 
 As a workaround to get a succesful build, correct the .vcxproj files in your version so they match the current files.
 
-The following git commands are helpful to see which files have been recently added or deleted. Execute them from the git command prompt in the ```cpp-ethereum``` directory.
+The following git commands are helpful to see which files have recently been recently added or deleted. Execute them from the git command prompt in the ```cpp-ethereum``` directory.
 
 ```
-git log --diff-filter=D --summary | grep delete | head -n 20
-git log --diff-filter=A --summary | grep create | head -n 20
+git log --diff-filter=D --summary | head -n 50
+git log --diff-filter=A --summary | head -n 50
 ```
+
+Matching the date/times of the deletes/creates with the date that the build got broken on the [build server](http://cpt-obvious.ethercasts.com:8010/builders/cpp-ethereum-develop-win) is helpful to see which files need to be updated in the .vcxproj files.
 
 For example if the git command shows that a file ```libethereum/EthereumHost.cpp``` has been added, but ```LibEthereum.vcxproj``` doesn't contain it, it should be added with a line like:
 
