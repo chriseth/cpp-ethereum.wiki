@@ -139,7 +139,7 @@ cd libjson-rpc-cpp/build
 cmake .. && make
 sudo make install
 sudo ldconfig
-cd ..
+cd ../../
 ```
 
 To test this is working after you launched `eth`, check the coinbase with cURL:
