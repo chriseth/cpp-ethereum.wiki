@@ -1,6 +1,5 @@
 ### Very soon
 
-- VM unit tests should include calls. [Christoph]
 - Full state unit tests. [Christoph]
 
 ### Soon
@@ -19,7 +18,6 @@ Robustness
 - Remove aborts
 - Recover from all exceptions.
   - Especially RLP & other I/O.
-- RLP should never assert; only throw.
 - Better handling of corrupt blocks.
   - Kill DB & restart.
 
