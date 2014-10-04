@@ -18,7 +18,7 @@
 
 ### Proposals
 * [[ABI in PoC 7]]
-* [[Parallel Block Downloading]]
+* [[Parallel Block Downloads]]
 * [[ÐΞVP2P Networking]]
 * [[PoC 7 Peer Time]]
 * [[Whisper]]
