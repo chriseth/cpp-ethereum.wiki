@@ -20,7 +20,7 @@
 * [[Solidity, Docs and ABI]]
 * [[Parallel Block Downloads]]
 * [[ÐΞVP2P Networking]]
-* [[PoC 7 Peer Time]]
+* [[Adaptive Peer Time]]
 * [[Whisper]]
 * [[Swarm]]
 
