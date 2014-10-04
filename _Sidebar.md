@@ -16,9 +16,9 @@
 * [[Configure a Server]]
 * [[Local Test Net]]
 
-### Upcoming & Development
+### Proposals
 * [[ABI in PoC 7]]
-* [[PoC 6 Network Protocol]]
+* [[Parallel Block Downloading]]
 * [[ÐΞVP2P Networking]]
 * [[PoC 7 Peer Time]]
 * [[Whisper]]
