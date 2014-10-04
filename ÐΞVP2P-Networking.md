@@ -1,3 +1,5 @@
+NOTE: See [Wire Protocol](https://github.com/ethereum/wiki/wiki/Wire-Protocol) for the current protocol definition.
+
 ### Goals
 
 - Allow multiple protocols to leverage the same peer network & messaging system.
