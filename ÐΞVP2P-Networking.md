@@ -19,7 +19,8 @@ Thus we split off the basic P2P networking portion of the protocol from the Ethe
   - `capN`: A peer-network capability code, readable ASCII and 3 letters. Currently only `"eth"` and `"shh"` are known.
   - `listenPort`: The port on which the peer is listening for an incoming connection.
   - `id`: The identity and public key of the peer.
-- `0x01` `Disconnect`: Unchanged.
+- `0x01` `Disconnect`: Unchanged except for reason list.
+  - Disconnect reason "incompatible genesis block" is removed.
 - `0x02` `Ping`: Unchanged.
 - `0x03` `Pong`: Unchanged.
 - `0x04` `GetPeers`: Unchanged.
