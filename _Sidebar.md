@@ -17,7 +17,7 @@
 * [[Local Test Net]]
 
 ### Proposals
-* [[ABI in PoC 7]]
+* [[Solidity Docs and ABI]]
 * [[Parallel Block Downloads]]
 * [[ÐΞVP2P Networking]]
 * [[PoC 7 Peer Time]]
