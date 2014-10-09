@@ -76,9 +76,6 @@ contract Crowdfunding {
         amount = campaigns[campaignId].contributed;
     }
 
-private:
-    function payOutContributors(
-
 state:
     uint nextCampaignId;
     mapping(uint256 => CampaignData) campaigns;
