@@ -84,7 +84,7 @@ state:
 
 A note on "objects" in solidity: Just as in many other languages, elementary
 types (integers, hashes, reals, ...) are always copied with every assignment
-and function call. Complex objects (structs, perhaps strings and texsts) are
+and function call. Complex objects (structs, perhaps strings and texts) are
 always assigned and passed to other functions "by reference", which means
 that modifications will be carried back to the original object.
 If such a complex object is assigned to or retrieved from the state,
@@ -93,4 +93,4 @@ modifications will be carried over in both ways.
 Mappings can be seen as hash tables which are completely pre-filled with
 zeros. Neither mappings themselves nor structs (recursively) containing
 mappings can be passed to other functions, also it is not possible to
-iterator over all keys in a mapping.
+iterate over all keys in a mapping.
