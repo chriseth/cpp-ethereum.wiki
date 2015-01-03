@@ -49,11 +49,8 @@ contract Crowdfunding {
             campaign.recipient.send(campaign.contributed);
             // clear storage, we have to do it explicitly for the mapping since
             // it is not possible to enumerate all set keys.
-            uint i = 0;
-            while (i < campaign.num_contributions) {
+            for (uint i = 0; i < campaign.num_contributions; ++i)
                 delete campaign.contributions[i]; // zero out its members
-                i++;
-            }
             delete campaign;
             reached = true;
         }
@@ -67,12 +64,10 @@ contract Crowdfunding {
         var campaign = campaigns[campaignId];
         if (campaign.deadline > 0 && block.timestamp > campaign.deadline) {
             // pay out the contributors
-            uint i = 0;
-            while (i < campaign.num_contributions) {
+            for (uint i = 0; i < campaign.num_contributions; ++i) {
                 campaign.contributions[i].contributor.send(
                     campaign.contributions[i].amount);
                 delete campaign.contributions[i];
-                i++;
             }
             delete campaign;
             expired = true;
