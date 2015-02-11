@@ -1,6 +1,6 @@
 This is an example contract that models the [serpent crowdfunding example](https://github.com/ethereum/serpent/blob/master/examples/crowdfund.se) in Solidity. Note that Solidity is still far from being specified, this is only a proposal and comments are welcome.
 
-```
+```js
 contract Crowdfunding {
     struct CampaignData {
         address recipient;
